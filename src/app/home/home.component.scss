@@ -24,15 +24,36 @@
   display: flex;
   flex-grow: 1;
   margin: 0 $border-space;
-  padding: 5rem;
-
-  justify-content: center;
   align-items: center;
+  position: relative;
+}
+
+.orb {
+  position: absolute;
+  z-index: 0;
+  top: calc(50vh - $border-space * 0.5);
+  left: calc(25vw - $border-space * 0.5);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+
+
+  height: 80rem;
+  width: 80rem;
+  background-color: $accent-primary;
+  background: radial-gradient(circle, $accent-primary 0%, transparent 50%);
+}
+
+.home-text-container {
+  z-index: 1;
+  padding: 3rem;
+  width: 100%;
+  background: transparent;
+  backdrop-filter: opacity(0.9) saturate(120%) blur(50px);
 }
 
 .home-text {
-  color: $outline;
+  color: $white;
   font-weight: bold;
-  text-align: center;
-  font-size: 5vw;
+  font-size: 5em;
+  line-height: 1.2;
 }
