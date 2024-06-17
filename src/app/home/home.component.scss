@@ -3,9 +3,36 @@
 
 .page-container {
   display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: $background-primary;
+}
+
+.page-border {
+  display: flex;
+  justify-content: space-between;
+}
+
+.border-box {
+  width: $border-space;
+  height: $border-space;
+  outline: 0.1rem solid $outline;
+}
+
+.page-content {
+  border: 0.1rem solid $outline;
+  display: flex;
+  flex-grow: 1;
+  margin: 0 $border-space;
+  padding: 5rem;
+
   justify-content: center;
   align-items: center;
-  height: 100vh;
+}
 
-  background-color: $background-primary;
+.home-text {
+  color: $outline;
+  font-weight: bold;
+  text-align: center;
+  font-size: 5vw;
 }
