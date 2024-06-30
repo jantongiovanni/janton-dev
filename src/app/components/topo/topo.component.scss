@@ -1,0 +1,14 @@
+//canvas { position: fixed; touch-action: none; }
+
+:host {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 20rem;
+}
+
+#res-canvas {
+  width: 100%;
+  height: 20rem;
+  object-fit: contain;
+}

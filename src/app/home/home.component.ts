@@ -1,10 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
+import { TopoComponent } from '../components/topo/topo.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [CommonModule],
+  imports: [
+    CommonModule,
+    TopoComponent,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
