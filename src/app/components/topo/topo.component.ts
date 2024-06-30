@@ -14,7 +14,7 @@ import { noise } from '@chriscourses/perlin-noise'
 
 export class TopoComponent implements OnInit {
   heightMap: any[] = [];
-  res = 50;
+  res = 20;
   cols = 0;
   rows = 0;
 
@@ -47,32 +47,36 @@ export class TopoComponent implements OnInit {
   }
 
   draw(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D) {
-    // ctx.fillStyle = 'transparent';
-    // ctx.fillRect(0,0, canvas.width, canvas.height);
-  
-    ctx.fillStyle = "rgb(200 0 0)";
-    ctx.fillRect(10, 10, 30, 30);
-  
-    ctx.fillStyle = "rgb(0 0 200 / 50%)";
-    ctx.fillRect(20, 20, 30, 30);
-
-
     //add new value to heightMap for each row and col
     for (let i = 0; i < this.cols; i++) {
       this.heightMap[i] = [];
       for (let j = 0; j < this.rows; j++) {
         //this.heightMap[i][j] = Math.random() * 100;
-        this.heightMap[i][j] = noise(i * 0.1, j * 0.1) * 100;
-        //draw the value on the canvas at the correct position
-        ctx.fillStyle = `rgb(${this.heightMap[i][j]} ${this.heightMap[i][j]} ${this.heightMap[i][j]})`;
-        ctx.fillRect(i * this.res, j * this.res, this.res, this.res);
+        this.heightMap[i][j] = (noise(i * 0.1, j * 0.1) * 10);
+
+        let rounded = Math.ceil(this.heightMap[i][j]);
+        let roundingError = rounded - this.heightMap[i][j];
+
+        if (roundingError <  0.3) {
+          //draw black square
+          ctx.fillStyle = 'black';
+          ctx.fillRect(i * this.res, j * this.res, this.res, this.res);
+
+        } else {
+          //draw white square
+          ctx.fillStyle = 'white';
+          ctx.fillRect(i * this.res, j * this.res, this.res, this.res);
+        }
+
+
+        // //draw the value on the canvas at the correct position
+        // ctx.fillStyle = `rgb(${this.heightMap[i][j] * 10 } ${this.heightMap[i][j] * 10 } ${this.heightMap[i][j] * 10 })`;
+        // ctx.fillRect(i * this.res, j * this.res, this.res, this.res);
 
         //draw the number on the canvas at the correct position
-        ctx.fillStyle = 'black';
+        ctx.fillStyle = 'red';
         ctx.font = '10px Arial';
-        ctx.fillText(`${this.heightMap[i][j].toFixed(0)}`, i * this.res, j * this.res + 10);
-        
-        
+        ctx.fillText(this.heightMap[i][j].toFixed(2), i * this.res, j * this.res + 10);
       }
     }
     console.log('heightMap', this.heightMap);
