@@ -25,8 +25,7 @@
   flex-direction: row;
   flex-grow: 1;
   align-items: center;
-  justify-content: center;
-  gap: 2rem;
+  justify-content: flex-end;
 
   //hide mobile {
   @media (max-width: $mobile) {
@@ -34,11 +33,27 @@
   }
 }
 
+.nav-item {
+  border-left: 0.1rem solid $accent-primary;
+  height: 100%;
+  width: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 .page-content {
   border: 0.1rem solid $accent-primary;
+  margin: 0 $border-space;
+
+
+  // border-top: 0.1rem solid $accent-primary;
+  // border-left: 0.1rem solid $accent-primary;
+  // border-bottom: 0.1rem solid $accent-primary;
+  //  margin: 0 0 0 $border-space;
+
   display: flex;
   flex-grow: 1;
-  margin: 0 $border-space;
   align-items: center;
   position: relative;
   flex-direction: column;
@@ -52,8 +67,21 @@
 }
 
 .header {
+  display: flex;
+  flex-direction: column;
   font-weight: 800;
-  padding: 2rem;
+
+  width: 100%;
+  max-width: 60rem;
+  align-items:flex-start;
+  
+  height: 20rem;
+  justify-content: center;
+  
+  //mobile
+  @media (max-width: $mobile) {
+    font-size: 4em;
+  }
 }
 
 .text-divider {
@@ -63,6 +91,7 @@
   justify-content: center;
   align-items: center;
   width: 100%;
+  //border-top: 0.1rem solid $accent-primary;
 
   .divider-text {
     white-space: nowrap;
@@ -77,10 +106,54 @@
   }
 
   .nav-cap {
+    width: 8rem;
+    line-height: 1;
     border-top: 0.1rem solid $accent-primary;
     border-left: 0.1rem solid $accent-primary;
     border-bottom: 0.1rem solid $accent-primary;
     border-radius: 0.25rem 0 0 0.25rem;
     padding: 0.25rem 0.5rem;
   }
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+ 
+  width: 100%;
+  max-width: 60rem;
+  align-items:flex-start;
+  
+  justify-content: center;
+
+  padding: 0 1rem;
+
+}
+
+.content-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem 0;
+}
+
+.boxes {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.box  {
+  display: flex;
+  width: calc(19rem - 1px);
+  height: calc(19rem - 1px);
+  outline: 0.1rem solid $accent-primary;
+  margin-top: 1px;
+  margin-left: 1px;
 }
