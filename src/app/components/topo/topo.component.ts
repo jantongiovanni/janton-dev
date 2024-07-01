@@ -14,7 +14,8 @@ import { noise } from '@chriscourses/perlin-noise'
 
 export class TopoComponent implements OnInit {
   heightMap: any[] = [];
-  res = 20;
+
+  res = 30;
   cols = 0;
   rows = 0;
 
@@ -51,32 +52,16 @@ export class TopoComponent implements OnInit {
     for (let i = 0; i < this.cols; i++) {
       this.heightMap[i] = [];
       for (let j = 0; j < this.rows; j++) {
-        //this.heightMap[i][j] = Math.random() * 100;
-        this.heightMap[i][j] = (noise(i * 0.1, j * 0.1) * 10);
+        this.heightMap[i][j] = noise(i * 0.1, j * 0.1) * 100;
+        ctx.fillStyle = `rgb(${this.heightMap[i][j]} ${this.heightMap[i][j]} ${this.heightMap[i][j]})`;
+        ctx.fillRect(i * this.res, j * this.res, this.res, this.res);
 
-        let rounded = Math.ceil(this.heightMap[i][j]);
-        let roundingError = rounded - this.heightMap[i][j];
+        // //draw the number on the canvas at the correct position
+        // ctx.fillStyle = 'red';
+        // ctx.font = '8px Arial';
+        // ctx.fillText(this.heightMap[i][j].toFixed(2), i * this.res, j * this.res + 10);
 
-        if (roundingError <  0.3) {
-          //draw black square
-          ctx.fillStyle = 'black';
-          ctx.fillRect(i * this.res, j * this.res, this.res, this.res);
-
-        } else {
-          //draw white square
-          ctx.fillStyle = 'white';
-          ctx.fillRect(i * this.res, j * this.res, this.res, this.res);
-        }
-
-
-        // //draw the value on the canvas at the correct position
-        // ctx.fillStyle = `rgb(${this.heightMap[i][j] * 10 } ${this.heightMap[i][j] * 10 } ${this.heightMap[i][j] * 10 })`;
-        // ctx.fillRect(i * this.res, j * this.res, this.res, this.res);
-
-        //draw the number on the canvas at the correct position
-        ctx.fillStyle = 'red';
-        ctx.font = '10px Arial';
-        ctx.fillText(this.heightMap[i][j].toFixed(2), i * this.res, j * this.res + 10);
+				//this.drawPoints();
       }
     }
     console.log('heightMap', this.heightMap);
