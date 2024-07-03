@@ -29,6 +29,10 @@ export class TopoComponent implements OnInit {
     this.setupCanvas();   
     this.animate();
 
+    //resume animation when tab is focused
+    window.addEventListener('focus', () => {
+      this.animate();
+    });
     console.log('TopoComponent initialized');
     console.log(this.inputValues);
     console.log(this.gridValues);
@@ -64,14 +68,18 @@ export class TopoComponent implements OnInit {
 
   animate() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.zOffset += 0.0002;
+    this.zOffset += 0.0004;
     this.generateNoise();
     for (let threshold = 0; threshold <= 100; threshold += 5) {
       this.threshold = threshold;
-      this.generateTypes();
-      this.drawLines();
+      this.renderAtThreshold();
     }
-    requestAnimationFrame(() => this.animate());
+    setTimeout(() => {
+      //only animate when tab is visible
+      if (document.visibilityState === 'visible') {
+        requestAnimationFrame(() => this.animate());
+      }
+    }, 1000 / 60);
   }
 
   generateNoise() {
@@ -83,7 +91,7 @@ export class TopoComponent implements OnInit {
     }
   }
 
-  generateTypes() {
+  renderAtThreshold() {
     for (let y = 0; y < this.inputValues.length - 1; y++) {
       this.gridValues[y] = [];
 			for (let x = 0; x < this.inputValues[y].length - 1; x++) {
@@ -93,16 +101,11 @@ export class TopoComponent implements OnInit {
           this.inputValues[y + 1][x + 1] > this.threshold ? 1 : 0,
           this.inputValues[y + 1][x] > this.threshold ? 1 : 0
 				);
-			}
-		}
-  }
 
-  drawLines() {
-		this.ctx.beginPath();
-		this.ctx.lineWidth = this.threshold % 25 === 0 ? 2 : 1;
-		this.ctx.strokeStyle = '#191D1CBF';
-		for (let y = 0; y < this.gridValues.length; y++) {
-			for (let x = 0; x < this.gridValues[y].length; x++) {
+        this.ctx.beginPath();
+        this.ctx.lineWidth = this.threshold % 25 === 0 ? 2 : 1;
+        this.ctx.strokeStyle = '#191D1C';
+
         let nw = this.inputValues[y][x];
         let ne = this.inputValues[y][x + 1];
         let se = this.inputValues[y + 1][x + 1];
@@ -154,9 +157,9 @@ export class TopoComponent implements OnInit {
 					default:
 						break;
 				}
+        this.ctx.stroke();
 			}
 		}
-		this.ctx.stroke();
 	}
 
   line(from: number[], to: number[]) {
