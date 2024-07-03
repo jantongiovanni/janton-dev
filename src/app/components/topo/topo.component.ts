@@ -10,11 +10,8 @@ import { noise } from '@chriscourses/perlin-noise'
   styleUrl: './topo.component.scss'
 })
 
-
-
 export class TopoComponent implements OnInit {
   inputValues: any[] = [];
-  gridValues: any[] = [];
 
   canvas!: HTMLCanvasElement;
   ctx!: CanvasRenderingContext2D;
@@ -29,13 +26,10 @@ export class TopoComponent implements OnInit {
     this.setupCanvas();   
     this.animate();
 
-    //resume animation when tab is focused
+    //resume paused animation when tab is focused
     window.addEventListener('focus', () => {
       this.animate();
     });
-    console.log('TopoComponent initialized');
-    console.log(this.inputValues);
-    console.log(this.gridValues);
   }
 
   setupCanvas() {
@@ -47,30 +41,28 @@ export class TopoComponent implements OnInit {
       this.canvas = canvas;
       this.ctx = ctx;
     }
-    
-    //call all this in an onresize for responsive
-    // get current size of the canvas
-    let rect = canvas.getBoundingClientRect();
-    // increase the actual size of our canvas
-    canvas.width = rect.width * devicePixelRatio;
-    canvas.height = rect.height * devicePixelRatio;
-    // ensure all drawing operations are scaled
-    ctx.scale(devicePixelRatio, devicePixelRatio);
-    // scale everything down using CSS
-    canvas.style.width = rect.width + 'px';
-    canvas.style.height = rect.height + 'px';
-    //--- end reszie
-    
-    this.cols = Math.floor(canvas.width / this.res) + 1;
-    this.rows = Math.floor(canvas.height / this.res) + 1;
+    this.canvasSize();
+    window.addEventListener('resize', () => {
+      this.canvasSize();
+    });
+  }
 
+  canvasSize() {
+    const rect = this.canvas.parentElement?.getBoundingClientRect() || this.canvas.getBoundingClientRect();
+    this.canvas.width = rect.width * devicePixelRatio;
+    this.canvas.height = rect.height * devicePixelRatio;
+    this.ctx.scale(devicePixelRatio, devicePixelRatio);
+    this.canvas.style.width = rect.width + 'px';
+    this.canvas.style.height = rect.height + 'px';
+    this.cols = Math.floor(this.canvas.width / this.res) + 1;
+    this.rows = Math.floor(this.canvas.height / this.res) + 1;
   }
 
   animate() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.zOffset += 0.0004;
     this.generateNoise();
-    for (let threshold = 0; threshold <= 100; threshold += 5) {
+    for (let threshold = 0; threshold < 100; threshold += 5) {
       this.threshold = threshold;
       this.renderAtThreshold();
     }
@@ -93,9 +85,8 @@ export class TopoComponent implements OnInit {
 
   renderAtThreshold() {
     for (let y = 0; y < this.inputValues.length - 1; y++) {
-      this.gridValues[y] = [];
 			for (let x = 0; x < this.inputValues[y].length - 1; x++) {
-        this.gridValues[y][x] = this.binaryToType(
+        let gridValue = this.binaryToType(
 					this.inputValues[y][x] > this.threshold ? 1 : 0,
           this.inputValues[y][x + 1] > this.threshold ? 1 : 0,
           this.inputValues[y + 1][x + 1] > this.threshold ? 1 : 0,
@@ -104,7 +95,7 @@ export class TopoComponent implements OnInit {
 
         this.ctx.beginPath();
         this.ctx.lineWidth = this.threshold % 25 === 0 ? 2 : 1;
-        this.ctx.strokeStyle = '#191D1C';
+        this.ctx.strokeStyle = '#191D1C80';
 
         let nw = this.inputValues[y][x];
         let ne = this.inputValues[y][x + 1];
@@ -121,7 +112,7 @@ export class TopoComponent implements OnInit {
         ];
         let d = [x * this.res, y * this.res + this.res * this.linInterpolate(nw, sw)];
 
-				switch (this.gridValues[y][x]) {
+				switch (gridValue) {
 					case 1:
 					case 14:
 						this.line(d, c);

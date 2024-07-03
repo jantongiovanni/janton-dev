@@ -75,7 +75,6 @@ topo-map {
 .header {
   display: flex;
   flex-direction: column;
-  font-weight: 800;
 
   width: 100%;
   max-width: 60rem;
@@ -83,11 +82,34 @@ topo-map {
   
   height: 20rem;
   justify-content: center;
+
+
+}
+
+.header-text {
+  padding: 0 1rem;
+  font-weight: 800;
+
+  text-shadow: 0.1rem 0.1rem 0.1rem $accent-primary-50;
+  z-index: 1;
+
+  background: rgba(255, 255, 255, 0);
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(1.6px);
+  -webkit-backdrop-filter: blur(1.6px);
   
   //mobile
   @media (max-width: $mobile) {
     font-size: 4em;
   }
+}
+
+.overlap {
+  position: absolute;
+  top: calc(20rem - 12px);
+  left: 0;
+  z-index: 2;
 }
 
 .text-divider {
@@ -102,7 +124,9 @@ topo-map {
   .divider-text {
     white-space: nowrap;
     padding: 0 0.5rem;
-    font-size: 1rem;;
+    font-size: 1rem;
+    background-color: $background-primary;
+    border-radius: 0 0.25rem 0.25rem 0;
   }
 
   .line {
@@ -119,6 +143,7 @@ topo-map {
     border-bottom: 0.1rem solid $accent-primary;
     border-radius: 0.25rem 0 0 0.25rem;
     padding: 0.25rem 0.5rem;
+    background-color: $background-primary
   }
 }
 
