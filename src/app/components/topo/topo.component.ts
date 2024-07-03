@@ -19,7 +19,8 @@ export class TopoComponent implements OnInit {
   canvas!: HTMLCanvasElement;
   ctx!: CanvasRenderingContext2D;
 
-  threshold = 50;
+  inputVal = 50;
+  threshold = 30;
 
   res = 20;
   cols = 0;
@@ -30,6 +31,10 @@ export class TopoComponent implements OnInit {
   ngOnInit() {
     this.setupCanvas();   
     this.animate();
+
+    console.log('TopoComponent initialized');
+    console.log(this.inputValues);
+    console.log(this.gridValues);
   }
 
   setupCanvas() {
@@ -63,6 +68,47 @@ export class TopoComponent implements OnInit {
   animate() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.zOffset += 0.0005;
+
+    this.threshold = 10;
+    this.generateNoise();
+    this.generateTypes();
+    this.drawLines();
+
+    this.threshold = 20;
+    this.generateNoise();
+    this.generateTypes();
+    this.drawLines();
+
+    this.threshold = 30;
+    this.generateNoise();
+    this.generateTypes();
+    this.drawLines();
+
+    this.threshold = 40;
+    this.generateNoise();
+    this.generateTypes();
+    this.drawLines();
+
+    this.threshold = 50;
+    this.generateNoise();
+    this.generateTypes();
+    this.drawLines();
+
+    this.threshold = 60;
+    this.generateTypes();
+    this.drawLines();
+
+    this.threshold = 70;
+    this.generateNoise();
+    this.generateTypes();
+    this.drawLines();
+
+    this.threshold = 80;
+    this.generateNoise();
+    this.generateTypes();
+    this.drawLines();
+
+    this.threshold = 90;
     this.generateNoise();
     this.generateTypes();
     this.drawLines();
@@ -73,13 +119,12 @@ export class TopoComponent implements OnInit {
     for (let y = 0; y < this.rows; y++) {
       this.inputValues[y] = [];
       for (let x = 0; x <= this.cols; x++) {
-        this.inputValues[y][x] = noise(x * 0.05, y * 0.05, this.zOffset) * 100;
+        this.inputValues[y][x] = noise(x * 0.05, y * 0.05, this.zOffset) * (this.inputVal * 2);
 
         //debug
-        this.ctx.fillStyle = `rgb(0, ${(Math.round(this.inputValues[y][x]) - 25) * 5}, ${255 - (Math.round(this.inputValues[y][x] - 25) * 10)})`;
-        this.ctx.font = '8px Arial';
-        this.ctx.fillText(this.inputValues[y][x].toFixed(2), x * this.res, y * this.res);
-
+        // this.ctx.fillStyle = `rgb(0, ${(Math.round(this.inputValues[y][x]) - 25) * 5}, ${255 - (Math.round(this.inputValues[y][x] - 25) * 10)})`;
+        // this.ctx.font = '8px Arial';
+        // this.ctx.fillText(this.inputValues[y][x].toFixed(1), x * this.res, y * this.res);
       }
     }
   }
@@ -88,12 +133,16 @@ export class TopoComponent implements OnInit {
     for (let y = 0; y < this.inputValues.length - 1; y++) {
       this.gridValues[y] = [];
 			for (let x = 0; x < this.inputValues[y].length - 1; x++) {
-				this.gridValues[y][x] = this.binaryToType(
+        this.gridValues[y][x] = this.binaryToType(
 					this.inputValues[y][x] > this.threshold ? 1 : 0,
-					this.inputValues[y][x + 1] > this.threshold ? 1 : 0,
+          this.inputValues[y][x + 1] > this.threshold ? 1 : 0,
           this.inputValues[y + 1][x + 1] > this.threshold ? 1 : 0,
           this.inputValues[y + 1][x] > this.threshold ? 1 : 0
 				);
+
+        // this.ctx.fillStyle = `red`;
+        // this.ctx.font = '8px Arial';
+        // this.ctx.fillText(this.gridValues[y][x], x * this.res, y * this.res + 10 );
 			}
 		}
   }
