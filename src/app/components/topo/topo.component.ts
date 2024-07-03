@@ -16,11 +16,14 @@ export class TopoComponent implements OnInit {
   canvas!: HTMLCanvasElement;
   ctx!: CanvasRenderingContext2D;
 
-  threshold = 10;
+  thresholdIncrement = 5;
+  currentThreshold = 0;
   res = 8;
   cols = 0;
   rows = 0;
   zOffset = 0;
+
+  fps = 0;
 
   ngOnInit() {
     this.setupCanvas();   
@@ -59,19 +62,22 @@ export class TopoComponent implements OnInit {
   }
 
   animate() {
+    const startTime = performance.now();
+    setTimeout(() => {
+      if (document.visibilityState === 'visible') {
+        const endTime = performance.now();
+        const frameDuration = endTime - startTime;
+        this.fps = Math.round(1000 / frameDuration);
+        requestAnimationFrame(() => this.animate());
+      }
+    }, 1000 / 144);
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.zOffset += 0.0004;
     this.generateNoise();
-    for (let threshold = 0; threshold < 100; threshold += 5) {
-      this.threshold = threshold;
+    for (let threshold = 0; threshold < 100; threshold += this.thresholdIncrement) {
+      this.currentThreshold = threshold;
       this.renderAtThreshold();
     }
-    setTimeout(() => {
-      //only animate when tab is visible
-      if (document.visibilityState === 'visible') {
-        requestAnimationFrame(() => this.animate());
-      }
-    }, 1000 / 60);
   }
 
   generateNoise() {
@@ -87,61 +93,111 @@ export class TopoComponent implements OnInit {
     for (let y = 0; y < this.inputValues.length - 1; y++) {
 			for (let x = 0; x < this.inputValues[y].length - 1; x++) {
         let gridValue = this.binaryToType(
-					this.inputValues[y][x] > this.threshold ? 1 : 0,
-          this.inputValues[y][x + 1] > this.threshold ? 1 : 0,
-          this.inputValues[y + 1][x + 1] > this.threshold ? 1 : 0,
-          this.inputValues[y + 1][x] > this.threshold ? 1 : 0
+					this.inputValues[y][x] > this.currentThreshold ? 1 : 0,
+          this.inputValues[y][x + 1] > this.currentThreshold ? 1 : 0,
+          this.inputValues[y + 1][x + 1] > this.currentThreshold ? 1 : 0,
+          this.inputValues[y + 1][x] > this.currentThreshold ? 1 : 0
 				);
 
         this.ctx.beginPath();
-        this.ctx.lineWidth = this.threshold % 25 === 0 ? 2 : 1;
+        this.ctx.lineWidth = this.currentThreshold % (this.thresholdIncrement * 5) === 0 ? 2 : 1;
         this.ctx.strokeStyle = '#EDEDED80';
 
         let nw = this.inputValues[y][x];
         let ne = this.inputValues[y][x + 1];
         let se = this.inputValues[y + 1][x + 1];
         let sw = this.inputValues[y + 1][x];
-        let a = [x * this.res + this.res * this.linInterpolate(nw, ne), y * this.res];
-        let b = [
-          x * this.res + this.res,
-          y * this.res + this.res * this.linInterpolate(ne, se)
-        ];
-        let c = [
-          x * this.res + this.res * this.linInterpolate(sw, se),
-          y * this.res + this.res
-        ];
-        let d = [x * this.res, y * this.res + this.res * this.linInterpolate(nw, sw)];
-
+        // let a = [x * this.res + this.res * this.linInterpolate(nw, ne), y * this.res];
+        // let b = [
+        //   x * this.res + this.res,
+        //   y * this.res + this.res * this.linInterpolate(ne, se)
+        // ];
+        // let c = [
+        //   x * this.res + this.res * this.linInterpolate(sw, se),
+        //   y * this.res + this.res
+        // ];
+        // let d = [x * this.res, y * this.res + this.res * this.linInterpolate(nw, sw)];
+        let a, b, c, d;
 				switch (gridValue) {
 					case 1:
 					case 14:
+            c = [
+              x * this.res + this.res * this.linInterpolate(sw, se),
+              y * this.res + this.res
+            ];
+            d = [x * this.res, y * this.res + this.res * this.linInterpolate(nw, sw)];
 						this.line(d, c);
 						break;
 					case 2:
 					case 13:
+            b = [
+              x * this.res + this.res,
+              y * this.res + this.res * this.linInterpolate(ne, se)
+            ];
+            c = [
+              x * this.res + this.res * this.linInterpolate(sw, se),
+              y * this.res + this.res
+            ];
 						this.line(b, c);
 						break;
 					case 3:
 					case 12:
+            b = [
+              x * this.res + this.res,
+              y * this.res + this.res * this.linInterpolate(ne, se)
+            ];
+            d = [x * this.res, y * this.res + this.res * this.linInterpolate(nw, sw)];
 						this.line(d, b);
 						break;
 					case 11:
 					case 4:
+            a = [x * this.res + this.res * this.linInterpolate(nw, ne), y * this.res];
+            b = [
+              x * this.res + this.res,
+              y * this.res + this.res * this.linInterpolate(ne, se)
+            ];
 						this.line(a, b);
 						break;
 					case 5:
+            a = [x * this.res + this.res * this.linInterpolate(nw, ne), y * this.res];
+            b = [
+              x * this.res + this.res,
+              y * this.res + this.res * this.linInterpolate(ne, se)
+            ];
+            c = [
+              x * this.res + this.res * this.linInterpolate(sw, se),
+              y * this.res + this.res
+            ];
+            d = [x * this.res, y * this.res + this.res * this.linInterpolate(nw, sw)];
 						this.line(d, a);
 						this.line(c, b);
 						break;
 					case 6:
 					case 9:
+            a = [x * this.res + this.res * this.linInterpolate(nw, ne), y * this.res];
+            c = [
+              x * this.res + this.res * this.linInterpolate(sw, se),
+              y * this.res + this.res
+            ];
 						this.line(c, a);
 						break;
 					case 7:
 					case 8:
+            a = [x * this.res + this.res * this.linInterpolate(nw, ne), y * this.res];
+            d = [x * this.res, y * this.res + this.res * this.linInterpolate(nw, sw)];
 						this.line(d, a);
 						break;
 					case 10:
+            a = [x * this.res + this.res * this.linInterpolate(nw, ne), y * this.res];
+            b = [
+              x * this.res + this.res,
+              y * this.res + this.res * this.linInterpolate(ne, se)
+            ];
+            c = [
+              x * this.res + this.res * this.linInterpolate(sw, se),
+              y * this.res + this.res
+            ];
+            d = [x * this.res, y * this.res + this.res * this.linInterpolate(nw, sw)];
 						this.line(a, b);
 						this.line(c, d);
 						break;
@@ -163,7 +219,7 @@ export class TopoComponent implements OnInit {
       return 0;
     }
   
-    return y0 + ((y1 - y0) * (this.threshold - x0)) / (x1 - x0);
+    return y0 + ((y1 - y0) * (this.currentThreshold - x0)) / (x1 - x0);
   }
 
   binaryToType(nw: any, ne: any, se: any, sw: any) {
