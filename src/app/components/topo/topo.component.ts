@@ -95,7 +95,7 @@ export class TopoComponent implements OnInit {
 
         this.ctx.beginPath();
         this.ctx.lineWidth = this.threshold % 25 === 0 ? 2 : 1;
-        this.ctx.strokeStyle = '#191D1C80';
+        this.ctx.strokeStyle = '#EDEDED80';
 
         let nw = this.inputValues[y][x];
         let ne = this.inputValues[y][x + 1];
