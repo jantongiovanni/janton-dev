@@ -19,13 +19,10 @@ export class TopoComponent implements OnInit {
   canvas!: HTMLCanvasElement;
   ctx!: CanvasRenderingContext2D;
 
-  inputVal = 50;
-  threshold = 30;
-
-  res = 20;
+  threshold = 10;
+  res = 8;
   cols = 0;
   rows = 0;
-
   zOffset = 0;
 
   ngOnInit() {
@@ -67,51 +64,13 @@ export class TopoComponent implements OnInit {
 
   animate() {
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.zOffset += 0.0005;
-
-    this.threshold = 10;
+    this.zOffset += 0.0002;
     this.generateNoise();
-    this.generateTypes();
-    this.drawLines();
-
-    this.threshold = 20;
-    this.generateNoise();
-    this.generateTypes();
-    this.drawLines();
-
-    this.threshold = 30;
-    this.generateNoise();
-    this.generateTypes();
-    this.drawLines();
-
-    this.threshold = 40;
-    this.generateNoise();
-    this.generateTypes();
-    this.drawLines();
-
-    this.threshold = 50;
-    this.generateNoise();
-    this.generateTypes();
-    this.drawLines();
-
-    this.threshold = 60;
-    this.generateTypes();
-    this.drawLines();
-
-    this.threshold = 70;
-    this.generateNoise();
-    this.generateTypes();
-    this.drawLines();
-
-    this.threshold = 80;
-    this.generateNoise();
-    this.generateTypes();
-    this.drawLines();
-
-    this.threshold = 90;
-    this.generateNoise();
-    this.generateTypes();
-    this.drawLines();
+    for (let threshold = 0; threshold <= 100; threshold += 5) {
+      this.threshold = threshold;
+      this.generateTypes();
+      this.drawLines();
+    }
     requestAnimationFrame(() => this.animate());
   }
 
@@ -119,12 +78,7 @@ export class TopoComponent implements OnInit {
     for (let y = 0; y < this.rows; y++) {
       this.inputValues[y] = [];
       for (let x = 0; x <= this.cols; x++) {
-        this.inputValues[y][x] = noise(x * 0.05, y * 0.05, this.zOffset) * (this.inputVal * 2);
-
-        //debug
-        // this.ctx.fillStyle = `rgb(0, ${(Math.round(this.inputValues[y][x]) - 25) * 5}, ${255 - (Math.round(this.inputValues[y][x] - 25) * 10)})`;
-        // this.ctx.font = '8px Arial';
-        // this.ctx.fillText(this.inputValues[y][x].toFixed(1), x * this.res, y * this.res);
+        this.inputValues[y][x] = noise(x * 0.025, y * 0.025, this.zOffset) * 100;
       }
     }
   }
@@ -139,17 +93,13 @@ export class TopoComponent implements OnInit {
           this.inputValues[y + 1][x + 1] > this.threshold ? 1 : 0,
           this.inputValues[y + 1][x] > this.threshold ? 1 : 0
 				);
-
-        // this.ctx.fillStyle = `red`;
-        // this.ctx.font = '8px Arial';
-        // this.ctx.fillText(this.gridValues[y][x], x * this.res, y * this.res + 10 );
 			}
 		}
   }
 
   drawLines() {
 		this.ctx.beginPath();
-		this.ctx.lineWidth = 1;
+		this.ctx.lineWidth = this.threshold % 25 === 0 ? 2 : 1;
 		this.ctx.strokeStyle = '#191D1CBF';
 		for (let y = 0; y < this.gridValues.length; y++) {
 			for (let x = 0; x < this.gridValues[y].length; x++) {
