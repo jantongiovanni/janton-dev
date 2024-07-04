@@ -1,3 +1,4 @@
+import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { noise } from '@chriscourses/perlin-noise'
 
@@ -5,28 +6,32 @@ import { noise } from '@chriscourses/perlin-noise'
   selector: 'topo-map',
   standalone: true,
   imports: [
+    CommonModule,
   ],
   templateUrl: './topo.component.html',
   styleUrl: './topo.component.scss'
 })
 
 export class TopoComponent implements OnInit {
+  MAX_FPS = 0; // 0 = uncapped, testing only
+  fps = 0;
+  showFPS = true;
+
   inputValues: any[] = [];
+  thresholdValues: any[] = [];
 
   canvas!: HTMLCanvasElement;
   ctx!: CanvasRenderingContext2D;
 
-  thresholdIncrement = 5;
+  thresholdIncrement = 8;
   currentThreshold = 0;
-  res = 8;
+  res = 7;
   cols = 0;
   rows = 0;
   zOffset = 0;
 
-  fps = 0;
-
   ngOnInit() {
-    this.setupCanvas();   
+    this.setupCanvas();
     this.animate();
 
     //resume paused animation when tab is focused
@@ -38,6 +43,7 @@ export class TopoComponent implements OnInit {
   setupCanvas() {
     const canvas = document.getElementById('res-canvas') as HTMLCanvasElement;
     const ctx = canvas.getContext('2d');
+    
     if (!ctx) {
       return;
     } else {
@@ -70,7 +76,7 @@ export class TopoComponent implements OnInit {
         this.fps = Math.round(1000 / frameDuration);
         requestAnimationFrame(() => this.animate());
       }
-    }, 1000 / 144);
+    }, 1000 / this.MAX_FPS);
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.zOffset += 0.0004;
     this.generateNoise();
@@ -90,6 +96,10 @@ export class TopoComponent implements OnInit {
   }
 
   renderAtThreshold() {
+    this.ctx.beginPath();
+    this.ctx.strokeStyle = '#EDEDED80';
+    this.ctx.lineWidth = this.currentThreshold % (this.thresholdIncrement * 5) === 0 ? 2 : 1;
+
     for (let y = 0; y < this.inputValues.length - 1; y++) {
 			for (let x = 0; x < this.inputValues[y].length - 1; x++) {
         let gridValue = this.binaryToType(
@@ -98,10 +108,6 @@ export class TopoComponent implements OnInit {
           this.inputValues[y + 1][x + 1] > this.currentThreshold ? 1 : 0,
           this.inputValues[y + 1][x] > this.currentThreshold ? 1 : 0
 				);
-
-        this.ctx.beginPath();
-        this.ctx.lineWidth = this.currentThreshold % (this.thresholdIncrement * 5) === 0 ? 2 : 1;
-        this.ctx.strokeStyle = '#EDEDED80';
 
         let nw = this.inputValues[y][x];
         let ne = this.inputValues[y][x + 1];
@@ -204,9 +210,9 @@ export class TopoComponent implements OnInit {
 					default:
 						break;
 				}
-        this.ctx.stroke();
 			}
 		}
+    this.ctx.stroke();
 	}
 
   line(from: number[], to: number[]) {
