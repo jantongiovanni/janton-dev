@@ -78,12 +78,10 @@ topo-map {
 
   width: 100%;
   max-width: 60rem;
-  align-items:flex-start;
+  align-items: center;
   
-  height: 20rem;
+  height: 40rem;
   justify-content: center;
-
-
 }
 
 .header-text {
@@ -107,7 +105,7 @@ topo-map {
 
 .overlap {
   position: absolute;
-  top: calc(20rem - 12px);
+  top: calc(40rem - 12px);
   left: 0;
   z-index: 2;
 }
