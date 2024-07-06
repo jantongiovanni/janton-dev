@@ -13,7 +13,7 @@ import { noise } from '@chriscourses/perlin-noise'
 })
 
 export class TopoComponent implements OnInit {
-  MAX_FPS = 0; // 0 = uncapped
+  MAX_FPS = 144; // 0 = uncapped
   fps = 0;
   showFPS = true;
   frameValues: any[] = [];
