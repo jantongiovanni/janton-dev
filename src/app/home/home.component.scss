@@ -73,6 +73,8 @@ topo-map {
 }
 
 .header {
+  pointer-events:none;
+
   display: flex;
   flex-direction: column;
 
@@ -85,6 +87,8 @@ topo-map {
 }
 
 .header-text {
+  pointer-events:none;
+
   padding: 0 1rem;
   font-weight: 800;
 

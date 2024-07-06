@@ -13,12 +13,12 @@ import { noise } from '@chriscourses/perlin-noise'
 })
 
 export class TopoComponent implements OnInit {
-  MAX_FPS = 0; // 0 = uncapped, testing only
+  MAX_FPS = 0; // 0 = uncapped
   fps = 0;
   showFPS = true;
+  frameValues: any[] = [];
 
   inputValues: any[] = [];
-  thresholdValues: any[] = [];
 
   canvas!: HTMLCanvasElement;
   ctx!: CanvasRenderingContext2D;
@@ -30,15 +30,31 @@ export class TopoComponent implements OnInit {
   cols = 0;
   rows = 0;
   zOffset = 0;
+  baseZOffset = 0.0001;
+  zBoostValues: any[] = [];
+
+  isPaused = false;
+
+  mousePos = { x: 0, y: 0 };
+  mouseDown = true;
 
   ngOnInit() {
-    this.setupCanvas();
+    this.setupCanvas();  
     this.animate();
 
-    //resume paused animation when tab is focused
-    window.addEventListener('focus', () => {
-      this.animate();
-    });
+    //click listener
+    // this.canvas.addEventListener('mousedown', () => {
+    //   this.mouseDown = true;
+
+    //   //disable text selection for page
+    //   document.body.style.userSelect = 'none';
+    // });
+
+    // //mouse up listener
+    // window.addEventListener('mouseup', () => {
+    //   this.mouseDown = false;
+    //   document.body.style.userSelect = 'auto';
+    // });
   }
 
   setupCanvas() {
@@ -54,6 +70,18 @@ export class TopoComponent implements OnInit {
     this.canvasSize();
     window.addEventListener('resize', () => {
       this.canvasSize();
+    });
+
+    //initilize zBoostValues
+    for (let y = 0; y < this.rows; y++) {
+      this.zBoostValues[y] = [];
+      for (let x = 0; x <= this.cols; x++) {
+        this.zBoostValues[y][x] = 0;
+      }
+    }
+
+    this.canvas.addEventListener('mousemove', (e) => {
+      this.mousePos = { x: e.offsetX, y: e.offsetY };
     });
   }
 
@@ -71,15 +99,21 @@ export class TopoComponent implements OnInit {
   animate() {
     const startTime = performance.now();
     setTimeout(() => {
-      if (document.visibilityState === 'visible') {
-        const endTime = performance.now();
-        const frameDuration = endTime - startTime;
-        this.fps = Math.round(1000 / frameDuration);
-        requestAnimationFrame(() => this.animate());
+      const endTime = performance.now();
+      const frameDuration = endTime - startTime;
+      this.frameValues.push(Math.round(1000 / frameDuration));
+      if (this.frameValues.length > 60) {
+        this.fps = Math.round(this.frameValues.reduce((a, b) => a + b) / this.frameValues.length);
+        this.frameValues = [];
       }
+      requestAnimationFrame(() => this.animate());
     }, 1000 / this.MAX_FPS);
+    if (this.mouseDown) {
+      this.mouseOffset();
+    }
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    this.zOffset += 0.0001;
+    if (!this.isPaused) this.zOffset += this.baseZOffset;
+    
     this.generateNoise();
     for (let threshold = 0; threshold < 100; threshold += this.thresholdIncrement) {
       this.currentThreshold = threshold;
@@ -87,11 +121,34 @@ export class TopoComponent implements OnInit {
     }
   }
 
+  mouseOffset() {
+    //find the input value at the mouse location
+    let x = Math.floor(this.mousePos.x / this.res);
+    let y = Math.floor(this.mousePos.y / this.res);
+    if (this.inputValues[y] === undefined || this.inputValues[y][x] === undefined) return;
+    const incrementValue = 0.0025; // The value to increment by
+    const radius = 5; // Control the size of the circle
+    for (let i = -radius; i <= radius; i++) {
+      for (let j = -radius; j <= radius; j++) {
+        // Calculate the distance from the center (x, y) to the current cell
+        const distanceSquared = i * i + j * j;
+        const radiusSquared = radius * radius;
+    
+        // Check if the current cell is within the circle and not undefined
+        if (distanceSquared <= radiusSquared && this.zBoostValues[y + i]?.[x + j] !== undefined) {
+          //set value, larger increment closer to the center of the circle
+          this.zBoostValues[y + i][x + j] += incrementValue * (1 - distanceSquared / radiusSquared);
+        }
+      }
+    }
+  }
+
   generateNoise() {
     for (let y = 0; y < this.rows; y++) {
       this.inputValues[y] = [];
       for (let x = 0; x <= this.cols; x++) {
-        this.inputValues[y][x] = noise(x * 0.025, y * 0.025, this.zOffset) * 100;
+        this.inputValues[y][x] = noise(x * 0.02, y * 0.02, this.zOffset + this.zBoostValues[y][x]) * 100;
+        this.zBoostValues[y][x] *= 0.99;
       }
     }
   }
@@ -231,5 +288,9 @@ export class TopoComponent implements OnInit {
   binaryToType(nw: any, ne: any, se: any, sw: any) {
     let a = [nw, ne, se, sw];
     return a.reduce((res: number, x: number) => (res << 1) | x);
+  }
+
+  togglePause() {
+    this.isPaused = !this.isPaused;
   }
 }
