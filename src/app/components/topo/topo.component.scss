@@ -4,13 +4,12 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: 40rem;
+  height: 30rem;
   position: relative;
 }
 
 #res-canvas {
   width: 100%;
-  height: 20rem;
   object-fit: contain;
 }
 

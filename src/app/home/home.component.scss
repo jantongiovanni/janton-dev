@@ -82,7 +82,7 @@ topo-map {
   max-width: 60rem;
   align-items: center;
   
-  height: 40rem;
+  height: 30rem;
   justify-content: center;
 }
 
@@ -109,7 +109,7 @@ topo-map {
 
 .overlap {
   position: absolute;
-  top: calc(40rem - 12px);
+  top: calc(30rem - 12px);
   left: 0;
   z-index: 2;
 }
