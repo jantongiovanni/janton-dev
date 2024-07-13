@@ -13,7 +13,7 @@ import { noise } from '@chriscourses/perlin-noise'
 })
 
 export class TopoComponent implements OnInit {
-  MAX_FPS = 144; // 0 = uncapped
+  MAX_FPS = 0; // 0 = uncapped
   fps = 0;
   showFPS = true;
   frameValues: any[] = [];
@@ -33,9 +33,12 @@ export class TopoComponent implements OnInit {
   baseZOffset = 0.0001;
   zBoostValues: any[] = [];
 
+  noiseMin = 100;
+  noiseMax = 0;
+
   isPaused = false;
 
-  mousePos = { x: 0, y: 0 };
+  mousePos = { x: -99, y: -99 };
   mouseDown = true;
 
   ngOnInit() {
@@ -115,10 +118,15 @@ export class TopoComponent implements OnInit {
     if (!this.isPaused) this.zOffset += this.baseZOffset;
     
     this.generateNoise();
-    for (let threshold = 0; threshold < 100; threshold += this.thresholdIncrement) {
-      this.currentThreshold = threshold;
+    
+    const roundedNoiseMin = Math.floor(this.noiseMin / this.thresholdIncrement) * this.thresholdIncrement;
+    const roundedNoiseMax = Math.ceil(this.noiseMax / this.thresholdIncrement) * this.thresholdIncrement;
+    for (let threshold = roundedNoiseMin; threshold < roundedNoiseMax; threshold += this.thresholdIncrement) {
+     this.currentThreshold = threshold;
       this.renderAtThreshold();
     }
+    this.noiseMin = 100;
+    this.noiseMax = 0;
   }
 
   mouseOffset() {
@@ -147,10 +155,15 @@ export class TopoComponent implements OnInit {
     for (let y = 0; y < this.rows; y++) {
       this.inputValues[y] = [];
       for (let x = 0; x <= this.cols; x++) {
-        this.inputValues[y][x] = noise(x * 0.02, y * 0.02, this.zOffset + this.zBoostValues[y][x]) * 100;
-        this.zBoostValues[y][x] *= 0.99;
+        this.inputValues[y][x] = noise(x * 0.02, y * 0.02, this.zOffset + this.zBoostValues[y]?.[x]) * 100;
+        if (this.inputValues[y][x] < this.noiseMin) this.noiseMin = this.inputValues[y][x];
+        if (this.inputValues[y][x] > this.noiseMax) this.noiseMax = this.inputValues[y][x];
+        if (this.zBoostValues[y] !== undefined) {
+          this.zBoostValues[y][x] *= 0.99;
+        }
       }
     }
+    //console.log(this.inputValues);
   }
 
   renderAtThreshold() {
@@ -160,7 +173,7 @@ export class TopoComponent implements OnInit {
 
     for (let y = 0; y < this.inputValues.length - 1; y++) {
 			for (let x = 0; x < this.inputValues[y].length - 1; x++) {
-        //check if every value in the square is above or below the threshold
+        //check if every value in the square is above or below the threshold (+100 fps)
         if (this.inputValues[y][x] > this.currentThreshold && this.inputValues[y][x + 1] > this.currentThreshold && this.inputValues[y + 1][x + 1] > this.currentThreshold && this.inputValues[y + 1][x] > this.currentThreshold) continue;
         if (this.inputValues[y][x] < this.currentThreshold && this.inputValues[y][x + 1] < this.currentThreshold && this.inputValues[y + 1][x + 1] < this.currentThreshold && this.inputValues[y + 1][x] < this.currentThreshold) continue;
 
