@@ -62,7 +62,7 @@ export class TopoComponent implements OnInit {
 
   setupCanvas() {
     const canvas = document.getElementById('res-canvas') as HTMLCanvasElement;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false });
     
     if (!ctx) {
       return;
@@ -74,14 +74,6 @@ export class TopoComponent implements OnInit {
     window.addEventListener('resize', () => {
       this.canvasSize();
     });
-
-    //initilize zBoostValues
-    for (let y = 0; y < this.rows; y++) {
-      this.zBoostValues[y] = [];
-      for (let x = 0; x <= this.cols; x++) {
-        this.zBoostValues[y][x] = 0;
-      }
-    }
 
     this.canvas.addEventListener('mousemove', (e) => {
       this.mousePos = { x: e.offsetX, y: e.offsetY };
@@ -97,6 +89,14 @@ export class TopoComponent implements OnInit {
     this.canvas.style.height = rect.height + 'px';
     this.cols = Math.floor(this.canvas.width / this.res) + 1;
     this.rows = Math.floor(this.canvas.height / this.res) + 1;
+
+    //initialize zBoostValues
+    for (let y = 0; y < this.rows; y++) {
+      this.zBoostValues[y] = [];
+      for (let x = 0; x <= this.cols; x++) {
+        this.zBoostValues[y][x] = 0;
+      }
+    }
   }
 
   animate() {
@@ -109,7 +109,9 @@ export class TopoComponent implements OnInit {
         this.fps = Math.round(this.frameValues.reduce((a, b) => a + b) / this.frameValues.length);
         this.frameValues = [];
       }
-      requestAnimationFrame(() => this.animate());
+      if (!this.isPaused) {
+        requestAnimationFrame(() => this.animate());
+      }
     }, 1000 / this.MAX_FPS);
     if (this.mouseDown) {
       this.mouseOffset();
@@ -122,7 +124,7 @@ export class TopoComponent implements OnInit {
     const roundedNoiseMin = Math.floor(this.noiseMin / this.thresholdIncrement) * this.thresholdIncrement;
     const roundedNoiseMax = Math.ceil(this.noiseMax / this.thresholdIncrement) * this.thresholdIncrement;
     for (let threshold = roundedNoiseMin; threshold < roundedNoiseMax; threshold += this.thresholdIncrement) {
-     this.currentThreshold = threshold;
+      this.currentThreshold = threshold;
       this.renderAtThreshold();
     }
     this.noiseMin = 100;
@@ -305,5 +307,9 @@ export class TopoComponent implements OnInit {
 
   togglePause() {
     this.isPaused = !this.isPaused;
+
+    if (!this.isPaused) {
+      this.animate();
+    }
   }
 }
