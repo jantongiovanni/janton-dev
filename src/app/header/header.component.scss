@@ -1,8 +1,33 @@
 @import 'variables';
 
-.header {
+.header-title {
   display: flex;
-  width: 100%;
-  border-top: solid .25rem $accent-primary;
-  border-bottom: solid .0625rem $white;
+
+  font-weight: 300;
+
+  @media (max-width: $mobile) {
+    flex-direction: column;
+    font-size: calc(80px + ((150 - 80) * (100vw - 390px) / (960 - 390)));
+    font-weight: 300;
+    line-height: 80%;
+    letter-spacing: -.05em;
+  }
+
+  @media (min-width: $mobile) {
+    flex-direction: row;
+    font-size: 170px;
+    line-height: 84%;
+    letter-spacing: -.07em;
+  }
+}
+
+.header-br {
+  height: 0;
+  @media (min-width: $mobile) {
+    display: none;
+  }
+}
+
+.header-right-align {
+  text-align: right;
 }
