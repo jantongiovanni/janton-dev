@@ -13,5 +13,4 @@ import { TopoComponent } from '../components/topo/topo.component';
   styleUrl: './home.component.scss'
 })
 export class HomeComponent {
-  currentYear = new Date().getFullYear();
 }
