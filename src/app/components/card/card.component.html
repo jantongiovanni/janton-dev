@@ -1,0 +1,30 @@
+<div class="rounded-container project-card">
+  <div class="project-card-content">
+    <h3>{{ data[key].title }}</h3>
+    <p class="project-card-description">{{ data[key].description }}</p>
+    <div class="chips">
+      <div class="chip" *ngFor="let chip of data[key].chips">
+        {{ chip }}
+      </div>
+    </div>
+  </div>
+  <div class="project-card-images">
+    <img *ngFor="let image of data[key].images" [src]="image" alt="Project Image">
+  </div>
+  <div class="project-links-container">
+    <div *ngIf="data[key].pageLink" class="card-link">
+      <a [href]="data[key].pageLink" target="_blank">
+        ->
+      </a>
+    </div>
+    <div class="card-link-small-container">
+      <div *ngIf="data[key].pageLink" class="card-link">
+        <a [href]="data[key].storeLink" target="_blank">store</a>
+      </div>
+      <div *ngIf="data[key].githubLink" class="card-link">
+        <a [href]="data[key].githubLink" target="_blank">git</a>
+      </div>
+    </div>
+   
+  </div>
+</div>

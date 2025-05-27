@@ -3,21 +3,16 @@ $font-family: 'Nunito Sans', sans-serif;
 $white: #FFFFFF;
 $black: #000000;
 
-$background-light: #D5D0C3; //TODO: can add this as a toggle
+
+// $background-primary: hsl(240 10% 3.9%);
+// border-color: hsl(240 3.7% 15.9%);
+// $accent-primary: #EDEDED;
 
 
+$background-primary: #0f172a;
+$border-color: #47556b;//hsl(240, 5%, 30%);//#e2e8f0;
+$accent-primary: #e2e8f0;
+$text-primary: #94a3b8;
 
-// $background-primary: #909074;
-// $accent-primary: #191D1C;
-// $accent-primary-50: #191D1C80;
-
-$background-primary: #000000;
-$accent-primary: #EDEDED;
-$accent-primary-50: #EDEDED80;
-
-$accent-secondary: #1F1F1F;
-
-$border-space: 4rem;
-
-//media queries
-$mobile: 768px;
+$chip-background: #2dd4bf1a;
+$accent-text: #5eead4;

@@ -1,20 +1,17 @@
 <header>
   <div>
-
   </div>
-
-
 </header>
-<div class="body">
+<div class="home-page">
   <div class="border-wrapper dashed-border">
     <div class="container-wrapper dashed-border header-container">
       <h1>Hi there! I'm Joe.</h1>
       <p class="header-description">
-        I've worked for 5 years as a front end developer on mobile and web, and I love getting to make  cool things every day, both for work and on personal projects. 
+        I've worked for 5 years as a front end developer on mobile and web, and I love getting to make cool things every day, both for work and for personal projects. 
         <br><br>
         Check a few out below!
       </p>
-      <div class="button-container">
+      <!-- <div class="button-container">
               
         <button type="button" id="open-extension-settings" class="button smaller-button">
           Extension Settings
@@ -26,7 +23,7 @@
           Chrome Appearance Settings
           <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 32 32" style="margin-left: 0.25rem;"><path fill="none" stroke="black" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M22 3h7v7m-1.5-5.5L20 12m-3-7H8a3 3 0 0 0-3 3v16a3 3 0 0 0 3 3h16a3 3 0 0 0 3-3v-9"/></svg>
         </button>
-      </div>
+      </div> -->
     </div>
   </div>
   
@@ -36,13 +33,9 @@
         <div class="options-header">
           <h2>Projects</h2>
         </div>
-        <div class="project-container">
-          <div class="project-card">
-            <h3>Project 1</h3>
-            <p>Description of Project 1</p>
-          </div>
-          
-        </div>
+          <app-card [key]="'customNewTabRedirect'"></app-card>
+          <app-card [key]="'topoMap'"></app-card>
+          <app-card [key]="'jantondev'"></app-card>
       </div>
       <div class="rounded-container">
         <div class="options-header">
@@ -50,8 +43,8 @@
         </div>
         <div class="project-container">
           <div class="project-card">
-            <h3>Project 1</h3>
-            <p>Description of Project 1</p>
+            <h3>work 1</h3>
+            <p>Description of work 1</p>
           </div>
           
         </div>
@@ -65,7 +58,6 @@
             <h3>Project 1</h3>
             <p>Description of Project 1</p>
           </div>
-          
         </div>
       </div>
     </div>

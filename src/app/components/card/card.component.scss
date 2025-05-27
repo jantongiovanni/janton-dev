@@ -1,0 +1,102 @@
+@import 'variables';
+
+:host {
+  width: 100%;
+}
+
+.project-card {
+  height: 12rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+}
+
+.project-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+}
+
+.project-card-description {
+  flex: 1;
+}
+
+.chips {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  align-items: flex-end;
+
+  .chip {
+    background-color: $chip-background;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $accent-text;
+  }
+}
+
+.project-card-images {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  justify-content: flex-end;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+
+  img {
+    height: 10rem;
+    object-fit: cover;
+    border-radius: 0.5rem;
+
+    @media (max-width: 768px) {
+      width: 100%;
+      max-width: unset;
+      height: unset;
+    }
+  }
+}
+
+.project-links-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  justify-content: flex-end;
+  //flex: 1;
+  height: 10rem;
+  width: 10rem;
+
+  .card-link {
+    width: 100%;
+    height: 100%;
+    border: 1px solid $border-color;
+    border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $accent-text;
+    text-decoration: none;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-link-small-container {
+    display: flex;
+    height: 100%;
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+}
