@@ -1,4 +1,8 @@
 <div class="rounded-container project-card">
+  <div class="project-card-images">
+    <img *ngFor="let image of data[key].images" [src]="image" alt="Project Image">
+  </div>
+  
   <div class="project-card-content">
     <h3>{{ data[key].title }}</h3>
     <p class="project-card-description">{{ data[key].description }}</p>
@@ -7,11 +11,31 @@
         {{ chip }}
       </div>
     </div>
+    <div class="project-links-container">
+      <div *ngIf="data[key].demoLink" class="card-link">
+        <a [href]="data[key].demoLink" target="_blank">
+          🔴 Demo
+        </a>
+      </div>
+      <div *ngIf="data[key].githubLink" class="card-link">
+        <a [href]="data[key].githubLink" target="_blank">
+          🐙 Code
+        </a>
+      </div>
+      <div *ngIf="data[key].storeLink" class="card-link">
+        <a [href]="data[key].storeLink" target="_blank">
+          🛒 Store
+        </a>
+      </div>
+      <div *ngIf="data[key].pageLink" class="card-link">
+        <a [href]="data[key].pageLink" target="_blank">
+          💁‍♂️ About
+        </a>
+      </div>
+    </div>
   </div>
-  <div class="project-card-images">
-    <img *ngFor="let image of data[key].images" [src]="image" alt="Project Image">
-  </div>
-  <div class="project-links-container">
+
+  <!-- <div class="project-links-container">
     <div *ngIf="data[key].pageLink" class="card-link">
       <a [href]="data[key].pageLink" target="_blank">
         ->
@@ -26,5 +50,5 @@
       </div>
     </div>
    
-  </div>
+  </div> -->
 </div>
