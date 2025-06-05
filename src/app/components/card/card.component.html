@@ -12,43 +12,42 @@
       </div>
     </div>
     <div class="project-links-container">
-      <div *ngIf="data[key].demoLink" class="card-link">
-        <a [href]="data[key].demoLink" target="_blank">
-          🔴 Demo
-        </a>
+      <a [href]="data[key].demoLink" target="_blank" *ngIf="data[key].demoLink" class="card-link">
+        <img src="assets/icons/mdi--codepen.svg" alt="codepen">
+        Demo
+      </a>
+      <a [href]="data[key].githubLink" target="_blank" *ngIf="data[key].githubLink" class="card-link">
+        <img src="assets/icons/mdi--github.svg" alt="github">
+        Code
+      </a>
+      <a [href]="data[key].storeLink" target="_blank" *ngIf="data[key].storeLink" class="card-link">
+        <img src="assets/icons/mdi--google-chrome.svg" alt="chrome">
+        Store
+      </a>
+      <a [href]="data[key].pageLink" target="_blank" *ngIf="data[key].pageLink" class="card-link">
+        <img src="assets/icons/mdi--arrow-top-right.svg" alt="info">
+        About
+      </a>
+    </div>
+  </div>
+  <div class="timeline-container" *ngIf="data[key].timeline">
+    <div class="timeline-entry" *ngFor="let entry of data[key].timeline">
+      <div class="timeline-date">
+        <div class="date-range">
+          <span>{{ entry.startDate }}</span> - <span>{{ entry.endDate }}</span>
+        </div>
       </div>
-      <div *ngIf="data[key].githubLink" class="card-link">
-        <a [href]="data[key].githubLink" target="_blank">
-          🐙 Code
-        </a>
-      </div>
-      <div *ngIf="data[key].storeLink" class="card-link">
-        <a [href]="data[key].storeLink" target="_blank">
-          🛒 Store
-        </a>
-      </div>
-      <div *ngIf="data[key].pageLink" class="card-link">
-        <a [href]="data[key].pageLink" target="_blank">
-          💁‍♂️ About
-        </a>
+      <div class="timeline-content">
+        <h4>{{ entry.title }}</h4>
+        <p class="timeline-description">{{ entry.description }}</p>
+        <div class="chips" *ngIf="entry.chips">
+          <div class="chip" *ngFor="let chip of entry.chips">
+            {{ chip }}
+          </div>
+        </div>
       </div>
     </div>
   </div>
-
-  <!-- <div class="project-links-container">
-    <div *ngIf="data[key].pageLink" class="card-link">
-      <a [href]="data[key].pageLink" target="_blank">
-        ->
-      </a>
-    </div>
-    <div class="card-link-small-container">
-      <div *ngIf="data[key].pageLink" class="card-link">
-        <a [href]="data[key].storeLink" target="_blank">store</a>
-      </div>
-      <div *ngIf="data[key].githubLink" class="card-link">
-        <a [href]="data[key].githubLink" target="_blank">git</a>
-      </div>
-    </div>
-   
-  </div> -->
 </div>
+
+

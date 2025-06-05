@@ -13,7 +13,7 @@ import { Component, Input } from '@angular/core';
 export class CardComponent {
   @Input() key: string = '';
 
-   data: { [key: string]: { 
+  data: { [key: string]: { 
     title: string;
     description: string,
     chips?: string[],
@@ -22,7 +22,14 @@ export class CardComponent {
     storeLink?: string,
     githubLink?: string,
     demoLink?: string,
-  } } = {
+    timeline? : {
+      startDate: string,
+      endDate: string,
+      title: string,
+      description: string,
+      chips?: string[],
+    }[],
+  }} = {
     customNewTabRedirect: {
       title: 'Custom New Tab Redirect',
       description: 'A fast and customizable chrome extension for controlling a new tab page.',
@@ -47,6 +54,27 @@ export class CardComponent {
       images: ['/assets/images/jantondev.png'],
       pageLink: 'https://janton.dev',
       githubLink: 'https://github.com/jantongiovanni/janton-dev',
+    },
+    bizzycar: {
+      title: 'Frontend Engineer · BizzyCar',
+      description: 'Build, style, and maintain critical components used to construct BizzyCar\'s frontend, across internal and customer-facing applications on mobile and the web to create a first of its kind Automated Service Recall Management Platform.',
+      images: ['/assets/images/bizzycar.png'],
+      timeline: [
+        {
+          startDate: '2021',
+          endDate: 'Present',
+          title: 'Web · BizzyCar Hive',
+          description: 'Developing web applications for customer facing and internal products, architected new platforms, pages and features, such as: Internal Dialer platform, Message Center, Mobile Service Dispatcher, Self Serve Scheduling, and public landing pages.\n\n-Working together with other team members to regularly deliver high quality, well tested, and on time features through an Agile driven development process.\n\n-Integration and support of FullCalendar components, Google Maps API for displaying maps, markers and routes, and full time zone consistency across all apps for accurate scheduling with Luxon.\n\n-Building emails with SendGrid and mjml.\n\n-Thorough Unit testing with Jasmine and UI driven tests with Cypress.\n\n-Identifying and resolving production issues.\n\n-Implementing best practice methods for performance as well as detecting and optimizing areas of improvement for the existing codebase.',
+          chips: ['Angular', 'Typescript', 'SCSS', 'HTML', 'Luxon', 'Google Maps API' , 'SendGrid', 'FullCalendar', 'Jasmine', 'Cypress', 'Agile', 'mjml'],
+        },
+        {
+          startDate: '2021',
+          endDate: '2023',
+          title: 'Mobile · BizzyCar Driver App',
+          description: 'Lead development of a mobile application for iOS and Android\n\n-Worked with Product, Design, and Backend teams to build an app for drivers and mobile service technicians to manage, navigate to, and work on appointments\n\n-Deployed the app to Google and Apple app stores\n\n-Implemented state management, bridging native components, permissions handling\n\n-Integrated Mapbox for in-app navigation\n\n-Created a Multi-point Inspection tool\n\n-Handled React Native upgrades over multiple major versions',
+          chips: ['React Native', 'Typescript', 'SCSS', 'HTML', 'iOS', 'Android', 'Swift', 'Kotlin', 'Redux', 'Mapbox', 'Agile'],
+        },
+      ]
     }
   };
 

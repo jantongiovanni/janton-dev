@@ -5,7 +5,7 @@
 }
 
 .project-card {
-  height: 12rem;
+  min-height: 12rem;
   padding: 1rem;
   display: flex;
   flex-direction: row;
@@ -21,7 +21,7 @@
   display: flex;
   flex-direction: column;
   flex: 1;
-  height: 100%;
+  //height: 100%;
 }
 
 
@@ -80,18 +80,99 @@
 }
 
 .card-link {
-  border: 1px solid $border-color;
+  outline: 1px solid $border-color;
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
   font-size: 0.875rem;
   font-weight: 500;
-  color: $accent-text;
   text-align: center;
   display: flex;
   align-items: center;
   justify-content: center;
+  text-decoration: none;
+  gap: 0.3rem;
+}
 
-  > a {
-    text-decoration: none;
+.card-link:hover {
+  filter: $accent-text-filter;
+}
+
+//card link tab focus same as hover
+.card-link:focus {
+  border: 1px solid $accent-text;
+  filter: $accent-text-filter;
+  outline: none;
+}
+
+// Timeline styles
+.timeline-container {
+  margin-top: 1rem;
+  //padding: 1rem;
+}
+
+.timeline-entry {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.timeline-date {
+  min-width: 16.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  .date-range {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    //background-color: $chip-background;
+    padding-top: 0.15rem;
+    //border-radius: 0.25rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $text-primary;
+    width: 100%;
+    text-align: center;
+
+    > span {
+      color: $text-primary;
+    }
+  }
+}
+
+.timeline-content {
+  flex: 1;
+
+  h4 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+  }
+
+  .timeline-description {
+    margin: 0 0 0.5rem 0;
+    white-space: pre-line;
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline-entry {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .timeline-date {
+    min-width: unset;
+    width: 100%;
+
+    .timeline-line {
+      display: none;
+    }
   }
 }

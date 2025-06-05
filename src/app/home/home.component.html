@@ -5,7 +5,8 @@
 <div class="home-page">
   <div class="border-wrapper dashed-border">
     <div class="container-wrapper dashed-border header-container">
-      <h1>Hi there! I'm Joe.</h1>
+      <!-- <h1>Hey there! I'm Joe.</h1> -->
+      <h1>Hey! 👋 I'm Joe. 🤝<br>Nice to meet ya.</h1>
       <p class="header-description">
         I've worked for 5 years as a front end developer on mobile and web, and I love getting to make cool things every day, both for work and for personal projects. 
         <br><br>
@@ -33,21 +34,17 @@
         <div class="options-header">
           <h2>Projects</h2>
         </div>
-          <app-card [key]="'customNewTabRedirect'"></app-card>
-          <app-card [key]="'topoMap'"></app-card>
-          <app-card [key]="'jantondev'"></app-card>
+        <app-card [key]="'customNewTabRedirect'"></app-card>
+        <app-card [key]="'topoMap'"></app-card>
+        <app-card [key]="'jantondev'"></app-card>
       </div>
       <div class="rounded-container">
         <div class="options-header">
           <h2>Work</h2>
         </div>
-        <div class="project-container">
-          <div class="project-card">
-            <h3>work 1</h3>
-            <p>Description of work 1</p>
-          </div>
-          
-        </div>
+        <app-card [key]="'bizzycar'"></app-card>
+        <app-card [key]="'work2'"></app-card>
+        <app-card [key]="'work3'"></app-card>
       </div>
       <div class="rounded-container">
         <div class="options-header">
