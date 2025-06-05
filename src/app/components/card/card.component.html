@@ -39,7 +39,9 @@
       </div>
       <div class="timeline-content">
         <h4>{{ entry.title }}</h4>
-        <p class="timeline-description">{{ entry.description }}</p>
+        <ul>
+          <li class="timeline-description" *ngFor="let description of entry.description">{{ description }}</li>
+        </ul>
         <div class="chips" *ngIf="entry.chips">
           <div class="chip" *ngFor="let chip of entry.chips">
             {{ chip }}

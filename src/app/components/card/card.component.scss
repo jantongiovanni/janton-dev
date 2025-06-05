@@ -132,6 +132,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: flex-end;
+    gap: 0.25rem;
     //background-color: $chip-background;
     padding-top: 0.15rem;
     //border-radius: 0.25rem;
@@ -155,9 +156,16 @@
     font-size: 1.1rem;
   }
 
+  ul {
+    padding-inline-start: 0.5rem;
+    list-style-type: "·";
+    color: $text-primary;
+  }
+
   .timeline-description {
     margin: 0 0 0.5rem 0;
-    white-space: pre-line;
+    padding-left: 0.5rem;
+    color: $text-primary;
   }
 }
 
