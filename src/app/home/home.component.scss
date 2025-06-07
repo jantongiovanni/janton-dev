@@ -33,7 +33,24 @@ h1 {
 }
 
 .header-container {
-  gap: 0.25rem;
+  gap: 1rem;
+  display: flex;
+  flex-direction: row;
+
+  // rounded container + rounded container no extra margin
+  & > .rounded-container {
+    & + .rounded-container {
+      margin: 0;
+    }
+  }
+}
+
+.header-content {
+}
+
+.header-demo {
+  padding: 0;
+  overflow: hidden;
 }
 
 .button-container {

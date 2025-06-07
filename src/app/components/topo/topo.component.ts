@@ -15,7 +15,7 @@ import { noise } from '@chriscourses/perlin-noise'
 export class TopoComponent implements OnInit {
   MAX_FPS = 0; // 0 = uncapped
   fps = 0;
-  showFPS = true;
+  showFPS = false;
   frameValues: any[] = [];
 
   inputValues: any[] = [];
@@ -118,6 +118,10 @@ export class TopoComponent implements OnInit {
     }
     this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
     if (!this.isPaused) this.zOffset += this.baseZOffset;
+
+    //set canvas background color
+    this.ctx.fillStyle = '#0f172a';
+    this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     
     this.generateNoise();
     
@@ -170,7 +174,7 @@ export class TopoComponent implements OnInit {
 
   renderAtThreshold() {
     this.ctx.beginPath();
-    this.ctx.strokeStyle = '#EDEDED80';
+    this.ctx.strokeStyle = 'white';
     this.ctx.lineWidth = this.currentThreshold % (this.thresholdIncrement * this.thickLineThresholdMultiple) === 0 ? 2 : 1;
 
     for (let y = 0; y < this.inputValues.length - 1; y++) {
