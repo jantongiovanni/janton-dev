@@ -36,8 +36,12 @@ h1 {
   gap: 1rem;
   display: flex;
   flex-direction: row;
+  //width: 100%;
 
-  // rounded container + rounded container no extra margin
+  @media (max-width: 768px) {
+    flex-direction: column;
+  }
+
   & > .rounded-container {
     & + .rounded-container {
       margin: 0;
@@ -46,11 +50,23 @@ h1 {
 }
 
 .header-content {
+  flex: 1;
+  padding: 0;
+
+  .header-content-inner {
+    padding: 2.5rem;
+  }
 }
 
 .header-demo {
+  flex: 1;
+  flex-shrink: 0;
   padding: 0;
   overflow: hidden;
+
+  @media (max-width: 768px) {
+    max-height: 10rem;
+  }
 }
 
 .button-container {
