@@ -83,10 +83,11 @@ export class TopoComponent implements OnInit {
   canvasSize() {
     const rect = this.canvas.parentElement?.getBoundingClientRect() || this.canvas.getBoundingClientRect();
     this.canvas.width = rect.width * devicePixelRatio;
-    this.canvas.height = rect.height * devicePixelRatio;
+    //add 2 pixels to the height for border on small screens not being calculated correctly, overflow will still be hidden
+    this.canvas.height = (rect.height * devicePixelRatio) + 2; 
     this.ctx.scale(devicePixelRatio, devicePixelRatio);
     this.canvas.style.width = rect.width + 'px';
-    this.canvas.style.height = rect.height + 'px';
+    this.canvas.style.height = (rect.height + 2) + 'px';
     this.cols = Math.floor(this.canvas.width / this.res) + 1;
     this.rows = Math.floor(this.canvas.height / this.res) + 1;
 
