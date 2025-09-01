@@ -2,3 +2,8 @@
 @import 'assets/stylesheets/variables.scss';
 @import 'assets/stylesheets/general.scss';
 @import 'assets/stylesheets/button.scss';
+
+//overscroll color
+html, body {
+  background-color: $background-primary;
+}

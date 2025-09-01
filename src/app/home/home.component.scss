@@ -12,6 +12,12 @@
   font-family: "Nunito Sans", sans-serif;
 }
 
+.header-title {
+  @media (max-width: 768px) {
+    font-size: 3.5rem;
+  }
+}
+
 h1 {
   font-size: 4em;
 }
