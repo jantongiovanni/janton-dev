@@ -99,15 +99,13 @@
 
 //card link tab focus same as hover
 .card-link:focus {
-  border: 1px solid $accent-text;
+  outline: 1px solid $accent-text;
   filter: $accent-text-filter;
-  outline: none;
 }
 
 // Timeline styles
 .timeline-container {
   margin-top: 1rem;
-  //padding: 1rem;
 }
 
 .timeline-entry {

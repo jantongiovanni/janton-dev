@@ -1,0 +1,6 @@
+This favicon was generated using the following font:
+
+- Font Title: Nunito Sans
+- Font Author: undefined
+- Font Source: https://fonts.gstatic.com/s/nunitosans/v18/pe1kMImSLYBIv1o4X1M8cce4OdVisMz5nZRqy6cmmmU3t2FQWEAEOvV9wNvrwlNstMKW3Y6K5WMwXeVy3GboJ0kTHmq991UgIfM0qxVd.ttf
+- Font License: undefined)
