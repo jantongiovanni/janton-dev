@@ -36,7 +36,7 @@
   }
 
   img {
-    height: 10rem;
+    height: auto;
     width: 16.5rem;
     object-fit: cover;
     border-radius: 0.5rem;
@@ -80,7 +80,7 @@
 }
 
 .card-link {
-  outline: 1px solid $border-color;
+  border: 1px solid $border-color;
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
   font-size: 0.875rem;
@@ -91,16 +91,22 @@
   justify-content: center;
   text-decoration: none;
   gap: 0.3rem;
+  color: $accent-primary;
+  transition: color 0.15s cubic-bezier(0.4, 0, 0.2, 1), filter 0.15s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .card-link:hover {
+  color: $accent-text;
+  border-color: $accent-text;
   filter: $accent-text-filter;
 }
 
-//card link tab focus same as hover
-.card-link:focus {
-  outline: 1px solid $accent-text;
+.card-link:focus-visible {
+  color: $accent-text;
+  border-color: $accent-text;
   filter: $accent-text-filter;
+  outline: 2px solid $accent-text;
+  outline-offset: 2px;
 }
 
 // Timeline styles

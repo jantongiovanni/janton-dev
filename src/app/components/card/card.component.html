@@ -6,7 +6,7 @@
   <div class="project-card-content">
     <h3>{{ data[key].title }}</h3>
     <p class="project-card-description">{{ data[key].description }}</p>
-    <div class="chips">
+    <div class="chips" *ngIf="data[key].chips">
       <div class="chip" *ngFor="let chip of data[key].chips">
         {{ chip }}
       </div>
@@ -51,5 +51,3 @@
     </div>
   </div>
 </div>
-
-
