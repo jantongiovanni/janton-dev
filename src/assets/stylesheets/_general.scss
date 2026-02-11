@@ -106,7 +106,11 @@ code {
   border-radius: 0.5rem;
   border-color: $border-color;
   border-style: solid;
-  padding: 1.5rem;
+  padding: 2.5rem;
+
+  @media (max-width: 768px) {
+    padding: 1.5rem;
+  }
 }
 
 .expand-container {

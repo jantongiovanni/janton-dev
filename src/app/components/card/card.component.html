@@ -24,10 +24,13 @@
         <img src="assets/icons/mdi--google-chrome.svg" alt="chrome">
         Store
       </a>
-      <a [href]="data[key].pageLink" [target]="data[key].pageLink?.includes('http') ? '_blank' : '_self'" *ngIf="data[key].pageLink" class="card-link">
-        <img src="assets/icons/mdi--arrow-top-right.svg" alt="info">
-        Visit
-      </a>
+      <span class="card-link-wrap" *ngIf="data[key].pageLink">
+        <a [href]="data[key].pageLink" [target]="data[key].pageLink?.includes('http') ? '_blank' : '_self'" class="card-link">
+          <img src="assets/icons/mdi--arrow-top-right.svg" alt="info">
+          Visit
+        </a>
+        <span *ngIf="key === 'jantondev'" class="card-link-emoji" aria-hidden="true">🤔</span>
+      </span>
     </div>
   </div>
   <div class="timeline-container" *ngIf="data[key].timeline">
