@@ -1,0 +1,56 @@
+<div class="rounded-container project-card">
+  <div class="project-card-images">
+    <img *ngFor="let image of data[key].images" [src]="image" alt="Project Image">
+  </div>
+  
+  <div class="project-card-content">
+    <h3>{{ data[key].title }}</h3>
+    <p class="project-card-description">{{ data[key].description }}</p>
+    <div class="chips" *ngIf="data[key].chips">
+      <div class="chip" *ngFor="let chip of data[key].chips">
+        {{ chip }}
+      </div>
+    </div>
+    <div class="project-links-container">
+      <a [href]="data[key].demoLink" target="_blank" *ngIf="data[key].demoLink" class="card-link">
+        <img src="assets/icons/mdi--codepen.svg" alt="codepen">
+        Demo
+      </a>
+      <a [href]="data[key].githubLink" target="_blank" *ngIf="data[key].githubLink" class="card-link">
+        <img src="assets/icons/mdi--github.svg" alt="github">
+        Code
+      </a>
+      <a [href]="data[key].storeLink" target="_blank" *ngIf="data[key].storeLink" class="card-link">
+        <img src="assets/icons/mdi--google-chrome.svg" alt="chrome">
+        Store
+      </a>
+      <span class="card-link-wrap" *ngIf="data[key].pageLink">
+        <a [href]="data[key].pageLink" [target]="data[key].pageLink?.includes('http') ? '_blank' : '_self'" class="card-link">
+          <img src="assets/icons/mdi--arrow-top-right.svg" alt="info">
+          Visit
+        </a>
+        <span *ngIf="key === 'jantondev'" class="card-link-emoji" aria-hidden="true">🤔</span>
+      </span>
+    </div>
+  </div>
+  <div class="timeline-container" *ngIf="data[key].timeline">
+    <div class="timeline-entry" *ngFor="let entry of data[key].timeline">
+      <div class="timeline-date">
+        <div class="date-range">
+          <span>{{ entry.startDate }}</span> - <span>{{ entry.endDate }}</span>
+        </div>
+      </div>
+      <div class="timeline-content">
+        <h4>{{ entry.title }}</h4>
+        <ul>
+          <li class="timeline-description" *ngFor="let description of entry.description">{{ description }}</li>
+        </ul>
+        <div class="chips" *ngIf="entry.chips">
+          <div class="chip" *ngFor="let chip of entry.chips">
+            {{ chip }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
