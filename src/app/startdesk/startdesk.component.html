@@ -1,0 +1,252 @@
+<!-- Logo mark. TODO(assets): replace with the real ribbon-S SVG (assets/startdesk/logo.svg). -->
+<ng-template #logo let-size="size">
+  <svg class="sd-logo" [attr.width]="size" [attr.height]="size" viewBox="0 0 64 64" aria-hidden="true">
+    <defs>
+      <linearGradient id="sdg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7dd3fc" />
+        <stop offset="1" stop-color="#2563eb" />
+      </linearGradient>
+    </defs>
+    <rect width="64" height="64" rx="14" fill="#1e293b" />
+    <path d="M44 18H26a8 8 0 0 0 0 16h12a8 8 0 0 1 0 16H20" fill="none" stroke="url(#sdg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+</ng-template>
+
+<ng-template #icon let-name="name">
+  <svg class="sd-icon" viewBox="0 0 24 24" aria-hidden="true" [ngSwitch]="name">
+    <g *ngSwitchCase="'grid'"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g>
+    <g *ngSwitchCase="'keyboard'"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></g>
+    <g *ngSwitchCase="'cursor'"><path d="M5 3l14 7-6 2-2 6z"/></g>
+    <g *ngSwitchCase="'lock'"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g>
+    <g *ngSwitchCase="'bolt'"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></g>
+    <g *ngSwitchCase="'inbox'"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></g>
+    <g *ngSwitchCase="'check'"><path d="M20 6L9 17l-5-5"/></g>
+    <g *ngSwitchCase="'arrow'"><path d="M5 12h14M13 6l6 6-6 6"/></g>
+    <g *ngSwitchCase="'play'"><path d="M7 4v16l13-8z"/></g>
+    <g *ngSwitchCase="'gear'"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g>
+  </svg>
+</ng-template>
+
+<!-- Mock of the StartDesk new tab, used until real video/screenshots exist. -->
+<ng-template #mockDesk>
+  <div class="mock-window" aria-hidden="true">
+    <div class="mock-chrome">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      <div class="mock-tab"><ng-container *ngTemplateOutlet="logo; context: { size: 12 }"></ng-container>New Tab</div>
+      <div class="mock-url">startdesk://new-tab</div>
+    </div>
+    <div class="mock-desk">
+      <div class="mock-clock">9:41<span>Sunday, December 13</span></div>
+      <div class="mock-search"><ng-container *ngTemplateOutlet="icon; context: { name: 'keyboard' }"></ng-container>Search or type a command<kbd>/</kbd></div>
+      <div class="mock-cards">
+        <div class="mock-card tiles">
+          <div class="mock-card-title">Pinned</div>
+          <div class="tile-grid">
+            <div class="tile" *ngFor="let t of pinnedTiles; let i = index" [style.--i]="i"><span></span>{{ t }}</div>
+          </div>
+        </div>
+        <div class="mock-card notes">
+          <div class="mock-card-title">Today</div>
+          <div class="line w80"></div><div class="line w60"></div><div class="line w70"></div><div class="line w40"></div><div class="line w60"></div><div class="line w80"></div>
+        </div>
+        <div class="mock-card inbox">
+          <div class="mock-card-title"><ng-container *ngTemplateOutlet="icon; context: { name: 'inbox' }"></ng-container>Welcome to StartDesk</div>
+          <div class="mini-check" *ngFor="let c of checklist.slice(0, 3)" [class.done]="c.done"><i></i>{{ c.title }}</div>
+        </div>
+        <div class="mock-card settings">
+          <ng-container *ngTemplateOutlet="icon; context: { name: 'gear' }"></ng-container>
+          <div class="mock-card-title">Settings</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<div class="sd-page">
+
+  <!-- Toolbar: full width at the top, shrinks into a centered floating pill on scroll -->
+  <header class="sd-nav">
+    <nav class="sd-nav-bar" aria-label="StartDesk">
+      <a class="sd-brand" href="#top" (click)="scrollTo('top', $event)">
+        <ng-container *ngTemplateOutlet="logo; context: { size: 28 }"></ng-container>
+        <span>StartDesk</span>
+      </a>
+      <div class="sd-nav-links">
+        <a href="#features" (click)="scrollTo('features', $event)">Features</a>
+        <a href="#demo" (click)="scrollTo('demo', $event)">Demo</a>
+        <a href="#pricing" (click)="scrollTo('pricing', $event)">Pricing</a>
+      </div>
+      <a class="sd-btn sd-btn-sm" href="#install" (click)="scrollTo('install', $event)">Get StartDesk</a>
+    </nav>
+  </header>
+
+  <!-- Hero: inset rounded container, copy is sticky and fades, product shot scrolls up over it -->
+  <section class="sd-hero" id="top">
+    <div class="sd-hero-stage">
+      <div class="sd-hero-copy">
+        <p class="sd-eyebrow">A new tab extension for Chrome, Edge &amp; Firefox</p>
+        <h1>Your new tab,<br>finally a desk.</h1>
+        <p class="sd-lede">
+          StartDesk turns every new tab into a calm, fast workspace of cards for your links, notes and tools.
+          Set it up once and it is there every time you press <kbd>Ctrl</kbd>+<kbd>T</kbd>.
+        </p>
+        <div class="sd-cta-row">
+          <a class="sd-btn" [href]="links.chrome">Add to Chrome, it's free</a>
+          <a class="sd-btn sd-btn-ghost" href="#demo" (click)="scrollTo('demo', $event)">
+            <ng-container *ngTemplateOutlet="icon; context: { name: 'play' }"></ng-container>Watch the demo
+          </a>
+        </div>
+      </div>
+
+      <div class="sd-hero-media">
+        <video *ngIf="media.heroVideo; else heroMock" class="sd-video" [src]="media.heroVideo" [poster]="media.heroPoster"
+          autoplay muted loop playsinline></video>
+        <ng-template #heroMock><ng-container *ngTemplateOutlet="mockDesk"></ng-container></ng-template>
+      </div>
+    </div>
+  </section>
+
+  <section class="sd-section sd-browsers" aria-label="Supported browsers">
+    <p>Works where you already browse</p>
+    <ul>
+      <li>Chrome</li><li>Edge</li><li>Brave</li><li>Arc</li><li>Firefox</li>
+    </ul>
+  </section>
+
+  <!-- Bento grid -->
+  <section class="sd-section" id="features">
+    <div class="sd-section-head">
+      <p class="sd-eyebrow">Features</p>
+      <h2>Everything on one desk.<br>Nothing you don't need.</h2>
+    </div>
+
+    <div class="sd-bento">
+      <article class="bento bento-hero">
+        <div class="bento-copy">
+          <h3>Make it yours in a minute</h3>
+          <p>Drag cards into place, pin the sites you open every day, and pick a look that fits.</p>
+        </div>
+        <div class="bento-visual tiles-visual">
+          <div class="tile" *ngFor="let t of pinnedTiles; let i = index" [style.--i]="i"><span></span>{{ t }}</div>
+        </div>
+      </article>
+
+      <article class="bento" *ngFor="let f of features; let i = index">
+        <div class="bento-icon"><ng-container *ngTemplateOutlet="icon; context: { name: f.icon }"></ng-container></div>
+        <h3>{{ f.title }}</h3>
+        <p>{{ f.text }}</p>
+        <div class="bento-kbd" *ngIf="f.icon === 'keyboard'"><kbd>Ctrl</kbd><kbd>K</kbd><span>Command bar</span></div>
+        <div class="bento-menu" *ngIf="f.icon === 'cursor'">
+          <span>Edit card</span><span>Change size</span><span>Duplicate</span><span class="danger">Remove</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- UI splash: onboarding -->
+  <section class="sd-section sd-split">
+    <div class="sd-split-copy">
+      <p class="sd-eyebrow">Onboarding</p>
+      <h2>It shows you around.</h2>
+      <p>
+        The first time you open StartDesk, a welcome message walks you through the basics: pinning cards,
+        shortcuts and the right-click menu. Finish a step and it checks itself off.
+      </p>
+    </div>
+    <div class="sd-split-visual">
+      <div class="welcome-card">
+        <div class="welcome-head">
+          <ng-container *ngTemplateOutlet="logo; context: { size: 32 }"></ng-container>
+          <div><strong>Welcome to StartDesk</strong><span>5 quick things to try</span></div>
+        </div>
+        <ul class="welcome-list">
+          <li *ngFor="let c of checklist" [class.done]="c.done">
+            <i><ng-container *ngIf="c.done"><ng-container *ngTemplateOutlet="icon; context: { name: 'check' }"></ng-container></ng-container></i>
+            {{ c.title }}
+          </li>
+        </ul>
+        <div class="welcome-progress"><span [style.width.%]="40"></span></div>
+      </div>
+      <div class="toast">
+        <ng-container *ngTemplateOutlet="icon; context: { name: 'check' }"></ng-container>
+        <span>Completed: <strong>Pin your first card</strong></span>
+        <span class="toast-link" title="Go to welcome message">
+          <ng-container *ngTemplateOutlet="icon; context: { name: 'inbox' }"></ng-container>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section class="sd-section" id="demo">
+    <div class="sd-section-head">
+      <p class="sd-eyebrow">Demo</p>
+      <h2>See it in 60 seconds.</h2>
+    </div>
+    <div class="sd-demo">
+      <video *ngIf="media.demoVideo; else demoMock" class="sd-video" [src]="media.demoVideo" [poster]="media.demoPoster"
+        controls playsinline preload="metadata"></video>
+      <ng-template #demoMock>
+        <div class="sd-demo-placeholder">
+          <ng-container *ngTemplateOutlet="mockDesk"></ng-container>
+          <button class="sd-play" type="button" aria-label="Demo video coming soon">
+            <ng-container *ngTemplateOutlet="icon; context: { name: 'play' }"></ng-container>
+          </button>
+        </div>
+      </ng-template>
+    </div>
+    <ol class="sd-chapters">
+      <li><span>0:00</span>Install and first tab</li>
+      <li><span>0:15</span>Pinning and arranging cards</li>
+      <li><span>0:35</span>Shortcuts and right-click</li>
+      <li><span>0:50</span>Settings and themes</li>
+    </ol>
+  </section>
+
+  <!-- Pricing (TBD) -->
+  <section class="sd-section" id="pricing">
+    <div class="sd-section-head">
+      <p class="sd-eyebrow">Pricing</p>
+      <h2>Simple pricing.</h2>
+      <p class="sd-tbd">Pricing is still being decided. These cards are placeholders.</p>
+    </div>
+    <div class="sd-pricing">
+      <div class="price-card">
+        <h3>Free</h3>
+        <p class="price">$0</p>
+        <ul><li>All core cards</li><li>Shortcuts and command bar</li><li>Unlimited pins</li></ul>
+        <a class="sd-btn sd-btn-ghost" [href]="links.chrome">Get started</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Pro <span class="badge">TBD</span></h3>
+        <p class="price">$—</p>
+        <ul><li>Everything in Free</li><li>Placeholder perk</li><li>Placeholder perk</li></ul>
+        <a class="sd-btn" [href]="links.chrome">Coming soon</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sd-section sd-faq">
+    <div class="sd-section-head"><h2>Questions</h2></div>
+    <details *ngFor="let f of faqs">
+      <summary>{{ f.q }}</summary>
+      <p>{{ f.a }}</p>
+    </details>
+  </section>
+
+  <!-- Install CTA -->
+  <section class="sd-section sd-final" id="install">
+    <ng-container *ngTemplateOutlet="logo; context: { size: 72 }"></ng-container>
+    <h2>Open a new tab you'll actually like.</h2>
+    <div class="sd-cta-row">
+      <a class="sd-btn" [href]="links.chrome">Add to Chrome</a>
+      <a class="sd-btn sd-btn-ghost" [href]="links.firefox">Add to Firefox</a>
+      <a class="sd-btn sd-btn-ghost" [href]="links.edge">Add to Edge</a>
+    </div>
+  </section>
+
+  <footer class="sd-footer">
+    <span>© {{ year }} StartDesk</span>
+    <span>Made by <a class="underline-link" routerLink="/">Joe A</a></span>
+  </footer>
+</div>
