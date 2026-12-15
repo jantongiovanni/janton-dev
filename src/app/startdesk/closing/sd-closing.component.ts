@@ -48,8 +48,11 @@ export class SdClosingComponent implements AfterViewInit, OnDestroy {
     const counts = odo !== null && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Without motion (or script) the price just reads $0.
     if (counts && odo) {
-      fitWheels(odo);
+      // Start at $999 without animating the wheels open.
+      odo.classList.add('is-still');
       setOdometer(odo, START_POSITIONS);
+      void odo.offsetWidth;
+      odo.classList.remove('is-still');
     }
     this.zone.runOutsideAngular(() => {
       this.observer = new IntersectionObserver(
@@ -108,20 +111,6 @@ function clamp(value: number): number {
 
 function easeInOut(t: number): number {
   return t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
-}
-
-/**
- * Gives every wheel one digit's width, in em, so a wheel can narrow away
- * smoothly. Measured again once the web font is in, since digits change width.
- */
-function fitWheels(odo: HTMLElement): void {
-  const measure = () => {
-    const strip = odo.querySelector<HTMLElement>('.sd-odo-strip');
-    const size = parseFloat(getComputedStyle(odo).fontSize);
-    if (strip && size) odo.style.setProperty('--digit', `${strip.offsetWidth / size}em`);
-  };
-  measure();
-  void document.fonts?.ready.then(measure);
 }
 
 /**
