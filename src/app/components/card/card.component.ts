@@ -34,7 +34,7 @@ export class CardComponent {
       title: 'StartDesk',
       description: 'A browser new tab extension that turns every new tab into a fast, calm desk of cards for your links, notes and tools.',
       chips: ['Browser Extension', 'Chrome', 'Firefox', 'Typescript', 'New!'],
-      images: ['/assets/startdesk/card.png'],
+      images: ['/assets/startdesk/card.webp'],
       pageLink: '/startdesk',
     },
     customNewTabRedirect: {

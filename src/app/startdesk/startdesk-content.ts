@@ -64,19 +64,26 @@ export const DEMO_PRESETS = [
 
 export type DemoPresetId = (typeof DEMO_PRESETS)[number]['id'];
 
-/** Stills of the demo presets (made from the demo build with Playwright). */
+/**
+ * Stills of the demo presets, made from the demo build with Playwright.
+ * `frames` are exactly the demo window's view (1440x816), so a still and the
+ * live demo line up; the rest are 16:10.
+ */
 export const SHOTS = {
-  heroPoster: 'assets/startdesk/shots/desk-joe.webp',
+  frames: {
+    joe: 'assets/startdesk/shots/frame-joe.webp',
+    developer: 'assets/startdesk/shots/frame-developer.webp',
+    aesthetic: 'assets/startdesk/shots/frame-aesthetic.webp',
+    student: 'assets/startdesk/shots/frame-student.webp',
+    work: 'assets/startdesk/shots/frame-work.webp',
+  } satisfies Record<DemoPresetId, string>,
   desk: 'assets/startdesk/shots/desk-joe-960.webp',
-  deskWork: 'assets/startdesk/shots/desk-work-960.webp',
   thumbs: {
     joe: 'assets/startdesk/shots/thumb-joe.webp',
     joe2: 'assets/startdesk/shots/thumb-joe-2.webp',
     joe3: 'assets/startdesk/shots/thumb-joe-3.webp',
     developer: 'assets/startdesk/shots/thumb-developer.webp',
-    aesthetic: 'assets/startdesk/shots/thumb-aesthetic.webp',
     student: 'assets/startdesk/shots/thumb-student.webp',
-    work: 'assets/startdesk/shots/thumb-work.webp',
   },
   looks: [
     { src: 'assets/startdesk/shots/desk-joe-960.webp', wallpaper: 'Topo dusk', mode: 'Dark' },
@@ -99,7 +106,7 @@ export const ONBOARDING_STEPS = [
 export const SMALL_FEATURES = [
   {
     icon: 'keyboard',
-    title: 'Fast hands welcome',
+    title: 'Keyboard support',
     text: 'Arrow keys, Enter, copy, paste, Undo. Press ? for the full list.',
   },
   {
@@ -123,7 +130,7 @@ export const FREE_INCLUDES = [
   { title: 'Nine Desktops', text: 'Name them, fill them, switch with the number keys.' },
   { title: 'Folders and tab groups', text: 'Folders that open as real, colored browser tab groups.' },
   { title: 'Wallpapers and Slideshows', text: 'Any picture or picture link, or a rotating set.' },
-  { title: '200,000+ icons', text: 'Open-source icons for every Card, or upload your own.' },
+  { title: '300,000+ icons', text: 'Open-source icons for every Card, or upload your own.' },
   { title: 'Backup, Restore and Undo', text: 'A Recycle Bin and Undo for every change.' },
 ];
 

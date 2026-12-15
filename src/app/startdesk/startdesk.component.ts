@@ -124,8 +124,13 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
     return `${DEMO_URL}?preset=${id}`;
   }
 
+  get presetName(): string {
+    return this.presets.find((p) => p.id === this.preset)?.name ?? '';
+  }
+
+  /** A still of the chosen preset, shown until the live demo is ready (and on phones). */
   get placeholder(): string {
-    return this.preset === 'joe' ? SHOTS.heroPoster : SHOTS.thumbs[this.preset];
+    return SHOTS.frames[this.preset];
   }
 
   scrollTo(id: string, event?: Event): void {

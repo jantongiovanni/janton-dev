@@ -30,8 +30,8 @@
         <span>StartDesk</span>
       </a>
       <div class="sd-header-links">
-        <a href="#features" (click)="scrollTo('features', $event)">Features</a>
         <a href="#try" (click)="scrollTo('try', $event)">Try it</a>
+        <a href="#features" (click)="scrollTo('features', $event)">Features</a>
         <a href="#pricing" (click)="scrollTo('pricing', $event)">Pricing</a>
       </div>
       <div class="sd-header-end">
@@ -46,8 +46,8 @@
       </div>
       @if (menuOpen) {
         <div class="sd-menu">
-          <a href="#features" (click)="scrollTo('features', $event)">Features</a>
           <a href="#try" (click)="scrollTo('try', $event)">Try it</a>
+          <a href="#features" (click)="scrollTo('features', $event)">Features</a>
           <a href="#pricing" (click)="scrollTo('pricing', $event)">Pricing</a>
         </div>
       }
@@ -72,8 +72,8 @@
         </h1>
         <p class="reveal sd-hero-sub" style="animation-delay: 140ms">
           StartDesk replaces your browser’s new tab with a desktop you arrange yourself. Drag your links into
-          place, group them into folders, give it your wallpaper, and every new tab opens exactly the way you
-          left it.
+          place, group them into folders and give it your wallpaper. You’ll stop searching for links and start
+          knowing where they are.
         </p>
         <div class="reveal sd-hero-ctas" style="animation-delay: 210ms">
           <a class="key key-blue" [href]="install.href">
@@ -118,23 +118,29 @@
                   </a>
                 </div>
               </div>
-              <div class="sd-browser-toolbar" aria-hidden="true">
-                <svg class="sd-tb-icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
-                <svg class="sd-tb-icon is-off" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
-                <svg class="sd-tb-icon" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
-                <div class="sd-omnibox">
+              <div class="sd-browser-toolbar">
+                <svg class="sd-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+                <svg class="sd-tb-icon is-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+                <svg class="sd-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
+                <div class="sd-omnibox" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
                   <span>Search or type a URL</span>
                 </div>
-                <span class="sd-ext"><svg><use href="#sd-mark" /></svg></span>
-                <span class="sd-avatar">J</span>
+                <button type="button" class="sd-ext" aria-label="StartDesk extension" aria-describedby="sd-ext-tip">
+                  <svg aria-hidden="true"><use href="#sd-mark" /></svg>
+                  <span class="sd-ext-tip" id="sd-ext-tip" role="tooltip">
+                    <b>Add to StartDesk</b>
+                    Right-click any page to put it on your desk. If its tab is in a group, add the whole group as a
+                    Folder.
+                  </span>
+                </button>
+                <span class="sd-avatar" aria-hidden="true">J</span>
               </div>
               <div class="sd-browser-view" [class.is-ready]="demoReady">
                 <img
                   class="sd-demo-placeholder"
-                  [class.is-blurred]="demoLive && preset !== 'joe'"
                   [src]="placeholder"
-                  alt="A StartDesk new tab: Cards for work, media, shopping and money arranged around a topographic wallpaper."
+                  [alt]="'A StartDesk new tab, ' + presetName + ': Cards arranged around a topographic wallpaper.'"
                   fetchpriority="high"
                 />
                 @if (demoSrc) {
@@ -186,8 +192,8 @@
       </div>
       <div class="sd-footer-col">
         <p>Product</p>
-        <a href="#features" (click)="scrollTo('features', $event)">Features</a>
         <a href="#try" (click)="scrollTo('try', $event)">Live demo</a>
+        <a href="#features" (click)="scrollTo('features', $event)">Features</a>
         <a href="#pricing" (click)="scrollTo('pricing', $event)">Pricing</a>
       </div>
       <div class="sd-footer-col">
