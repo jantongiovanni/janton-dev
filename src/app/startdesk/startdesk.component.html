@@ -1,252 +1,204 @@
-<!-- Logo mark. TODO(assets): replace with the real ribbon-S SVG (assets/startdesk/logo.svg). -->
-<ng-template #logo let-size="size">
-  <svg class="sd-logo" [attr.width]="size" [attr.height]="size" viewBox="0 0 64 64" aria-hidden="true">
+<div class="sd" data-sd="startdesk">
+  <!-- Shared symbols: the ribbon-S mark and the browser glyphs on install buttons. -->
+  <svg class="sd-sprite" aria-hidden="true" focusable="false">
     <defs>
-      <linearGradient id="sdg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#7dd3fc" />
-        <stop offset="1" stop-color="#2563eb" />
-      </linearGradient>
+      <linearGradient id="sd-ga" gradientUnits="userSpaceOnUse" x1="100" y1="15" x2="159" y2="83"><stop offset="0" stop-color="#84ECF6" /><stop offset="1" stop-color="#3EC6EA" /></linearGradient>
+      <linearGradient id="sd-gb" gradientUnits="userSpaceOnUse" x1="100" y1="15" x2="41" y2="83"><stop offset="0" stop-color="#3DBBE8" /><stop offset="1" stop-color="#2796DA" /></linearGradient>
+      <linearGradient id="sd-gc" gradientUnits="userSpaceOnUse" x1="41" y1="66" x2="159" y2="134"><stop offset="0" stop-color="#6BE5F3" /><stop offset="1" stop-color="#2F86EA" /></linearGradient>
+      <linearGradient id="sd-gd" gradientUnits="userSpaceOnUse" x1="159" y1="117" x2="100" y2="185"><stop offset="0" stop-color="#1B4FBE" /><stop offset="1" stop-color="#2466D6" /></linearGradient>
+      <linearGradient id="sd-ge" gradientUnits="userSpaceOnUse" x1="100" y1="151" x2="41" y2="151"><stop offset="0" stop-color="#3486EE" /><stop offset="1" stop-color="#2A6CDD" /></linearGradient>
     </defs>
-    <rect width="64" height="64" rx="14" fill="#1e293b" />
-    <path d="M44 18H26a8 8 0 0 0 0 16h12a8 8 0 0 1 0 16H20" fill="none" stroke="url(#sdg)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+    <symbol id="sd-mark" viewBox="30 10 140 180">
+      <polygon points="100,15 41.1,49 41.1,83 100,49" fill="url(#sd-gb)" />
+      <polygon points="100,15 158.9,49 158.9,83 100,49" fill="url(#sd-ga)" />
+      <polygon points="158.9,117 100,151 100,185 158.9,151" fill="url(#sd-gd)" />
+      <polygon points="100,151 41.1,117 41.1,151 100,185" fill="url(#sd-ge)" />
+      <polygon points="41.1,49 158.9,117 158.9,151 41.1,83" fill="url(#sd-gc)" />
+      <polyline points="100,16 158.9,50" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" />
+      <polyline points="41.1,50 158.9,118" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.4" />
+      <polyline points="41.1,118 100,152" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.4" />
+    </symbol>
+    <symbol id="sd-chrome" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C8.21 0 4.831 1.757 2.632 4.501l3.953 6.848A5.454 5.454 0 0 1 12 6.545h10.691A12 12 0 0 0 12 0M1.931 5.47A11.94 11.94 0 0 0 0 12c0 6.012 4.42 10.991 10.189 11.864l3.953-6.847a5.45 5.45 0 0 1-6.865-2.29zm13.342 2.166a5.446 5.446 0 0 1 1.45 7.09l.002.001h-.002l-5.344 9.257q.309.015.621.016c6.627 0 12-5.373 12-12c0-1.54-.29-3.011-.818-4.364zM12 16.364a4.364 4.364 0 1 1 0-8.728a4.364 4.364 0 0 1 0 8.728" /></symbol>
+    <symbol id="sd-edge" viewBox="0 0 24 24"><path fill="currentColor" d="M21.86 17.86q.14 0 .25.12q.1.13.1.25t-.11.33l-.32.46l-.43.53l-.44.5q-.21.25-.38.42l-.22.23q-.58.53-1.34 1.04t-1.6.91q-.86.4-1.74.64t-1.67.24q-.9 0-1.69-.28q-.8-.28-1.48-.78T9.57 21.3q-.53-.66-.92-1.44q-.38-.77-.58-1.6t-.2-1.67q0-1 .32-1.96q.33-.97.87-1.8q.14.95.55 1.77t1.02 1.5q.6.68 1.38 1.21q.78.54 1.64.9t1.77.56q.92.2 1.8.2q1.12 0 2.18-.24q1.06-.23 2.06-.72l.2-.1zm-15.5-1.27q0 1.1.27 2.15q.27 1.06.78 2.03q.51.96 1.24 1.77q.74.82 1.66 1.4q-1.47-.2-2.8-.74q-1.33-.55-2.48-1.37q-1.15-.83-2.08-1.9q-.92-1.07-1.58-2.33T.36 14.94Q0 13.54 0 12.06q0-.81.32-1.49q.31-.68.83-1.23q.53-.55 1.2-.96q.66-.4 1.35-.66q.74-.27 1.5-.39q.78-.12 1.55-.12q.7 0 1.42.1q.72.12 1.4.35t1.32.57q.63.35 1.16.83q-.35 0-.7.07q-.33.07-.65.23v-.02q-.63.28-1.2.74t-1.05 1.04t-.87 1.26q-.38.67-.65 1.39q-.27.71-.42 1.44q-.15.72-.15 1.38M11.96.06q1.7 0 3.33.39q1.63.38 3.07 1.15q1.43.77 2.62 1.93q1.18 1.16 1.98 2.7q.49.94.76 1.96q.28 1 .28 2.08q0 .89-.23 1.7q-.24.8-.69 1.48t-1.1 1.22q-.64.53-1.45.88q-.54.24-1.11.36q-.58.13-1.16.13q-.42 0-.97-.03q-.54-.03-1.1-.12q-.55-.1-1.05-.28q-.5-.19-.84-.5q-.12-.09-.23-.24q-.1-.16-.1-.33q0-.15.16-.35t.35-.5q.2-.28.36-.68t.16-.95q0-1.06-.4-1.96q-.4-.91-1.06-1.64q-.66-.74-1.52-1.28q-.86-.55-1.79-.89q-.84-.3-1.72-.44q-.87-.14-1.76-.14q-1.55 0-3.06.45T.94 7.55q.71-1.74 1.81-3.13q1.1-1.38 2.52-2.35Q6.68 1.1 8.37.58q1.7-.52 3.58-.52Z" /></symbol>
+    <symbol id="sd-firefox" viewBox="0 0 24 24"><path fill="currentColor" d="M8.824 7.287c.008 0 .004 0 0 0m-2.8-1.4c.006 0 .003 0 0 0m16.754 2.161c-.505-1.215-1.53-2.528-2.333-2.943c.654 1.283 1.033 2.57 1.177 3.53l.002.02c-1.314-3.278-3.544-4.6-5.366-7.477c-.091-.147-.184-.292-.273-.446a4 4 0 0 1-.13-.24a2 2 0 0 1-.172-.46a.03.03 0 0 0-.027-.03a.04.04 0 0 0-.021 0l-.006.001l-.01.005l.005-.008c-2.585 1.515-3.657 4.168-3.932 5.856a6.2 6.2 0 0 0-2.305.587a.297.297 0 0 0-.147.37c.057.162.24.24.396.17a5.6 5.6 0 0 1 2.008-.523l.067-.005a5.9 5.9 0 0 1 1.957.222l.095.03a6 6 0 0 1 .616.228q.12.054.238.112l.107.055a6 6 0 0 1 .368.211a5.95 5.95 0 0 1 2.034 2.104c-.62-.437-1.733-.868-2.803-.681c4.183 2.09 3.06 9.292-2.737 9.02a5.2 5.2 0 0 1-1.513-.292a4 4 0 0 1-.538-.232c-1.42-.735-2.593-2.121-2.74-3.806c0 0 .537-2 3.845-2c.357 0 1.38-.998 1.398-1.287c-.005-.095-2.029-.9-2.817-1.677c-.422-.416-.622-.616-.8-.767a4 4 0 0 0-.301-.227a5.4 5.4 0 0 1-.032-2.842c-1.195.544-2.124 1.403-2.8 2.163h-.006c-.46-.584-.428-2.51-.402-2.913c-.006-.025-.343.176-.389.206a8.4 8.4 0 0 0-1.136.974q-.596.606-1.085 1.303a9.8 9.8 0 0 0-1.562 3.52c-.003.013-.11.487-.19 1.073q-.02.135-.037.272a8 8 0 0 0-.069.667l-.002.034l-.023.387l-.001.06C.386 18.795 5.593 24 12.016 24c5.752 0 10.527-4.176 11.463-9.661q.028-.223.052-.448c.232-1.994-.025-4.09-.753-5.844z" /></symbol>
   </svg>
-</ng-template>
 
-<ng-template #icon let-name="name">
-  <svg class="sd-icon" viewBox="0 0 24 24" aria-hidden="true" [ngSwitch]="name">
-    <g *ngSwitchCase="'grid'"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></g>
-    <g *ngSwitchCase="'keyboard'"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></g>
-    <g *ngSwitchCase="'cursor'"><path d="M5 3l14 7-6 2-2 6z"/></g>
-    <g *ngSwitchCase="'lock'"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g>
-    <g *ngSwitchCase="'bolt'"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></g>
-    <g *ngSwitchCase="'inbox'"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z"/></g>
-    <g *ngSwitchCase="'check'"><path d="M20 6L9 17l-5-5"/></g>
-    <g *ngSwitchCase="'arrow'"><path d="M5 12h14M13 6l6 6-6 6"/></g>
-    <g *ngSwitchCase="'play'"><path d="M7 4v16l13-8z"/></g>
-    <g *ngSwitchCase="'gear'"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></g>
-  </svg>
-</ng-template>
-
-<!-- Mock of the StartDesk new tab, used until real video/screenshots exist. -->
-<ng-template #mockDesk>
-  <div class="mock-window" aria-hidden="true">
-    <div class="mock-chrome">
-      <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-      <div class="mock-tab"><ng-container *ngTemplateOutlet="logo; context: { size: 12 }"></ng-container>New Tab</div>
-      <div class="mock-url">startdesk://new-tab</div>
-    </div>
-    <div class="mock-desk">
-      <div class="mock-clock">9:41<span>Sunday, December 13</span></div>
-      <div class="mock-search"><ng-container *ngTemplateOutlet="icon; context: { name: 'keyboard' }"></ng-container>Search or type a command<kbd>/</kbd></div>
-      <div class="mock-cards">
-        <div class="mock-card tiles">
-          <div class="mock-card-title">Pinned</div>
-          <div class="tile-grid">
-            <div class="tile" *ngFor="let t of pinnedTiles; let i = index" [style.--i]="i"><span></span>{{ t }}</div>
-          </div>
-        </div>
-        <div class="mock-card notes">
-          <div class="mock-card-title">Today</div>
-          <div class="line w80"></div><div class="line w60"></div><div class="line w70"></div><div class="line w40"></div><div class="line w60"></div><div class="line w80"></div>
-        </div>
-        <div class="mock-card inbox">
-          <div class="mock-card-title"><ng-container *ngTemplateOutlet="icon; context: { name: 'inbox' }"></ng-container>Welcome to StartDesk</div>
-          <div class="mini-check" *ngFor="let c of checklist.slice(0, 3)" [class.done]="c.done"><i></i>{{ c.title }}</div>
-        </div>
-        <div class="mock-card settings">
-          <ng-container *ngTemplateOutlet="icon; context: { name: 'gear' }"></ng-container>
-          <div class="mock-card-title">Settings</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</ng-template>
-
-<div class="sd-page">
-
-  <!-- Toolbar: full width at the top, shrinks into a centered floating pill on scroll -->
-  <header class="sd-nav">
-    <nav class="sd-nav-bar" aria-label="StartDesk">
-      <a class="sd-brand" href="#top" (click)="scrollTo('top', $event)">
-        <ng-container *ngTemplateOutlet="logo; context: { size: 28 }"></ng-container>
+  <header class="sd-header" #header>
+    <nav class="sd-header-bar" aria-label="StartDesk">
+      <a class="sd-brand" href="/startdesk" (click)="toTop($event)">
+        <svg class="sd-mark" aria-hidden="true"><use href="#sd-mark" /></svg>
         <span>StartDesk</span>
       </a>
-      <div class="sd-nav-links">
+      <div class="sd-header-links">
         <a href="#features" (click)="scrollTo('features', $event)">Features</a>
-        <a href="#demo" (click)="scrollTo('demo', $event)">Demo</a>
+        <a href="#try" (click)="scrollTo('try', $event)">Try it</a>
         <a href="#pricing" (click)="scrollTo('pricing', $event)">Pricing</a>
       </div>
-      <a class="sd-btn sd-btn-sm" href="#install" (click)="scrollTo('install', $event)">Get StartDesk</a>
+      <div class="sd-header-end">
+        <a class="key key-blue key-sm" [href]="install.href">
+          <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>
+          <span class="sd-wide-only">Add to {{ install.name }}</span>
+          <span class="sd-narrow-only">Install</span>
+        </a>
+        <button type="button" class="sd-menu-button" [attr.aria-expanded]="menuOpen" aria-label="Menu" (click)="menuOpen = !menuOpen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+      </div>
+      @if (menuOpen) {
+        <div class="sd-menu">
+          <a href="#features" (click)="scrollTo('features', $event)">Features</a>
+          <a href="#try" (click)="scrollTo('try', $event)">Try it</a>
+          <a href="#pricing" (click)="scrollTo('pricing', $event)">Pricing</a>
+        </div>
+      }
     </nav>
   </header>
 
-  <!-- Hero: inset rounded container, copy is sticky and fades, product shot scrolls up over it -->
-  <section class="sd-hero" id="top">
-    <div class="sd-hero-stage">
-      <div class="sd-hero-copy">
-        <p class="sd-eyebrow">A new tab extension for Chrome, Edge &amp; Firefox</p>
-        <h1>Your new tab,<br>finally a desk.</h1>
-        <p class="sd-lede">
-          StartDesk turns every new tab into a calm, fast workspace of cards for your links, notes and tools.
-          Set it up once and it is there every time you press <kbd>Ctrl</kbd>+<kbd>T</kbd>.
+  <main>
+    <div class="sd-stage">
+      <div class="sd-stage-back">
+        <section class="sd-stage-panel" aria-label="StartDesk">
+          <canvas sdTopoGl="hero" [sdTopoEdge]="edge"></canvas>
+          <div class="sd-stage-edge" #edge></div>
+          <div class="ring-line sd-stage-ring"></div>
+        </section>
+      </div>
+
+      <div class="sd-stage-copy" #copy>
+        <p class="reveal label sd-hero-eyebrow">A new-tab desktop for Chrome, Edge and Firefox</p>
+        <h1 class="reveal sd-hero-title" style="animation-delay: 70ms">
+          Your new tab is a blank page.<br />
+          Make it your desk.
+        </h1>
+        <p class="reveal sd-hero-sub" style="animation-delay: 140ms">
+          StartDesk replaces your browser’s new tab with a desktop you arrange yourself. Drag your links into
+          place, group them into folders, give it your wallpaper, and every new tab opens exactly the way you
+          left it.
         </p>
-        <div class="sd-cta-row">
-          <a class="sd-btn" [href]="links.chrome">Add to Chrome, it's free</a>
-          <a class="sd-btn sd-btn-ghost" href="#demo" (click)="scrollTo('demo', $event)">
-            <ng-container *ngTemplateOutlet="icon; context: { name: 'play' }"></ng-container>Watch the demo
+        <div class="reveal sd-hero-ctas" style="animation-delay: 210ms">
+          <a class="key key-blue" [href]="install.href">
+            <span class="dot"></span>
+            <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>
+            Add to {{ install.name }}
           </a>
         </div>
+        <p class="reveal sd-hero-note" style="animation-delay: 280ms">
+          Free. No account. Also for
+          <a [href]="install.others[0].href">{{ install.others[0].name }}</a> and
+          <a [href]="install.others[1].href">{{ install.others[1].name }}</a>.
+        </p>
       </div>
 
-      <div class="sd-hero-media">
-        <video *ngIf="media.heroVideo; else heroMock" class="sd-video" [src]="media.heroVideo" [poster]="media.heroPoster"
-          autoplay muted loop playsinline></video>
-        <ng-template #heroMock><ng-container *ngTemplateOutlet="mockDesk"></ng-container></ng-template>
-      </div>
-    </div>
-  </section>
-
-  <section class="sd-section sd-browsers" aria-label="Supported browsers">
-    <p>Works where you already browse</p>
-    <ul>
-      <li>Chrome</li><li>Edge</li><li>Brave</li><li>Arc</li><li>Firefox</li>
-    </ul>
-  </section>
-
-  <!-- Bento grid -->
-  <section class="sd-section" id="features">
-    <div class="sd-section-head">
-      <p class="sd-eyebrow">Features</p>
-      <h2>Everything on one desk.<br>Nothing you don't need.</h2>
-    </div>
-
-    <div class="sd-bento">
-      <article class="bento bento-hero">
-        <div class="bento-copy">
-          <h3>Make it yours in a minute</h3>
-          <p>Drag cards into place, pin the sites you open every day, and pick a look that fits.</p>
+      <section class="sd-stage-demo" id="try" #demo aria-label="Live demo">
+        <div class="reveal sd-demo-window" #demoWindow style="animation-delay: 200ms">
+          <div class="fit fit-1440 app-shadow sd-demo-fit">
+            <div class="fit-in sd-browser">
+              <div class="sd-browser-bar">
+                <div class="sd-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="sd-tabs" role="tablist" aria-label="Demo desks">
+                  @for (p of presets; track p.id) {
+                    <button
+                      type="button"
+                      role="tab"
+                      class="sd-tab"
+                      [class.is-active]="p.id === preset"
+                      [attr.aria-selected]="p.id === preset"
+                      (click)="choosePreset(p.id)"
+                    >
+                      <svg class="sd-tab-icon" aria-hidden="true"><use href="#sd-mark" /></svg>
+                      <span>{{ p.name }}</span>
+                    </button>
+                  }
+                  <span class="sd-tab-new" aria-hidden="true">+</span>
+                </div>
+                <div class="sd-browser-end">
+                  <span class="sd-live-pill"><span class="pulse"></span>Live demo, nothing is saved</span>
+                  <a class="sd-browser-button" [href]="demoHref(preset)" target="_blank" rel="noopener" title="Open the demo in its own tab">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+                  </a>
+                </div>
+              </div>
+              <div class="sd-browser-toolbar" aria-hidden="true">
+                <svg class="sd-tb-icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+                <svg class="sd-tb-icon is-off" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+                <svg class="sd-tb-icon" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
+                <div class="sd-omnibox">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+                  <span>Search or type a URL</span>
+                </div>
+                <span class="sd-ext"><svg><use href="#sd-mark" /></svg></span>
+                <span class="sd-avatar">J</span>
+              </div>
+              <div class="sd-browser-view" [class.is-ready]="demoReady">
+                <img
+                  class="sd-demo-placeholder"
+                  [class.is-blurred]="demoLive && preset !== 'joe'"
+                  [src]="placeholder"
+                  alt="A StartDesk new tab: Cards for work, media, shopping and money arranged around a topographic wallpaper."
+                  fetchpriority="high"
+                />
+                @if (demoSrc) {
+                  <iframe [src]="demoSrc" title="StartDesk live demo" allow="clipboard-write"></iframe>
+                }
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="bento-visual tiles-visual">
-          <div class="tile" *ngFor="let t of pinnedTiles; let i = index" [style.--i]="i"><span></span>{{ t }}</div>
-        </div>
-      </article>
-
-      <article class="bento" *ngFor="let f of features; let i = index">
-        <div class="bento-icon"><ng-container *ngTemplateOutlet="icon; context: { name: f.icon }"></ng-container></div>
-        <h3>{{ f.title }}</h3>
-        <p>{{ f.text }}</p>
-        <div class="bento-kbd" *ngIf="f.icon === 'keyboard'"><kbd>Ctrl</kbd><kbd>K</kbd><span>Command bar</span></div>
-        <div class="bento-menu" *ngIf="f.icon === 'cursor'">
-          <span>Edit card</span><span>Change size</span><span>Duplicate</span><span class="danger">Remove</span>
-        </div>
-      </article>
+      </section>
     </div>
-  </section>
 
-  <!-- UI splash: onboarding -->
-  <section class="sd-section sd-split">
-    <div class="sd-split-copy">
-      <p class="sd-eyebrow">Onboarding</p>
-      <h2>It shows you around.</h2>
-      <p>
-        The first time you open StartDesk, a welcome message walks you through the basics: pinning cards,
-        shortcuts and the right-click menu. Finish a step and it checks itself off.
-      </p>
-    </div>
-    <div class="sd-split-visual">
-      <div class="welcome-card">
-        <div class="welcome-head">
-          <ng-container *ngTemplateOutlet="logo; context: { size: 32 }"></ng-container>
-          <div><strong>Welcome to StartDesk</strong><span>5 quick things to try</span></div>
-        </div>
-        <ul class="welcome-list">
-          <li *ngFor="let c of checklist" [class.done]="c.done">
-            <i><ng-container *ngIf="c.done"><ng-container *ngTemplateOutlet="icon; context: { name: 'check' }"></ng-container></ng-container></i>
-            {{ c.title }}
-          </li>
-        </ul>
-        <div class="welcome-progress"><span [style.width.%]="40"></span></div>
-      </div>
-      <div class="toast">
-        <ng-container *ngTemplateOutlet="icon; context: { name: 'check' }"></ng-container>
-        <span>Completed: <strong>Pin your first card</strong></span>
-        <span class="toast-link" title="Go to welcome message">
-          <ng-container *ngTemplateOutlet="icon; context: { name: 'inbox' }"></ng-container>
-        </span>
+    <div class="sd-demo-after">
+      @if (demoLive) {
+        <p><span class="label">Try it</span> This is the real StartDesk. Drag Cards around, right-click, open Settings. Pick a desk from the tabs; nothing you change is saved.</p>
+      } @else {
+        <p><span class="label">Live demo</span> The demo runs on a computer. Open this page on one to try every desk.</p>
+      }
+      <div class="sd-demo-chips">
+        @for (p of presets; track p.id) {
+          <button type="button" class="sd-chip" [class.is-active]="p.id === preset" (click)="choosePreset(p.id)">{{ p.name }}</button>
+        }
       </div>
     </div>
-  </section>
 
-  <!-- Demo -->
-  <section class="sd-section" id="demo">
-    <div class="sd-section-head">
-      <p class="sd-eyebrow">Demo</p>
-      <h2>See it in 60 seconds.</h2>
-    </div>
-    <div class="sd-demo">
-      <video *ngIf="media.demoVideo; else demoMock" class="sd-video" [src]="media.demoVideo" [poster]="media.demoPoster"
-        controls playsinline preload="metadata"></video>
-      <ng-template #demoMock>
-        <div class="sd-demo-placeholder">
-          <ng-container *ngTemplateOutlet="mockDesk"></ng-container>
-          <button class="sd-play" type="button" aria-label="Demo video coming soon">
-            <ng-container *ngTemplateOutlet="icon; context: { name: 'play' }"></ng-container>
-          </button>
-        </div>
-      </ng-template>
-    </div>
-    <ol class="sd-chapters">
-      <li><span>0:00</span>Install and first tab</li>
-      <li><span>0:15</span>Pinning and arranging cards</li>
-      <li><span>0:35</span>Shortcuts and right-click</li>
-      <li><span>0:50</span>Settings and themes</li>
-    </ol>
-  </section>
+    <section class="sd-works" aria-label="Supported browsers">
+      <p>Works in the browser you already use</p>
+      <ul>
+        <li><img src="assets/startdesk/browsers/chrome.svg" alt="" width="18" height="18" />Chrome</li>
+        <li><img src="assets/startdesk/browsers/edge.svg" alt="" width="18" height="18" />Edge</li>
+        <li><img src="assets/startdesk/browsers/firefox.svg" alt="" width="18" height="18" />Firefox</li>
+        <li class="sd-works-soon"><span aria-hidden="true">+</span>More Chromium browsers soon</li>
+      </ul>
+    </section>
 
-  <!-- Pricing (TBD) -->
-  <section class="sd-section" id="pricing">
-    <div class="sd-section-head">
-      <p class="sd-eyebrow">Pricing</p>
-      <h2>Simple pricing.</h2>
-      <p class="sd-tbd">Pricing is still being decided. These cards are placeholders.</p>
-    </div>
-    <div class="sd-pricing">
-      <div class="price-card">
-        <h3>Free</h3>
-        <p class="price">$0</p>
-        <ul><li>All core cards</li><li>Shortcuts and command bar</li><li>Unlimited pins</li></ul>
-        <a class="sd-btn sd-btn-ghost" [href]="links.chrome">Get started</a>
-      </div>
-      <div class="price-card featured">
-        <h3>Pro <span class="badge">TBD</span></h3>
-        <p class="price">$—</p>
-        <ul><li>Everything in Free</li><li>Placeholder perk</li><li>Placeholder perk</li></ul>
-        <a class="sd-btn" [href]="links.chrome">Coming soon</a>
-      </div>
-    </div>
-  </section>
+    <sd-features />
 
-  <section class="sd-section sd-faq">
-    <div class="sd-section-head"><h2>Questions</h2></div>
-    <details *ngFor="let f of faqs">
-      <summary>{{ f.q }}</summary>
-      <p>{{ f.a }}</p>
-    </details>
-  </section>
-
-  <!-- Install CTA -->
-  <section class="sd-section sd-final" id="install">
-    <ng-container *ngTemplateOutlet="logo; context: { size: 72 }"></ng-container>
-    <h2>Open a new tab you'll actually like.</h2>
-    <div class="sd-cta-row">
-      <a class="sd-btn" [href]="links.chrome">Add to Chrome</a>
-      <a class="sd-btn sd-btn-ghost" [href]="links.firefox">Add to Firefox</a>
-      <a class="sd-btn sd-btn-ghost" [href]="links.edge">Add to Edge</a>
-    </div>
-  </section>
+    <sd-closing [install]="install" />
+  </main>
 
   <footer class="sd-footer">
-    <span>© {{ year }} StartDesk</span>
-    <span>Made by <a class="underline-link" routerLink="/">Joe A</a></span>
+    <div class="sd-footer-top">
+      <div class="sd-footer-about">
+        <a class="sd-brand" href="/startdesk" (click)="toTop($event)">
+          <svg class="sd-mark" aria-hidden="true"><use href="#sd-mark" /></svg>
+          <span>StartDesk</span>
+        </a>
+        <p>The new-tab desktop I built for myself in 2023, and still open every day.</p>
+      </div>
+      <div class="sd-footer-col">
+        <p>Product</p>
+        <a href="#features" (click)="scrollTo('features', $event)">Features</a>
+        <a href="#try" (click)="scrollTo('try', $event)">Live demo</a>
+        <a href="#pricing" (click)="scrollTo('pricing', $event)">Pricing</a>
+      </div>
+      <div class="sd-footer-col">
+        <p>Made by</p>
+        <a routerLink="/">janton.dev</a>
+        <a href="https://github.com/jantongiovanni" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="sd-footer-bottom">
+      <span>© {{ year }} StartDesk</span>
+      <span class="sd-footer-platforms">Chrome · Edge · Firefox</span>
+    </div>
   </footer>
 </div>

@@ -1,0 +1,147 @@
+<section class="sd-onboard" aria-labelledby="sd-onboard-title">
+  <div class="sd-section-head">
+    <h2 id="sd-onboard-title">You’ll know it in two minutes.</h2>
+    <p>A welcome checklist ticks itself off as you go, and what’s new arrives in your Inbox, never as a pop-up.</p>
+  </div>
+  <div class="sd-welcome-wrap sd-once">
+    <div class="sd-welcome">
+      <div class="sd-welcome-head">
+        <span class="sd-welcome-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 13.5h5l1.5 2.5h4l1.5-2.5h5M5.5 6h13l2 7.5V18H3.5v-4.5z" /></svg>
+        </span>
+        <div>
+          <b>Welcome to StartDesk</b>
+          <span>Inbox</span>
+        </div>
+        <span class="sd-welcome-count"><b>{{ done }}</b> of {{ steps.length }}</span>
+      </div>
+      <div class="sd-welcome-bar"><i [style.width.%]="(done / steps.length) * 100"></i></div>
+      <ol class="sd-welcome-steps">
+        @for (step of steps; track step; let i = $index) {
+          <li [class.is-done]="i < done" [style.--i]="i">
+            <span class="sd-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" /></svg>
+            </span>
+            {{ step }}
+            <span class="sd-sr">{{ i < done ? '(done)' : '' }}</span>
+          </li>
+        }
+      </ol>
+    </div>
+    <div class="sd-toast" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" /></svg>
+      Completed: {{ steps[done - 1] }}
+    </div>
+  </div>
+</section>
+
+<section class="sd-pricing" id="pricing" aria-labelledby="sd-pricing-title">
+  <div class="sd-section-head">
+    <h2 id="sd-pricing-title">Pricing</h2>
+    <p>StartDesk is free. If it earns a spot in your day, a supporter license is coming.</p>
+  </div>
+  <div class="sd-pricing-body">
+    <div class="sd-ticket sd-once">
+      <span class="sd-cut sd-cut-top"></span>
+      <span class="sd-cut sd-cut-bottom"></span>
+      <span class="sd-tear"></span>
+      <div class="sd-ticket-main">
+        <p class="sd-ticket-kicker">StartDesk · every feature</p>
+        <div class="sd-price">
+          <span class="sd-sr">Free, 0 dollars</span>
+          <span class="sd-price-cur" aria-hidden="true">$</span>
+          <span class="sd-odo" aria-hidden="true">
+            <span>
+              @for (d of digits; track $index) {
+                <i>{{ d }}</i>
+              }
+            </span>
+          </span>
+          <span class="sd-price-per" aria-hidden="true">forever</span>
+        </div>
+        <p class="sd-ticket-note">No account. No card. Nothing to cancel.</p>
+        <a class="key key-blue sd-ticket-cta" [href]="install.href">
+          <span class="dot"></span>
+          <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>
+          Add to {{ install.name }}
+        </a>
+      </div>
+      <div class="sd-ticket-list">
+        <ol>
+          @for (item of includes; track item.title; let i = $index) {
+            <li>
+              <span class="sd-num">0{{ i + 1 }}</span>
+              <div>
+                <p>{{ item.title }}</p>
+                <p>{{ item.text }}</p>
+              </div>
+            </li>
+          }
+          <li>
+            <svg class="sd-plus" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            <div>
+              <p>And the rest</p>
+              <p>Inbox, keyboard shortcuts, Add to StartDesk, Classic and Modern Cards.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="sd-also ring-line">
+      <div class="sd-also-label">
+        <span>Also for</span>
+        <img [src]="'assets/startdesk/browsers/' + install.others[0].browser + '.svg'" alt="" width="20" height="20" />
+        <img [src]="'assets/startdesk/browsers/' + install.others[1].browser + '.svg'" alt="" width="20" height="20" />
+      </div>
+      <ul>
+        <li>Same desk, same features</li>
+        <li>Backup moves it between browsers</li>
+        <li>More Chromium browsers soon</li>
+      </ul>
+      <div class="sd-also-keys">
+        @for (other of install.others; track other.browser) {
+          <a class="key key-dark" [href]="other.href">Add to {{ other.name }}</a>
+        }
+      </div>
+    </div>
+    <p class="sd-pricing-foot">Your desk is stored in your browser, not on a server. Site icons are looked up through Google’s favicon service.</p>
+  </div>
+</section>
+
+<section class="sd-faq" aria-labelledby="sd-faq-title">
+  <div class="sd-section-head">
+    <h2 id="sd-faq-title">Questions</h2>
+  </div>
+  <dl class="seams sd-faq-grid">
+    @for (f of faqs; track f.q) {
+      <div>
+        <dt>{{ f.q }}</dt>
+        <dd>{{ f.a }}</dd>
+      </div>
+    }
+  </dl>
+</section>
+
+<section class="sd-final" id="install" aria-labelledby="sd-final-title">
+  <div class="sd-final-glow"></div>
+  <canvas sdTopoGl="glow"></canvas>
+  <div class="sd-final-inner">
+    <div class="sd-final-logo">
+      <svg aria-hidden="true"><use href="#sd-mark" /></svg>
+    </div>
+    <h2 id="sd-final-title">What’s going on your desk?</h2>
+    <p>Install StartDesk, open a new tab, and put your first Card down.</p>
+    <div class="sd-final-ctas">
+      <a class="sd-btn-primary" [href]="install.href">
+        <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>
+        Add to {{ install.name }}
+      </a>
+    </div>
+    <p class="sd-final-note">
+      Free. Also for
+      <a [href]="install.others[0].href">{{ install.others[0].name }}</a> and
+      <a [href]="install.others[1].href">{{ install.others[1].name }}</a>.
+    </p>
+  </div>
+</section>
