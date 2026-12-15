@@ -92,62 +92,7 @@
       <section class="sd-stage-demo" id="try" #demo aria-label="Live demo">
         <div class="reveal sd-demo-window" #demoWindow style="animation-delay: 200ms">
           <div class="fit fit-1440 app-shadow sd-demo-fit">
-            <div class="fit-in sd-browser">
-              <div class="sd-browser-bar">
-                <div class="sd-lights" aria-hidden="true"><span></span><span></span><span></span></div>
-                <div class="sd-tabs" role="tablist" aria-label="Demo desks">
-                  @for (p of presets; track p.id) {
-                    <button
-                      type="button"
-                      role="tab"
-                      class="sd-tab"
-                      [class.is-active]="p.id === preset"
-                      [attr.aria-selected]="p.id === preset"
-                      (click)="choosePreset(p.id)"
-                    >
-                      <svg class="sd-tab-icon" aria-hidden="true"><use href="#sd-mark" /></svg>
-                      <span>{{ p.name }}</span>
-                    </button>
-                  }
-                  <span class="sd-tab-new" aria-hidden="true">+</span>
-                </div>
-                <div class="sd-browser-end">
-                  <span class="sd-live-pill"><span class="pulse"></span>Live demo, nothing is saved</span>
-                  <a class="sd-browser-button" [href]="demoHref(preset)" target="_blank" rel="noopener" title="Open the demo in its own tab">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
-                  </a>
-                </div>
-              </div>
-              <div class="sd-browser-toolbar">
-                <svg class="sd-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
-                <svg class="sd-tb-icon is-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-                <svg class="sd-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
-                <div class="sd-omnibox" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
-                  <span>Search or type a URL</span>
-                </div>
-                <button type="button" class="sd-ext" aria-label="StartDesk extension" aria-describedby="sd-ext-tip">
-                  <svg aria-hidden="true"><use href="#sd-mark" /></svg>
-                  <span class="sd-ext-tip" id="sd-ext-tip" role="tooltip">
-                    <b>Add to StartDesk</b>
-                    Right-click any page to put it on your desk. If its tab is in a group, add the whole group as a
-                    Folder.
-                  </span>
-                </button>
-                <span class="sd-avatar" aria-hidden="true">J</span>
-              </div>
-              <div class="sd-browser-view" [class.is-ready]="demoReady">
-                <img
-                  class="sd-demo-placeholder"
-                  [src]="placeholder"
-                  [alt]="'A StartDesk new tab, ' + presetName + ': Cards arranged around a topographic wallpaper.'"
-                  fetchpriority="high"
-                />
-                @if (demoSrc) {
-                  <iframe [src]="demoSrc" title="StartDesk live demo" allow="clipboard-write"></iframe>
-                }
-              </div>
-            </div>
+            <sd-browser class="fit-in sd-browser" [preset]="preset" [live]="demoLive" (choose)="choosePreset($event)" />
           </div>
         </div>
       </section>
@@ -155,7 +100,7 @@
 
     <div class="sd-demo-after">
       @if (demoLive) {
-        <p><span class="label">Try it</span> This is the real StartDesk. Drag Cards around, right-click, open Settings. Pick a desk from the tabs; nothing you change is saved.</p>
+        <p><span class="label">Try it</span> This is the real StartDesk. Drag Cards around, right-click, open Settings, or click a Card to open it as a tab up top. Nothing you change is saved.</p>
       } @else {
         <p><span class="label">Live demo</span> The demo runs on a computer. Open this page on one to try every desk.</p>
       }

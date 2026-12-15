@@ -11,19 +11,12 @@ import {
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { DomSanitizer, Meta, SafeResourceUrl, Title } from '@angular/platform-browser';
+import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { SdBrowserComponent } from './browser/sd-browser.component';
 import { SdClosingComponent } from './closing/sd-closing.component';
 import { SdFeaturesComponent } from './features/sd-features.component';
-import {
-  DEMO_PRESETS,
-  DEMO_URL,
-  DemoPresetId,
-  InstallTarget,
-  SHOTS,
-  detectBrowser,
-  installTarget,
-} from './startdesk-content';
+import { DEMO_PRESETS, DemoPresetId, InstallTarget, detectBrowser, installTarget } from './startdesk-content';
 import { TopoGlDirective } from './topo-gl.directive';
 
 const FONTS_HREF =
@@ -41,7 +34,7 @@ const FONTS_HREF =
 @Component({
   selector: 'app-startdesk',
   standalone: true,
-  imports: [RouterLink, TopoGlDirective, SdFeaturesComponent, SdClosingComponent],
+  imports: [RouterLink, TopoGlDirective, SdBrowserComponent, SdFeaturesComponent, SdClosingComponent],
   templateUrl: './startdesk.component.html',
   styleUrl: './startdesk.component.scss',
   encapsulation: ViewEncapsulation.None,
@@ -53,14 +46,11 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('header') private headerRef?: ElementRef<HTMLElement>;
 
   readonly presets = DEMO_PRESETS;
-  readonly shots = SHOTS;
   readonly year = new Date().getFullYear();
   install: InstallTarget = installTarget('chrome');
 
-  /** Which preset the demo window shows, and whether its live frame has painted. */
+  /** Which preset the demo window shows. */
   preset: DemoPresetId = 'joe';
-  demoSrc: SafeResourceUrl | null = null;
-  demoReady = false;
   /** The live demo only loads where it is big enough to use. */
   demoLive = false;
   menuOpen = false;
@@ -72,7 +62,6 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
     private zone: NgZone,
     private cdr: ChangeDetectorRef,
-    private sanitizer: DomSanitizer,
     private title: Title,
     private meta: Meta,
     @Inject(DOCUMENT) private doc: Document,
@@ -93,7 +82,6 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
     this.zone.runOutsideAngular(() => {
       window.addEventListener('scroll', this.onScroll, { passive: true });
       window.addEventListener('resize', this.onScroll, { passive: true });
-      window.addEventListener('message', this.onMessage);
       this.update();
     });
     this.wide = window.matchMedia('(min-width: 768px) and (pointer: fine)');
@@ -105,7 +93,6 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   ngOnDestroy(): void {
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onScroll);
-    window.removeEventListener('message', this.onMessage);
     this.wide?.removeEventListener('change', this.onWideChange);
     cancelAnimationFrame(this.frame);
     clearTimeout(this.demoTimer);
@@ -114,23 +101,7 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
 
   /** Switches the demo window to a preset; each one is a fresh, unsaved copy. */
   choosePreset(id: DemoPresetId): void {
-    if (id === this.preset && this.demoSrc) return;
     this.preset = id;
-    this.demoReady = false;
-    if (this.demoLive) this.demoSrc = this.demoUrlFor(id);
-  }
-
-  demoHref(id: DemoPresetId): string {
-    return `${DEMO_URL}?preset=${id}`;
-  }
-
-  get presetName(): string {
-    return this.presets.find((p) => p.id === this.preset)?.name ?? '';
-  }
-
-  /** A still of the chosen preset, shown until the live demo is ready (and on phones). */
-  get placeholder(): string {
-    return SHOTS.frames[this.preset];
   }
 
   scrollTo(id: string, event?: Event): void {
@@ -145,25 +116,11 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  private demoUrlFor(id: DemoPresetId): SafeResourceUrl {
-    return this.sanitizer.bypassSecurityTrustResourceUrl(this.demoHref(id));
-  }
-
   private onWideChange = () => {
     const live = !!this.wide?.matches;
-    if (live === this.demoLive && (this.demoSrc || !live)) return;
+    if (live === this.demoLive) return;
     this.demoLive = live;
-    this.demoReady = false;
-    this.demoSrc = live ? this.demoUrlFor(this.preset) : null;
     this.cdr.detectChanges();
-  };
-
-  /** The demo says when its Desktop has painted, so its placeholder can fade out. */
-  private onMessage = (event: MessageEvent) => {
-    if (event.origin !== window.location.origin) return;
-    const data = event.data as { type?: string; preset?: string } | null;
-    if (data?.type !== 'startdesk-demo:ready' || data.preset !== this.preset) return;
-    this.zone.run(() => (this.demoReady = true));
   };
 
   private onScroll = () => {

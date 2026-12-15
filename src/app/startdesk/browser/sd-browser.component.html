@@ -1,0 +1,119 @@
+<div class="sd-browser-bar">
+  <div class="sd-lights" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="sd-tabs" role="tablist" aria-label="Demo tabs">
+    @for (p of presets; track p.id) {
+      <button
+        type="button"
+        role="tab"
+        class="sd-tab"
+        [class.is-active]="p.id === preset && !site"
+        [attr.aria-selected]="p.id === preset && !site"
+        (click)="pickDesk(p.id)"
+      >
+        <svg class="sd-tab-icon" aria-hidden="true"><use href="#sd-mark" /></svg>
+        <span>{{ p.name }}</span>
+      </button>
+    }
+    @for (item of strip; track item.key) {
+      @if (item.group; as group) {
+        <span class="sd-tab-group" [style.--sd-group]="group.color">{{ group.name }}</span>
+      }
+      @if (item.tab; as tab) {
+        <div
+          role="tab"
+          tabindex="0"
+          class="sd-tab is-site"
+          [class.is-active]="isActive(tab)"
+          [class.is-flash]="tab.id === flashId"
+          [class.in-group]="!!tab.group"
+          [style.--sd-group]="tab.group?.color"
+          [attr.aria-selected]="isActive(tab)"
+          [attr.title]="tab.title"
+          (click)="showTab(tab)"
+          (keydown.enter)="showTab(tab)"
+        >
+          @if (tab.icon) {
+            <img class="sd-tab-favicon" [src]="tab.icon" alt="" />
+          } @else {
+            <svg class="sd-tab-favicon is-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></svg>
+          }
+          <span>{{ tab.title }}</span>
+          <button type="button" class="sd-tab-close" [attr.aria-label]="'Close ' + tab.title" (click)="closeTab(tab, $event)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17" /></svg>
+          </button>
+        </div>
+      }
+    }
+    <span class="sd-tab-new" aria-hidden="true">+</span>
+  </div>
+  <div class="sd-browser-end">
+    <span class="sd-live-pill"><span class="pulse"></span>Live demo, nothing is saved</span>
+    <a class="sd-browser-button" [href]="demoHref" target="_blank" rel="noopener" title="Open the demo in its own tab">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
+    </a>
+  </div>
+</div>
+<div class="sd-browser-toolbar">
+  <svg class="sd-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+  <svg class="sd-tb-icon is-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+  <svg class="sd-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
+  <div class="sd-omnibox" aria-hidden="true">
+    @if (site) {
+      <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>
+      <span class="sd-omnibox-url"><b>{{ site.host }}</b>{{ site.path }}</span>
+    } @else {
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+      <span>Search or type a URL</span>
+    }
+  </div>
+  <button type="button" class="sd-ext" aria-label="StartDesk extension" aria-describedby="sd-ext-tip">
+    <svg aria-hidden="true"><use href="#sd-mark" /></svg>
+    <span class="sd-ext-tip" id="sd-ext-tip" role="tooltip">
+      <b>Add to StartDesk</b>
+      Right-click any page to put it on your desk. If its tab is in a group, add the whole group as a Folder.
+    </span>
+  </button>
+  <span class="sd-avatar" aria-hidden="true">J</span>
+</div>
+<div class="sd-browser-view">
+  @if (src) {
+    <iframe #frame [src]="src" title="StartDesk live demo" allow="clipboard-write"></iframe>
+  }
+  @for (still of stills; track still.key) {
+    <img class="sd-still" [class.is-shown]="still.shown" [src]="frames[still.id]" [alt]="altFor(still.id)" fetchpriority="high" />
+  }
+  @if (site) {
+    <div class="sd-site" role="tabpanel" [attr.aria-label]="site.title">
+      <div class="sd-site-card">
+        <span class="sd-site-icon">
+          @if (site.icon) {
+            <img [src]="site.icon" alt="" />
+          } @else {
+            <svg class="is-globe" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z" /></svg>
+          }
+        </span>
+        <p class="sd-site-title">{{ site.title }}</p>
+        <p class="sd-site-host">{{ site.host }}</p>
+        @if (site.group; as group) {
+          <p class="sd-site-group" [style.--sd-group]="group.color"><span></span>Opened with the {{ group.name }} tab group</p>
+        }
+        <p class="sd-site-note">This is where {{ site.host }} would load. The demo opens it as a tab up here, so you stay on this page.</p>
+        <div class="sd-site-actions">
+          <button type="button" class="sd-site-back" (click)="showDesk()">Back to {{ presetName }}</button>
+          <a class="sd-site-visit" [href]="site.url" target="_blank" rel="noopener">Visit {{ site.host }}</a>
+        </div>
+      </div>
+    </div>
+  }
+  @if (toast; as t) {
+    <div class="sd-demo-toast" role="status">
+      @if (t.tab.group; as group) {
+        <span class="sd-demo-toast-dot" [style.--sd-group]="group.color"></span>
+      } @else if (t.tab.icon) {
+        <img class="sd-demo-toast-icon" [src]="t.tab.icon" alt="" />
+      }
+      <span><b>{{ t.title }}</b> {{ t.text }}</span>
+      <button type="button" (click)="showTab(t.tab)">View</button>
+    </div>
+  }
+</div>
