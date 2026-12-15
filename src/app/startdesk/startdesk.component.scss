@@ -25,7 +25,7 @@ body:has(.sd) {
   // Hero geometry: the demo window's size, where it starts and how far it
   // overlaps the hero panel. Phone values first.
   --sd-demo-w: 100%;
-  --sd-demo-h: calc((100vw - 32px) * 0.625);
+  --sd-demo-h: calc((100vw - 32px) * 0.5625);
   --sd-demo-top: 0px;
   --sd-demo-overlap: calc(var(--sd-demo-h) / 2);
   --sd-gutter: 8px;
@@ -202,7 +202,7 @@ body:has(.sd) {
     font-size: 11px;
   }
 
-  // Draws a fixed-size mock (e.g. 1440x900) scaled to its container's width.
+  // Draws a fixed-size mock (e.g. 1920x1080) scaled to its container's width.
   .fit {
     position: relative;
     overflow: hidden;
@@ -219,6 +219,10 @@ body:has(.sd) {
 
   .fit-1440 {
     --fit-w: 1440px;
+  }
+
+  .fit-1920 {
+    --fit-w: 1920px;
   }
 
   .fit-640 {
@@ -558,15 +562,16 @@ body:has(.sd) {
     transform-origin: top;
   }
 
+  // The demo window is a 1080p screen (16:9).
   .sd-demo-fit {
-    aspect-ratio: 1440 / 900;
+    aspect-ratio: 1920 / 1080;
     border-radius: 8px;
   }
 
   @media (min-width: 768px) {
     & {
       --sd-demo-w: min(1360px, 100vw - 48px);
-      --sd-demo-h: calc(var(--sd-demo-w) * 0.625);
+      --sd-demo-h: calc(var(--sd-demo-w) * 0.5625);
       --sd-demo-top: 730px;
       --sd-demo-overlap: 220px;
       --sd-gutter: 12px;
@@ -658,7 +663,7 @@ body:has(.sd) {
 
   @media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 768px) {
     & {
-      --sd-demo-w: min(1680px, 100vw - 48px, (100lvh - 96px) * 1.6);
+      --sd-demo-w: min(1680px, 100vw - 48px, (100lvh - 96px) * 16 / 9);
     }
   }
 

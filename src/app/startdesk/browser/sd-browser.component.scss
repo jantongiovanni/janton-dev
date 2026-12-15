@@ -1,6 +1,8 @@
-// The demo window: a browser frame (1440x900, scaled by .fit) whose first
-// tabs are the demo's desks, with pretend tabs for the pages it opens. Global
-// but scoped under .sd, like the page's other components.
+// The demo window: a browser frame the size of a 1080p screen (1920x1080,
+// scaled by .fit), so the app inside it, Settings and menus included, keeps a
+// real screen's proportions. Its first tabs are the demo's desks, with
+// pretend tabs for the pages it opens. Global but scoped under .sd, like the
+// page's other components.
 
 $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
@@ -10,10 +12,18 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   .sd-browser {
     display: flex;
     flex-direction: column;
-    width: 1440px;
-    height: 900px;
+    width: 1920px;
+    height: 1080px;
     color: var(--sd-fg);
     background: var(--sd-bg);
+  }
+
+  // The frame's own controls are drawn a size up, so the desk tabs stay as
+  // easy to read as they were in a smaller frame. 55px + 50px leaves the view
+  // 1920x975.
+  .sd-browser-bar,
+  .sd-browser-toolbar {
+    zoom: 1.25;
   }
 
   .sd-browser-bar {
@@ -313,6 +323,8 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     background: #3f7f6b;
   }
 
+  // Shows the desk's tone while a desk opens. The desk (live or a still)
+  // leaves at once and fades in over 300ms, like a fresh StartDesk new tab.
   .sd-browser-view {
     position: relative;
     flex: 1;
@@ -328,8 +340,7 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   }
 
-  // Stills are the view's exact size (1440x816), so nothing is cropped. One
-  // fades in over the old desk (0.26s), then out over the new one (0.42s).
+  // Stills are the view's exact size (1920x975), so nothing is cropped.
   .sd-still {
     position: absolute;
     inset: 0;
@@ -337,12 +348,15 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     height: 100%;
     object-fit: cover;
     object-position: top;
+  }
+
+  .sd-browser-view iframe,
+  .sd-still {
     opacity: 0;
-    transition: opacity 0.42s ease-out;
 
     &.is-shown {
       opacity: 1;
-      transition-duration: 0.26s;
+      transition: opacity 0.3s ease-in-out;
     }
   }
 
@@ -455,6 +469,13 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
       radial-gradient(60% 55% at 50% 42%, #ffffff0a, transparent 70%),
       #151518;
     animation: sd-demo-fade-in 0.22s ease-out;
+  }
+
+  // The toast and the pretend page are the page's own notes, drawn a size up
+  // like the frame's controls.
+  .sd-site-card,
+  .sd-demo-toast {
+    zoom: 1.25;
   }
 
   .sd-site-card {

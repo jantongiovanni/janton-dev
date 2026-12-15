@@ -54,20 +54,26 @@ export function installTarget(browser: Browser): InstallTarget {
  */
 export const DEMO_URL = 'assets/startdesk/demo/index.html';
 
+/**
+ * The demo's desks. `tone` is the median color of the desk's still (its
+ * Wallpaper at its brightness): the view shows it while a desk opens, the way
+ * a fresh StartDesk new tab shows its backdrop color before the desk fades in.
+ */
 export const DEMO_PRESETS = [
-  { id: 'joe', name: "Joe's desk" },
-  { id: 'developer', name: 'Developer' },
-  { id: 'aesthetic', name: 'Aesthetic' },
-  { id: 'student', name: 'Student' },
-  { id: 'work', name: 'Work' },
+  { id: 'joe', name: "Joe's desk", tone: '#0b0813' },
+  { id: 'developer', name: 'Developer', tone: '#06120b' },
+  { id: 'aesthetic', name: 'Aesthetic', tone: '#ae7683' },
+  { id: 'student', name: 'Student', tone: '#516595' },
+  { id: 'work', name: 'Work', tone: '#13181f' },
 ] as const;
 
 export type DemoPresetId = (typeof DEMO_PRESETS)[number]['id'];
 
 /**
  * Stills of the demo presets, made from the demo build with Playwright.
- * `frames` are exactly the demo window's view (1440x816), so a still and the
- * live demo line up; the rest are 16:10.
+ * `frames` are exactly the demo window's view (1920x975, a 1080p screen less
+ * the frame's tab strip and toolbar), so a still and the live demo line up;
+ * the rest are 16:10.
  */
 export const SHOTS = {
   frames: {
