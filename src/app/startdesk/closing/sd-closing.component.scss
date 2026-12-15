@@ -2,7 +2,6 @@
 // scoped under .sd (tokens and primitives live in startdesk.component.scss).
 
 $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-$roll: cubic-bezier(0.22, 1, 0.36, 1);
 
 .sd {
   .sd-section-head {
@@ -327,17 +326,34 @@ $roll: cubic-bezier(0.22, 1, 0.36, 1);
     color: var(--sd-muted);
   }
 
+  // Three wheels (hundreds, tens, ones). Script turns them and narrows a
+  // wheel away once its place runs out; without it the price reads 0.
   .sd-odo {
-    display: inline-block;
+    display: inline-flex;
     height: 1em;
-    overflow: hidden;
     line-height: 1;
     vertical-align: top;
+  }
 
-    > span {
-      display: block;
-      transform: translateY(-10em);
+  .sd-odo-wheel {
+    display: block;
+    width: var(--digit, auto);
+    height: 1em;
+    overflow: hidden;
+    // The digit fades first, then its space closes up.
+    transition:
+      width 0.55s $ease 0.05s,
+      opacity 0.2s ease-out;
+
+    &.is-gone {
+      width: 0;
+      opacity: 0;
     }
+  }
+
+  .sd-odo-strip {
+    display: block;
+    width: max-content;
 
     i {
       display: block;
@@ -429,17 +445,6 @@ $roll: cubic-bezier(0.22, 1, 0.36, 1);
     stroke: var(--sd-faint);
     stroke-width: 2;
     stroke-linecap: round;
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .sd-once .sd-odo > span {
-      transform: none;
-    }
-
-    .sd-once.is-seen .sd-odo > span {
-      transform: translateY(-10em);
-      transition: transform 1.4s $roll 0.15s;
-    }
   }
 
   .sd-also {

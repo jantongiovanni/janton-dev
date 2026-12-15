@@ -50,12 +50,16 @@
         <div class="sd-price">
           <span class="sd-sr">Free, 0 dollars</span>
           <span class="sd-price-cur" aria-hidden="true">$</span>
-          <span class="sd-odo" aria-hidden="true">
-            <span>
-              @for (d of digits; track $index) {
-                <i>{{ d }}</i>
-              }
-            </span>
+          <span class="sd-odo" aria-hidden="true" #odo>
+            @for (wheel of wheels; track wheel) {
+              <span class="sd-odo-wheel" [class.is-gone]="wheel > 1">
+                <span class="sd-odo-strip">
+                  @for (d of digits; track $index) {
+                    <i>{{ d }}</i>
+                  }
+                </span>
+              </span>
+            }
           </span>
           <span class="sd-price-per" aria-hidden="true">forever</span>
         </div>
