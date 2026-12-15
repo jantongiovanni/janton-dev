@@ -65,7 +65,7 @@ export class SdFeaturesComponent implements AfterViewInit, OnDestroy {
     { glyph: 'play', label: 'Video', col: 7, row: 3, color: '#ef4444' },
   ];
 
-  /** "Nine desks, one keypress": the fan of Desktops, back to front. */
+  /** "Nine Desktops, one keypress": the fan of Desktops, back to front. */
   readonly desks = [
     { src: SHOTS.thumbs.developer, name: 'Code', key: '4', x: -214, y: 96, r: -8, z: 1 },
     { src: SHOTS.thumbs.student, name: 'School', key: '5', x: 214, y: 96, r: 8, z: 1 },

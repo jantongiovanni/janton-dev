@@ -4,21 +4,21 @@
 
 <section class="sd-features" id="features">
   <div class="sd-features-head">
-    <h2>From a blank tab to a desk<br class="sd-br" /> you know by heart.</h2>
+    <h2>From a blank tab to a desktop<br class="sd-br" /> you know by heart.</h2>
     <p>Everything you open every day, in the place you’d reach for it.</p>
   </div>
 
   <div class="seams sd-grid">
-    <!-- Why a desk: the stat block -->
+    <!-- Why a desktop: the stat block -->
     <div class="sd-cell sd-wide sd-stat">
       <div class="sd-dither-fallback"></div>
       <canvas sdTopoGl="dither"></canvas>
       <div class="sd-stat-inner">
         <div class="sd-stat-copy">
-          <p class="sd-kicker">Why a desk</p>
+          <p class="sd-kicker">Why a desktop</p>
           <div class="sd-stat-num">225+</div>
-          <p class="sd-stat-line">shortcuts on one desk.</p>
-          <p class="sd-stat-source">That’s the standard 25 × 9 grid, before you open a Folder. You get nine desks.</p>
+          <p class="sd-stat-line">shortcuts on one Desktop.</p>
+          <p class="sd-stat-source">That’s the standard 25 × 9 grid, before you open a Folder. You get nine Desktops.</p>
           <p class="sd-stat-body">
             Bookmarks bars overflow. Speed-dial pages give you eight tiles and a search box. Your browser
             already knows how to open a page; what it’s missing is a place to keep the ones you actually use.
@@ -38,7 +38,7 @@
             <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Money stuff, bottom right
           </span>
           <span class="sd-pin-chip ring-strong" style="bottom: -12px; left: 50%; translate: -50% 0">
-            <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Two more desks behind this one
+            <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Two more Desktops behind this one
           </span>
         </div>
       </div>
@@ -83,13 +83,13 @@
             <span class="sd-compare-count">225+ shortcuts</span>
           </div>
           <div class="sd-compare-shot sd-compare-img">
-            <img [src]="shots.desk" alt="The same links on a StartDesk desk, grouped by where you reach for them." loading="lazy" width="960" height="600" />
+            <img [src]="shots.desk" alt="The same links on a StartDesk desktop, grouped by where you reach for them." loading="lazy" width="960" height="600" />
           </div>
           <div class="sd-compare-foot">
-            <span>More desks</span>
+            <span>More Desktops</span>
             <div>
-              <img [src]="shots.thumbs.joe2" alt="Weekend desk" loading="lazy" width="640" height="400" />
-              <img [src]="shots.thumbs.joe3" alt="Side project desk" loading="lazy" width="640" height="400" />
+              <img [src]="shots.thumbs.joe2" alt="Weekend Desktop" loading="lazy" width="640" height="400" />
+              <img [src]="shots.thumbs.joe3" alt="Side project Desktop" loading="lazy" width="640" height="400" />
               <i class="sd-empty sd-more">+ 6 free</i>
             </div>
           </div>
@@ -134,7 +134,7 @@
     <!-- 2. Desktops -->
     <div class="sd-cell sd-half sd-fan-cell">
       <div class="sd-cell-head">
-        <h3>Nine desks, one keypress</h3>
+        <h3>Nine Desktops, one keypress</h3>
         <p>Work, home, school, side project. Press 1 to 9.</p>
       </div>
       <div class="sd-fan-stage">
@@ -142,7 +142,7 @@
           @for (d of desks; track d.name) {
             <div class="sd-fcard" [class.is-outer]="d.z === 1" [style.--x]="d.x + 'px'" [style.--y]="d.y + 'px'" [style.--r]="d.r + 'deg'" [style.z-index]="d.z">
               <div class="sd-fthumb" [class.is-active]="d.active">
-                <img [src]="d.src" [alt]="d.name + ' desk'" loading="lazy" width="640" height="400" />
+                <img [src]="d.src" [alt]="d.name + ' Desktop'" loading="lazy" width="640" height="400" />
                 <span class="sd-keycap">{{ d.key }}</span>
                 @if (d.active) {
                   <span class="sd-fbadge"><ng-container *ngTemplateOutlet="glyph; context: { name: 'check' }" />Open</span>
@@ -175,7 +175,7 @@
         <div class="sd-looks-body">
           <div class="sd-looks-preview ring-line">
             @for (l of shots.looks; track l.src; let i = $index) {
-              <img [src]="l.src" [alt]="'The same desk with the ' + l.wallpaper + ' wallpaper in ' + l.mode + ' mode'" loading="lazy" [style.--i]="i" width="960" height="600" />
+              <img [src]="l.src" [alt]="'The same desktop with the ' + l.wallpaper + ' wallpaper in ' + l.mode + ' mode'" loading="lazy" [style.--i]="i" width="960" height="600" />
             }
           </div>
           <div class="sd-looks-row">
@@ -254,7 +254,7 @@
               <div class="sd-list-url">{{ t.url }}</div>
             </div>
             @if (t.added) {
-              <span class="sd-added"><i></i>On your desk</span>
+              <span class="sd-added"><i></i>On your desktop</span>
             } @else {
               <span class="sd-add ring-strong">Add</span>
             }

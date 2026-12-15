@@ -60,7 +60,7 @@ export const DEMO_URL = 'assets/startdesk/demo/index.html';
  * a fresh StartDesk new tab shows its backdrop color before the desk fades in.
  */
 export const DEMO_PRESETS = [
-  { id: 'joe', name: "Joe's desk", tone: '#0b0813' },
+  { id: 'joe', name: "Joe's desktop", tone: '#0b0813' },
   { id: 'developer', name: 'Developer', tone: '#06120b' },
   { id: 'aesthetic', name: 'Aesthetic', tone: '#ae7683' },
   { id: 'student', name: 'Student', tone: '#516595' },
@@ -128,7 +128,7 @@ export const SMALL_FEATURES = [
   {
     icon: 'user-off',
     title: 'No account',
-    text: 'No sign-up, no sync server. Your desk lives in your browser.',
+    text: 'No sign-up, no sync server. Your desktop lives in your browser.',
   },
 ];
 

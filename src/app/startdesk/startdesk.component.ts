@@ -68,7 +68,7 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    this.title.setTitle('StartDesk · Your new tab, your desk');
+    this.title.setTitle('StartDesk · Your new tab, your desktop');
     this.meta.updateTag({
       name: 'description',
       content:

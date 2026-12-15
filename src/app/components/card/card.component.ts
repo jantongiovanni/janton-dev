@@ -32,7 +32,7 @@ export class CardComponent {
   }} = {
     startdesk: {
       title: 'StartDesk',
-      description: 'A browser new tab extension that turns every new tab into a fast, calm desk of cards for your links, notes and tools.',
+      description: 'A browser new tab extension that turns every new tab into a fast, calm desktop of cards for your links, notes and tools.',
       chips: ['Browser Extension', 'Chrome', 'Firefox', 'Typescript', 'New!'],
       images: ['/assets/startdesk/card.webp'],
       pageLink: '/startdesk',
