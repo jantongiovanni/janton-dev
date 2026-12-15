@@ -309,13 +309,13 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     text-transform: uppercase;
   }
 
-  // "$999 forever" is about 2.2em plus 69px wide, so narrow columns get a
+  // "$99 forever" is about 1.55em plus 69px wide, so narrow columns get a
   // smaller price rather than squeezing the wheels.
   .sd-price {
     display: flex;
     align-items: flex-start;
     margin-top: 24px;
-    font-size: min(112px, (100cqi - 72px) / 2.25);
+    font-size: min(112px, (100cqi - 72px) / 1.6);
     font-weight: 500;
     line-height: 1;
     letter-spacing: -0.055em;
@@ -330,7 +330,7 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     color: var(--sd-muted);
   }
 
-  // Three wheels (hundreds, tens, ones). Script turns them and narrows a
+  // Two wheels (tens, ones). Script turns them and narrows a
   // wheel away once its place runs out; without it the price reads 0. Each
   // wheel is a one-column grid as wide as its digits in whatever font is in,
   // and narrows by taking that column from 1fr to 0fr, so nothing measures
@@ -774,7 +774,7 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     .sd-price {
-      font-size: min(116px, (100cqi - 72px) / 2.25);
+      font-size: min(116px, (100cqi - 72px) / 1.6);
     }
   }
 }

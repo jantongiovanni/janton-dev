@@ -30,8 +30,8 @@ export class SdClosingComponent implements AfterViewInit, OnDestroy {
   readonly faqs = FAQS;
   /** Each odometer wheel's strip, 0 to 9 and round to 0 again. */
   readonly digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];
-  /** The wheels, by place: hundreds, tens, ones. */
-  readonly wheels = [100, 10, 1];
+  /** The wheels, by place: tens, ones. */
+  readonly wheels = [10, 1];
 
   @ViewChild('odo') private odoRef?: ElementRef<HTMLElement>;
   private observer?: IntersectionObserver;
@@ -48,7 +48,7 @@ export class SdClosingComponent implements AfterViewInit, OnDestroy {
     const counts = odo !== null && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // Without motion (or script) the price just reads $0.
     if (counts && odo) {
-      // Start at $999 without animating the wheels open.
+      // Start at $99 without animating the wheels open.
       odo.classList.add('is-still');
       setOdometer(odo, START_POSITIONS);
       void odo.offsetWidth;
@@ -76,9 +76,9 @@ export class SdClosingComponent implements AfterViewInit, OnDestroy {
   }
 
   /**
-   * Rolls the price from $999 down to $0. Each wheel rolls down to 0 on its
-   * own, the ones wheel through a couple of extra turns, and the higher
-   * wheels finish first and narrow away, like a mechanical odometer's.
+   * Rolls the price from $99 down to $0. Each wheel rolls down to 0 on its
+   * own, the ones wheel through a couple of extra turns, and the tens wheel
+   * finishes first and narrows away, like a mechanical odometer's.
    */
   private countDown(odo: HTMLElement): void {
     let started = 0;
@@ -95,11 +95,10 @@ export class SdClosingComponent implements AfterViewInit, OnDestroy {
   }
 }
 
-/** How each wheel (hundreds, tens, ones) rolls from 9 to 0: extra full turns, and how long it takes. */
+/** How each wheel (tens, ones) rolls from 9 to 0: extra full turns, and how long it takes. */
 const ROLLS = [
-  { turns: 0, ms: 1500 },
-  { turns: 1, ms: 2000 },
-  { turns: 2, ms: 2600 },
+  { turns: 0, ms: 1700 },
+  { turns: 2, ms: 2400 },
 ];
 /** The price the odometer starts at, one 9 per wheel. */
 const START_POSITIONS = ROLLS.map(({ turns }) => 9 + 10 * turns);
