@@ -106,7 +106,14 @@
     </div>
   }
   @if (toast; as t) {
-    <div class="sd-demo-toast" role="status">
+    <div
+      class="sd-demo-toast"
+      role="status"
+      (mouseenter)="holdToast()"
+      (mouseleave)="releaseToast()"
+      (focusin)="holdToast()"
+      (focusout)="releaseToast()"
+    >
       @if (t.tab.group; as group) {
         <span class="sd-demo-toast-dot" [style.--sd-group]="group.color"></span>
       } @else if (t.tab.icon) {

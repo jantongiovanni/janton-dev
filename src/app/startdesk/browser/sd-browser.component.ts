@@ -54,7 +54,9 @@ type Toast = { tab: SiteTab; title: string; text: string };
 /** Fade lengths; the CSS transitions on .sd-still match them. */
 const FADE_IN_MS = 260;
 const FADE_OUT_MS = 420;
-const TOAST_MS = 3400;
+const TOAST_MS = 4000;
+/** How long the toast stays once the pointer or focus leaves it. */
+const TOAST_LINGER_MS = 1600;
 /** Most pretend tabs open at once; the oldest close to make room. */
 const MAX_SITE_TABS = 6;
 
@@ -169,6 +171,15 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
   hideToast(): void {
     clearTimeout(this.toastTimer);
     this.toast = null;
+  }
+
+  /** Keeps the toast up while the pointer or focus is on it, so View can't vanish mid-reach. */
+  holdToast(): void {
+    clearTimeout(this.toastTimer);
+  }
+
+  releaseToast(): void {
+    if (this.toast) this.hideToastAfter(TOAST_LINGER_MS);
   }
 
   // ---------- Desks and stills ----------
@@ -311,7 +322,12 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
     this.toast = groupName
       ? { tab, title: groupName, text: 'opened as a tab group' }
       : { tab, title: tab.title, text: 'opened in a new tab' };
-    this.toastTimer = window.setTimeout(() => this.zone.run(() => (this.toast = null)), TOAST_MS);
+    this.hideToastAfter(TOAST_MS);
+  }
+
+  private hideToastAfter(ms: number): void {
+    clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => this.zone.run(() => (this.toast = null)), ms);
   }
 
   // ---------- Messages from the demo ----------
