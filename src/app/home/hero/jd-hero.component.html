@@ -1,0 +1,46 @@
+<section class="jd-hero" aria-labelledby="jd-hero-title">
+  <div class="jd-map" #map>
+    <canvas jdMapGl [jdMapUnit]="unit()"></canvas>
+    <div class="jd-map-shade"></div>
+
+    <div class="jd-hero-copy" #copy>
+      <p class="reveal label jd-hero-eyebrow">Fullstack engineer · Seattle</p>
+      <h1 class="reveal jd-hero-title" id="jd-hero-title" style="animation-delay: 70ms">
+        Hey, I’m Joe.<br />
+        Nice to meet ya!
+      </h1>
+      <p class="reveal jd-hero-sub" style="animation-delay: 140ms">
+        I build clear, fast interfaces, and recently, the APIs behind them too. I’m big on performance and nailing the
+        details, and the little interactions that make a site feel better really make my day.
+      </p>
+      <div class="reveal jd-hero-ctas" style="animation-delay: 210ms">
+        <a class="key key-blue" href="#projects" (click)="go('projects', $event)">
+          <span class="dot"></span>
+          See my projects
+        </a>
+        <a class="key key-dark" href="#work" (click)="go('work', $event)">What I do at BizzyCar</a>
+      </div>
+      <p class="reveal jd-hero-note" style="animation-delay: 280ms">
+        <span class="pulse"></span>
+        Fullstack at BizzyCar · Solo dev behind StartDesk
+      </p>
+    </div>
+
+    <!-- Summits after the intro, so it reads first: each project, then Work and About. -->
+    @for (pin of pins(); track pin.target) {
+      <a
+        class="jd-pin"
+        [class.is-big]="pin.big"
+        [href]="'#' + pin.target"
+        [style.left.px]="pin.x"
+        [style.top.px]="pin.y"
+        (click)="go(pin.target, $event)"
+      >
+        <span class="jd-pin-mark" aria-hidden="true"></span>
+        <span class="jd-pin-name">{{ pin.name }}</span>
+      </a>
+    }
+
+    <div class="ring-line jd-map-ring"></div>
+  </div>
+</section>

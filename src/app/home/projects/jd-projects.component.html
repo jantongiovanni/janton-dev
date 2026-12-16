@@ -1,0 +1,56 @@
+<section class="jd-projects" aria-labelledby="jd-projects-title">
+  <div class="jd-section-head">
+    <p class="label">More projects</p>
+    <h2 id="jd-projects-title">More things I’ve built.</h2>
+    <p>Side projects I made for myself first. A few of them made it into other people’s browsers.</p>
+  </div>
+
+  <div class="seams jd-project-grid">
+    @for (p of projects; track p.id) {
+      <article class="jd-project" [id]="p.id">
+        <div class="jd-project-visual ring-line" [class]="'is-' + p.id">
+          @switch (p.id) {
+            @case ('topomap') {
+              <canvas sdTopoGl="contour"></canvas>
+            }
+            @case ('redirect') {
+              <img
+                src="assets/images/cntr-card.webp"
+                alt="Custom New Tab Redirect: open any web or local URL, with no white flash, in dark, light or a custom color."
+                loading="lazy"
+                width="960"
+                height="600"
+              />
+            }
+            @case ('jantondev') {
+              <img src="assets/images/jantondev.webp" alt="The janton.dev homepage." loading="lazy" width="960" height="600" />
+              <span class="jd-here"><span class="pulse"></span>You are here</span>
+            }
+          }
+        </div>
+        <div class="jd-project-body">
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.text }}</p>
+          <ul class="jd-tags" aria-label="Built with">
+            @for (tag of p.tags; track tag) {
+              <li>{{ tag }}</li>
+            }
+          </ul>
+          <div class="jd-project-links">
+            @for (link of p.links; track link.label) {
+              <span class="jd-link-wrap">
+                <a class="key key-dark key-sm" [href]="link.href" target="_blank" rel="noopener">
+                  <svg aria-hidden="true"><use [attr.href]="'#jd-' + link.icon" /></svg>
+                  {{ link.label }}
+                </a>
+                @if (link.self) {
+                  <span class="jd-self" aria-hidden="true">🤔</span>
+                }
+              </span>
+            }
+          </div>
+        </div>
+      </article>
+    }
+  </div>
+</section>
