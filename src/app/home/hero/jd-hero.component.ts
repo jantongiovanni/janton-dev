@@ -16,27 +16,37 @@ import { SEA, terrain } from './map-terrain';
 
 type Pin = { name: string; target: string; big: boolean; x: number; y: number };
 type Box = { l: number; r: number; t: number; b: number };
+/** A pin to place. `reach` is how far, in CSS pixels, it may move from its spot to sit on a summit. */
+type Spot = { name: string; target: string; big?: boolean; reach: number };
 
-/**
- * The map's pins, in the order they're placed: every project (StartDesk's is
- * the big one), grouped together, then Work and About further down. `reach`
- * is how far, in CSS pixels, a pin may move from its spot to sit on a summit.
- */
-const SPOTS: { name: string; target: string; big?: boolean; reach: number }[] = [
-  { name: 'StartDesk', target: 'projects', big: true, reach: 48 },
-  { name: 'TopoMap', target: 'topomap', reach: 30 },
-  { name: 'janton.dev', target: 'jantondev', reach: 30 },
-  { name: 'New Tab Redirect', target: 'redirect', reach: 30 },
-  { name: 'Work', target: 'work', reach: 64 },
-  { name: 'About', target: 'about', reach: 64 },
+/** StartDesk's pin, the big one, in the middle of the other projects. */
+const STARTDESK: Spot = { name: 'StartDesk', target: 'projects', big: true, reach: 24 };
+
+/** The other projects around StartDesk: where each label's middle sits from StartDesk's, in CSS pixels. */
+const AROUND: (Spot & { dx: number; dy: number })[] = [
+  { name: 'TopoMap', target: 'topomap', reach: 18, dx: -170, dy: -95 },
+  { name: 'janton.dev', target: 'jantondev', reach: 18, dx: 170, dy: -90 },
+  { name: 'New Tab Redirect', target: 'redirect', reach: 18, dx: 0, dy: 105 },
+];
+
+/** Work out on the right and About lower down, as fractions of the open map. */
+const SECTIONS: (Spot & { fx: number; fy: number })[] = [
+  { name: 'Work', target: 'work', reach: 40, fx: 1, fy: 0.6 },
+  { name: 'About', target: 'about', reach: 64, fx: 0.3, fy: 0.84 },
 ];
 
 /** A pin's box around its summit, from the styles in jd-hero.component.scss (JetBrains Mono is 0.6em wide, plus 0.06em tracking). */
-function pinBox(name: string, big: boolean | undefined, x: number, y: number): Box {
-  const l = x - (big ? 9 : 6);
-  const w = big ? name.length * 14 * 0.66 + 52 : name.length * 11 * 0.66 + 36;
-  const h = big ? 32 : 23;
+function pinBox(spot: Spot, x: number, y: number): Box {
+  const l = x - (spot.big ? 9 : 6);
+  const w = spot.big ? spot.name.length * 14 * 0.66 + 52 : spot.name.length * 11 * 0.66 + 36;
+  const h = spot.big ? 32 : 23;
   return { l, r: l + w, t: y - h / 2, b: y + h / 2 };
+}
+
+/** How far right of its summit a pin's middle sits. */
+function middle(spot: Spot): number {
+  const box = pinBox(spot, 0, 0);
+  return (box.l + box.r) / 2;
 }
 
 const GAP = 12;
@@ -99,8 +109,9 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
 
   /**
    * Places the pins for the map's current size, in the open map right of the
-   * copy: each one takes the summit nearest its spot (StartDesk the highest)
-   * where its label has room.
+   * copy: StartDesk with the other projects around it, Work out on the right
+   * and About lower down. Each pin takes the free summit nearest its spot
+   * (StartDesk the highest).
    */
   private layout(): void {
     const map = this.mapRef?.nativeElement;
@@ -125,36 +136,51 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
       return;
     }
 
-    // The projects keep the same loose group at any size, a little roomier on big screens.
-    const s = Math.min(1.6, Math.max(1, Math.min(w / 480, h / 690)));
-    const ax = left + w * 0.28;
-    const ay = top + h * 0.07;
-    const spots: Record<string, [number, number]> = {
-      projects: [ax, ay],
-      topomap: [ax - 60 * s, ay + 95 * s],
-      jantondev: [ax + 110 * s, ay + 70 * s],
-      redirect: [ax + 30 * s, ay + 165 * s],
-      work: [left + w * 0.72, top + h * 0.54],
-      about: [left + w * 0.3, top + h * 0.82],
-    };
-
     const taken: Box[] = [];
     const pins: Pin[] = [];
-    for (const spot of SPOTS) {
-      const [sx, sy] = spots[spot.target];
-      const fits = (x: number, y: number) => {
-        const box = pinBox(spot.name, spot.big, x, y);
-        return x >= left && box.r <= right && y >= top && y <= bottom && taken.every((t) => clear(t, box));
-      };
+    const fits = (spot: Spot, x: number, y: number) => {
+      const box = pinBox(spot, x, y);
+      return x >= left && box.r <= right && y >= top && y <= bottom && taken.every((t) => clear(t, box));
+    };
+    // The free summit nearest the spot (the highest, for StartDesk), else the spot itself or just above or below it.
+    const place = (spot: Spot, sx: number, sy: number) => {
       const peaks = summits(sx, sy, spot.reach, W, H, unit);
       peaks.sort(spot.big ? (a, b) => b.h - a.h : (a, b) => a.d - b.d);
-      // No summit with room: the spot itself, or the nearest free place above or below it.
       const at =
-        peaks.find((p) => fits(p.x, p.y)) ??
-        [0, 16, -16, 32, -32, 48, -48, 64].map((dy) => ({ x: sx, y: sy + dy })).find((p) => fits(p.x, p.y));
-      if (!at) continue;
-      taken.push(pinBox(spot.name, spot.big, at.x, at.y));
+        peaks.find((p) => fits(spot, p.x, p.y)) ??
+        [0, 16, -16, 32, -32].map((dy) => ({ x: sx, y: sy + dy })).find((p) => fits(spot, p.x, p.y));
+      if (!at) return undefined;
+      taken.push(pinBox(spot, at.x, at.y));
       pins.push({ name: spot.name, target: spot.target, big: !!spot.big, x: Math.round(at.x), y: Math.round(at.y) });
+      return at;
+    };
+
+    // The projects: StartDesk's middle a little right of the open map's middle and the others around it,
+    // spread wider on big screens, and squeezed in (and slid over) to fit on small ones.
+    const s = Math.min(1.5, Math.max(1, Math.min(w / 480, h / 690)));
+    const cy = top + h * 0.25;
+    let cx = left + w * 0.5;
+    const span = (k: number) => {
+      const boxes = [
+        pinBox(STARTDESK, cx - middle(STARTDESK), cy),
+        ...AROUND.map((p) => pinBox(p, cx + p.dx * k - middle(p), cy + p.dy * s)),
+      ];
+      return { l: Math.min(...boxes.map((b) => b.l)), r: Math.max(...boxes.map((b) => b.r)) };
+    };
+    const pad = AROUND[0].reach;
+    let k = s;
+    while (k > 0.6 && span(k).r - span(k).l > right - left - 2 * pad) k -= 0.05;
+    const { l, r } = span(k);
+    cx += Math.max(0, left + pad - l) + Math.min(0, right - pad - r);
+
+    const startdesk = place(STARTDESK, cx - middle(STARTDESK), cy);
+    if (startdesk) {
+      const mx = startdesk.x + middle(STARTDESK);
+      for (const p of AROUND) place(p, mx + p.dx * k - middle(p), startdesk.y + p.dy * s);
+    }
+    for (const p of SECTIONS) {
+      // Far enough left for the label to stay on the map.
+      place(p, Math.min(left + w * p.fx, right - pinBox(p, 0, 0).r), top + h * p.fy);
     }
     this.pins.set(pins);
   }

@@ -100,7 +100,7 @@ export const ROLES: Role[] = [
   },
   {
     when: '2021 – 2023',
-    title: 'Mobile lead',
+    title: 'Mobile App Developer',
     team: 'BizzyCar Driver App',
     text: 'Led development of our React Native app for drivers and mobile service technicians to manage, navigate to and work their appointments: Mapbox navigation, a multi-point inspection tool, native bridges and permissions, app store releases, and upgrades across several major versions.',
     tags: ['React Native', 'TypeScript', 'iOS', 'Android', 'Swift', 'Kotlin', 'Redux', 'Mapbox'],
@@ -135,7 +135,7 @@ export const ABOUT = [
   },
   {
     title: 'Now',
-    text: 'Shipping Service Engine features at BizzyCar, going deeper on the API side in 2027, and working on StartDesk when I can. Also using my experience to get the most out of AI: knowing what to hand off, and what to double-check.',
+    text: 'Shipping Service Engine features at BizzyCar, working on StartDesk when I can.',
   },
 ];
 
