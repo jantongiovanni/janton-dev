@@ -1,0 +1,676 @@
+// The demo window: a browser frame the size of a 1080p screen (1920x1080,
+// scaled by .fit), so the app inside it, Settings and menus included, keeps a
+// real screen's proportions. Its first tabs are the demo's desks, with
+// pretend tabs for the pages it opens. Global but scoped under .sd, like the
+// page's other components.
+
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+.sd {
+  // ---------- Demo window: a browser whose tabs are the demo's presets ----------
+
+  .sd-browser {
+    display: flex;
+    flex-direction: column;
+    width: 1920px;
+    height: 1080px;
+    color: var(--sd-fg);
+    background: var(--sd-bg);
+  }
+
+  // The frame's own controls are drawn a size up, so the desk tabs stay as
+  // easy to read as they were in a smaller frame. 55px + 50px leaves the view
+  // 1920x975.
+  .sd-browser-bar,
+  .sd-browser-toolbar {
+    zoom: 1.25;
+  }
+
+  .sd-browser-bar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    height: 44px;
+    padding-right: 12px;
+    background: #141416;
+  }
+
+  .sd-lights {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    width: 78px;
+    padding-left: 14px;
+
+    span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ff5f57;
+
+      &:nth-child(2) {
+        background: #febc2e;
+      }
+
+      &:nth-child(3) {
+        background: #28c840;
+      }
+    }
+  }
+
+  .sd-tabs {
+    display: flex;
+    flex: 1 1 0;
+    align-items: flex-end;
+    align-self: stretch;
+    gap: 2px;
+    min-width: 0;
+    padding-top: 8px;
+  }
+
+  .sd-tab {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 1 172px;
+    gap: 9px;
+    min-width: 0;
+    height: 100%;
+    padding: 0 14px;
+    border-radius: 10px 10px 0 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--sd-faint);
+    text-align: left;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: 9px;
+      bottom: 9px;
+      width: 1px;
+      background: #ffffff14;
+    }
+
+    &:hover {
+      color: var(--sd-muted);
+      background: #ffffff08;
+    }
+
+    &.is-active {
+      color: var(--sd-fg);
+      background: var(--sd-panel2);
+
+      &::after {
+        display: none;
+      }
+    }
+
+    > span {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  .sd-tab-icon {
+    flex: none;
+    width: 12px;
+    height: 15px;
+  }
+
+  .sd-tab-new {
+    display: grid;
+    flex: none;
+    place-items: center;
+    align-self: center;
+    width: 28px;
+    height: 28px;
+    margin-left: 6px;
+    font-size: 18px;
+    color: var(--sd-faint);
+  }
+
+  .sd-browser-end {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .sd-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: #4cc584;
+    background: #22a35a1f;
+  }
+
+  .sd-browser-button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: var(--sd-muted);
+
+    &:hover {
+      color: var(--sd-fg);
+      background: #ffffff0d;
+    }
+
+    svg {
+      width: 15px;
+      height: 15px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .sd-browser-toolbar {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 12px;
+    background: var(--sd-panel2);
+    border-bottom: 1px solid #ffffff12;
+
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .sd-tb-icon {
+    width: 28px;
+    height: 16px;
+    color: var(--sd-muted);
+
+    &.is-off {
+      color: #4a4a52;
+    }
+  }
+
+  .sd-omnibox {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 10px;
+    height: 28px;
+    margin: 0 8px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--sd-faint);
+    background: var(--sd-bg);
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .sd-ext {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: #4463ff24;
+    cursor: help;
+    transition: background-color 0.2s;
+
+    > svg {
+      width: 13px;
+      height: 17px;
+    }
+
+    &:hover,
+    &:focus-visible {
+      background: #4463ff45;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--sd-accent);
+      outline-offset: 2px;
+    }
+  }
+
+  // Explains Add to StartDesk; shows on hover or keyboard focus.
+  .sd-ext-tip {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: -8px;
+    width: 268px;
+    padding: 11px 13px 12px;
+    border-radius: 10px;
+    font-size: 12.5px;
+    line-height: 1.5;
+    text-align: left;
+    color: var(--sd-muted);
+    background: var(--sd-panel2);
+    box-shadow:
+      0 0 0 1px #ffffff1a,
+      0 18px 40px -12px #000000d9;
+    opacity: 0;
+    translate: 0 -4px;
+    pointer-events: none;
+    transition:
+      opacity 0.18s,
+      translate 0.18s $ease;
+
+    // The caret, pointing at the icon.
+    &::before {
+      content: '';
+      position: absolute;
+      top: -5px;
+      right: 17px;
+      width: 10px;
+      height: 10px;
+      background: var(--sd-panel2);
+      box-shadow: -1px -1px 0 #ffffff1a;
+      transform: rotate(45deg);
+    }
+
+    b {
+      display: block;
+      margin-bottom: 3px;
+      font-weight: 600;
+      color: var(--sd-fg);
+    }
+  }
+
+  .sd-ext:hover .sd-ext-tip,
+  .sd-ext:focus-visible .sd-ext-tip {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .sd-avatar {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-left: 6px;
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 600;
+    color: #fff;
+    background: #3f7f6b;
+  }
+
+  // Shows the desk's tone while a desk opens. The desk (live or a still)
+  // leaves at once and fades in over 300ms, like a fresh StartDesk new tab.
+  .sd-browser-view {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: #0b0711;
+
+    iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  }
+
+  // Stills are the view's exact size (1920x975), so nothing is cropped.
+  .sd-still {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .sd-browser-view iframe,
+  .sd-still {
+    opacity: 0;
+
+    &.is-shown {
+      opacity: 1;
+      transition: opacity 0.3s ease-in-out;
+    }
+  }
+
+  // ---------- Pretend tabs: pages the demo opened ----------
+
+  .sd-tab.is-site {
+    gap: 8px;
+    padding-right: 6px;
+    cursor: default;
+
+    &:focus-visible {
+      outline: 2px solid var(--sd-accent);
+      outline-offset: -2px;
+    }
+
+    // A grouped tab wears its group's color along the bottom, as in Chrome.
+    &.in-group {
+      box-shadow: inset 0 -2px 0 var(--sd-group);
+    }
+
+    &.is-flash {
+      animation: sd-demo-tab-flash 1.3s ease-out;
+    }
+
+    // Like Chrome, a tab in the background shows its close button on hover.
+    &:not(.is-active):not(:hover):not(:focus-within) .sd-tab-close {
+      display: none;
+    }
+  }
+
+  .sd-tab-favicon {
+    flex: none;
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+
+    &.is-globe {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.6;
+    }
+  }
+
+  .sd-tab-close {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: var(--sd-faint);
+    background: none;
+
+    &:hover {
+      color: var(--sd-fg);
+      background: #ffffff1a;
+    }
+
+    svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+  }
+
+  // A tab group's label sits before its tabs.
+  .sd-tab-group {
+    flex: none;
+    align-self: center;
+    max-width: 120px;
+    margin: 0 2px 0 8px;
+    padding: 3px 9px;
+    overflow: hidden;
+    border-radius: 7px;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: #202124;
+    background: var(--sd-group);
+  }
+
+  .sd-omnibox-url {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--sd-muted);
+
+    b {
+      font-weight: 400;
+      color: var(--sd-fg);
+    }
+  }
+
+  // ---------- A pretend tab's page ----------
+
+  .sd-site {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    background:
+      radial-gradient(60% 55% at 50% 42%, #ffffff0a, transparent 70%),
+      #151518;
+    animation: sd-demo-fade-in 0.22s ease-out;
+  }
+
+  // The toast and the pretend page are the page's own notes, drawn a size up
+  // like the frame's controls.
+  .sd-site-card,
+  .sd-demo-toast {
+    zoom: 1.25;
+  }
+
+  .sd-site-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 460px;
+    text-align: center;
+  }
+
+  .sd-site-icon {
+    display: grid;
+    place-items: center;
+    width: 76px;
+    height: 76px;
+    margin-bottom: 22px;
+    border-radius: 20px;
+    background: #ffffff0d;
+    box-shadow: inset 0 0 0 1px #ffffff14;
+
+    img,
+    svg {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+
+    .is-globe {
+      fill: none;
+      stroke: var(--sd-muted);
+      stroke-width: 1.4;
+    }
+  }
+
+  .sd-site-title {
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--sd-fg);
+  }
+
+  .sd-site-host {
+    margin-top: 6px;
+    font-family: var(--sd-mono);
+    font-size: 13px;
+    color: var(--sd-faint);
+  }
+
+  .sd-site-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--sd-muted);
+
+    span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sd-group);
+    }
+  }
+
+  .sd-site-note {
+    margin-top: 18px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--sd-muted);
+    text-wrap: balance;
+  }
+
+  .sd-site-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 26px;
+  }
+
+  .sd-site-back {
+    height: 38px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    background: var(--sd-accent);
+    transition: filter 0.15s;
+
+    &:hover {
+      filter: brightness(1.12);
+    }
+  }
+
+  .sd-site-visit {
+    font-size: 14px;
+    color: var(--sd-muted);
+    text-decoration: underline;
+    text-decoration-color: #ffffff40;
+    text-underline-offset: 4px;
+
+    &:hover {
+      color: var(--sd-fg);
+    }
+  }
+
+  // ---------- Toast: what a click just did ----------
+
+  .sd-demo-toast {
+    position: absolute;
+    top: 16px;
+    left: 50%;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 560px;
+    padding: 7px 7px 7px 14px;
+    border-radius: 999px;
+    font-size: 14px;
+    white-space: nowrap;
+    color: var(--sd-muted);
+    background: #1d1d21f2;
+    box-shadow:
+      0 0 0 1px #ffffff1a,
+      0 16px 36px -12px #000000cc;
+    translate: -50% 0;
+    animation: sd-demo-toast-in 0.3s $ease;
+
+    b {
+      font-weight: 600;
+      color: var(--sd-fg);
+    }
+
+    > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    button {
+      flex: none;
+      height: 28px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--sd-fg);
+      background: #ffffff17;
+
+      &:hover {
+        background: #ffffff26;
+      }
+    }
+  }
+
+  .sd-demo-toast-icon {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+  }
+
+  .sd-demo-toast-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--sd-group);
+  }
+}
+
+@keyframes sd-demo-tab-flash {
+  0%,
+  35% {
+    background-color: #4463ff40;
+  }
+}
+
+@keyframes sd-demo-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sd-demo-toast-in {
+  from {
+    opacity: 0;
+    translate: -50% -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sd .sd-demo-toast {
+    animation-name: sd-demo-fade-in;
+  }
+}

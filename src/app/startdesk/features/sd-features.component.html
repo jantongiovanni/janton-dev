@@ -1,0 +1,296 @@
+<ng-template #glyph let-name="name">
+  <svg class="sd-glyph" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="glyphs[name]" /></svg>
+</ng-template>
+
+<section class="sd-features" id="features">
+  <div class="sd-features-head">
+    <h2>From a blank tab to a desktop<br class="sd-br" /> you know by heart.</h2>
+    <p>Everything you open every day, in the place you’d reach for it.</p>
+  </div>
+
+  <div class="seams sd-grid">
+    <!-- Why a desktop: the stat block -->
+    <div class="sd-cell sd-wide sd-stat">
+      <div class="sd-dither-fallback"></div>
+      <canvas sdTopoGl="dither"></canvas>
+      <div class="sd-stat-inner">
+        <div class="sd-stat-copy">
+          <p class="sd-kicker">Why a desktop</p>
+          <div class="sd-stat-num">225+</div>
+          <p class="sd-stat-line">shortcuts on one Desktop.</p>
+          <p class="sd-stat-source">That’s the standard 25 × 9 grid, before you open a Folder. You get nine Desktops.</p>
+          <p class="sd-stat-body">
+            Bookmarks bars overflow. Speed-dial pages give you eight tiles and a search box. Your browser
+            already knows how to open a page; what it’s missing is a place to keep the ones you actually use.
+          </p>
+        </div>
+        <div class="sd-stat-visual">
+          <div class="sd-stat-shot ring-line">
+            <img [src]="shots.desk" alt="Joe’s StartDesk: Cards grouped into zones around a topographic wallpaper." loading="lazy" width="960" height="600" />
+          </div>
+          <span class="sd-pin-chip ring-strong" style="top: -24px; left: 50%; translate: -50% 0">
+            <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Watch list, top middle
+          </span>
+          <span class="sd-pin-chip ring-strong sd-chip-left" style="top: 22%">
+            <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Dev tools, top left
+          </span>
+          <span class="sd-pin-chip ring-strong sd-chip-right" style="top: 62%">
+            <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Money stuff, bottom right
+          </span>
+          <span class="sd-pin-chip ring-strong" style="bottom: -12px; left: 50%; translate: -50% 0">
+            <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Two more Desktops behind this one
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Before and after -->
+    <div class="sd-cell sd-wide sd-compare">
+      <div class="sd-cell-head">
+        <h3>Same browser. Same links.</h3>
+        <p>One of them remembers where you put them.</p>
+        <p class="sd-mono-line">New tab · Ctrl + T</p>
+      </div>
+      <div class="sd-compare-grid">
+        <div class="sd-compare-card ring-line">
+          <div class="sd-compare-top">
+            <span>Your browser’s new tab</span>
+            <span class="sd-compare-count">8 shortcuts</span>
+          </div>
+          <div class="fit fit-1440 sd-compare-shot">
+            <div class="fit-in sd-plain-tab" aria-hidden="true">
+              <div class="sd-plain-search"><span></span>Search the web</div>
+              <div class="sd-plain-tiles">
+                @for (t of ['Mail', 'Video', 'Code', 'Docs', 'Shop', 'News', 'Music', 'Maps']; track t) {
+                  <div class="sd-plain-tile"><i>{{ t[0] }}</i><span>{{ t }}</span></div>
+                }
+              </div>
+              <div class="sd-plain-feed">
+                @for (n of [1, 2, 3]; track n) {
+                  <div class="sd-plain-story"><b>AD</b><span></span><span></span><span class="short"></span></div>
+                }
+              </div>
+            </div>
+          </div>
+          <div class="sd-compare-foot">
+            <span>One page</span>
+            <p class="sd-one-page">Same page every time. Nothing to customize.</p>
+          </div>
+        </div>
+        <div class="sd-compare-card is-after">
+          <div class="sd-compare-top">
+            <span>Your browser <em>+ StartDesk</em></span>
+            <span class="sd-compare-count">225+ shortcuts</span>
+          </div>
+          <div class="sd-compare-shot sd-compare-img">
+            <img [src]="shots.desk" alt="The same links on a StartDesk desktop, grouped by where you reach for them." loading="lazy" width="960" height="600" />
+          </div>
+          <div class="sd-compare-foot">
+            <span>More Desktops</span>
+            <div>
+              <img [src]="shots.thumbs.joe2" alt="Weekend Desktop" loading="lazy" width="640" height="400" />
+              <img [src]="shots.thumbs.joe3" alt="Side project Desktop" loading="lazy" width="640" height="400" />
+              <i class="sd-empty sd-more">+ 6 free</i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. Arrange -->
+    <div class="sd-cell sd-half">
+      <div class="sd-cell-head">
+        <h3>Put it where your hand expects it</h3>
+        <p>Your links on a grid you arrange. Drag, drop, done.</p>
+      </div>
+      <div class="fit fit-480 ring-line sd-anim sd-desk-fit">
+        <div class="fit-in dots sd-desk" aria-hidden="true">
+          <div class="sd-desk-target"></div>
+          @for (c of deskCards; track c.label) {
+            @if (!c.moves) {
+              <div class="sd-desk-card" [style.left.px]="20 + c.col * 55" [style.top.px]="24 + c.row * 66">
+                <span class="sd-desk-icon" [style.background]="c.color"><ng-container *ngTemplateOutlet="glyph; context: { name: c.glyph }" /></span>
+                <span class="sd-desk-label">{{ c.label }}</span>
+              </div>
+            }
+          }
+          <div class="sd-desk-group">
+            @for (c of deskCards; track c.label) {
+              @if (c.moves) {
+                <div class="sd-desk-card is-moving" [style.left.px]="20 + c.col * 55" [style.top.px]="24 + c.row * 66">
+                  <span class="sd-desk-icon" [style.background]="c.color"><ng-container *ngTemplateOutlet="glyph; context: { name: c.glyph }" /></span>
+                  <span class="sd-desk-label">{{ c.label }}</span>
+                </div>
+              }
+            }
+          </div>
+          <div class="sd-marquee"></div>
+          <svg class="sd-cursor" viewBox="0 0 16 20"><path d="M1 1l13 8.5-6 1.2L5 17.5z" /></svg>
+          <span class="sd-desk-zone">Work, left side</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Desktops -->
+    <div class="sd-cell sd-half sd-fan-cell">
+      <div class="sd-cell-head">
+        <h3>Nine Desktops, one keypress</h3>
+        <p>Work, home, school, side project. Press 1 to 9.</p>
+      </div>
+      <div class="sd-fan-stage">
+        <div class="sd-fan">
+          @for (d of desks; track d.name) {
+            <div class="sd-fcard" [class.is-outer]="d.z === 1" [style.--x]="d.x + 'px'" [style.--y]="d.y + 'px'" [style.--r]="d.r + 'deg'" [style.z-index]="d.z">
+              <div class="sd-fthumb" [class.is-active]="d.active">
+                <img [src]="d.src" [alt]="d.name + ' Desktop'" loading="lazy" width="640" height="400" />
+                <span class="sd-keycap">{{ d.key }}</span>
+                @if (d.active) {
+                  <span class="sd-fbadge"><ng-container *ngTemplateOutlet="glyph; context: { name: 'check' }" />Open</span>
+                }
+              </div>
+              <div class="sd-fname">{{ d.name }} <span>Press {{ d.key }}</span></div>
+            </div>
+          }
+          <div class="sd-fan-fade"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Looks -->
+    <div class="sd-cell sd-half">
+      <div class="sd-cell-head">
+        <h3>Make it look like yours</h3>
+        <p>Your wallpaper, your icons, your light or dark.</p>
+      </div>
+      <div class="sd-panel-card sd-anim sd-looks">
+        <div class="sd-panel-tabs">
+          <span class="is-active"><ng-container *ngTemplateOutlet="glyph; context: { name: 'photo' }" />Backdrop</span>
+          <span><ng-container *ngTemplateOutlet="glyph; context: { name: 'tabs' }" />Cards</span>
+          <span class="sd-hide-xs"><ng-container *ngTemplateOutlet="glyph; context: { name: 'globe' }" />Mode</span>
+        </div>
+        <div class="sd-panel-crumbs">
+          Settings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg><b>Backdrop</b>
+          <span class="sd-live"><i></i>live preview</span>
+        </div>
+        <div class="sd-looks-body">
+          <div class="sd-looks-preview ring-line">
+            @for (l of shots.looks; track l.src; let i = $index) {
+              <img [src]="l.src" [alt]="'The same desktop with the ' + l.wallpaper + ' wallpaper in ' + l.mode + ' mode'" loading="lazy" [style.--i]="i" width="960" height="600" />
+            }
+          </div>
+          <div class="sd-looks-row">
+            <span class="sd-looks-label">Wallpaper</span>
+            <div class="sd-swatches">
+              @for (l of shots.looks; track l.src; let i = $index) {
+                <img [src]="l.src" alt="" loading="lazy" width="960" height="600" />
+              }
+              <i class="sd-swatch-ring"></i>
+            </div>
+          </div>
+          <div class="sd-looks-row">
+            <span class="sd-looks-label">Mode</span>
+            <div class="sd-seg sd-seg-mode"><i></i><span>System</span><span>Light</span><span>Dark</span></div>
+          </div>
+          <div class="sd-looks-row">
+            <span class="sd-looks-label">Cards</span>
+            <div class="sd-seg sd-seg-style"><i></i><span>Classic</span><span>Modern</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Tab Group Folders -->
+    <div class="sd-cell sd-half sd-groups-cell">
+      <div class="sd-cell-head">
+        <h3>Folders that open as tab groups</h3>
+        <p>One click opens the whole project, named and colored.</p>
+      </div>
+      <div class="sd-groups sd-anim">
+        <div class="sd-panel-card sd-folder">
+          <div class="sd-folder-head">
+            <ng-container *ngTemplateOutlet="glyph; context: { name: 'folder' }" />Morning<i class="sd-group-dot"></i>
+          </div>
+          @for (m of morning; track m.label) {
+            <div class="sd-folder-row">
+              <span class="sd-mini-icon" [style.background]="m.color"><ng-container *ngTemplateOutlet="glyph; context: { name: m.glyph }" /></span>
+              {{ m.label }}
+            </div>
+          }
+          <span class="sd-open-group">Open Group</span>
+        </div>
+        <div class="sd-panel-card sd-tabgroup">
+          <p class="sd-tabgroup-label">Your browser</p>
+          <div class="sd-tabstrip">
+            <span class="sd-tabgroup-chip">Morning</span>
+            @for (m of morning; track m.label; let i = $index) {
+              <span class="sd-mini-tab" [style.--i]="i">
+                <span class="sd-mini-icon" [style.background]="m.color"><ng-container *ngTemplateOutlet="glyph; context: { name: m.glyph }" /></span>
+              </span>
+            }
+          </div>
+          <div class="sd-tabgroup-sum">
+            <div><span>Group</span><b>Morning</b></div>
+            <div><span>Tabs</span><b>5</b></div>
+            <div><span>Color</span><b class="sd-blue">Blue</b></div>
+            <div class="sd-sum-foot"><i></i>Changes sync back to the Folder</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Browser Folders -->
+    <div class="sd-cell sd-half">
+      <div class="sd-cell-head">
+        <h3>Bring in what’s already open</h3>
+        <p>Your tabs, your bookmarks, the tab you closed by accident.</p>
+      </div>
+      <div class="sd-panel-card sd-list">
+        <div class="sd-list-seg"><span class="is-active">Open Tabs</span><span>Recent</span><span>Bookmarks</span></div>
+        @for (t of openTabs; track t.title) {
+          <div class="sd-list-row" [class.is-added]="t.added">
+            <span class="sd-list-icon ring-line"><span class="sd-mini-icon" [style.background]="t.color"><ng-container *ngTemplateOutlet="glyph; context: { name: t.glyph }" /></span></span>
+            <div class="sd-list-text">
+              <div>{{ t.title }}</div>
+              <div class="sd-list-url">{{ t.url }}</div>
+            </div>
+            @if (t.added) {
+              <span class="sd-added"><i></i>On your desktop</span>
+            } @else {
+              <span class="sd-add ring-strong">Add</span>
+            }
+          </div>
+        }
+        <div class="sd-list-more"><ng-container *ngTemplateOutlet="glyph; context: { name: 'plus' }" />Right-click any page, then Add to StartDesk</div>
+      </div>
+    </div>
+
+    <!-- 6. Icons -->
+    <div class="sd-cell sd-half">
+      <div class="sd-cell-head">
+        <h3>An icon for everything</h3>
+        <p>Search the open-source icon library from the Card editor, or use the site’s own.</p>
+      </div>
+      <div class="sd-icons-box ring-line">
+        <canvas sdTopoGl="contour"></canvas>
+        <div class="sd-outline-num">300,000<span class="sd-sr">+</span><svg class="sd-outline-plus" viewBox="0 0 647 534" aria-hidden="true"><path d="M267.5 20h112v191h227.5v112H379.5v191h-112V323H40V211h227.5z" /></svg></div>
+      </div>
+      <div class="sd-icon-chips">
+        @for (k of iconKinds; track k) {
+          <span class="ring-line">{{ k }}</span>
+        }
+        <span class="is-accent"><ng-container *ngTemplateOutlet="glyph; context: { name: 'backup' }" />Your own uploads</span>
+      </div>
+    </div>
+
+    <!-- Four small tiles -->
+    <div class="sd-wide seams sd-tiles">
+      @for (f of small; track f.title) {
+        <div class="sd-tile">
+          <span class="sd-tile-icon ring-line"><ng-container *ngTemplateOutlet="glyph; context: { name: f.icon }" /></span>
+          <h4>{{ f.title }}</h4>
+          <p>{{ f.text }}</p>
+        </div>
+      }
+    </div>
+  </div>
+</section>

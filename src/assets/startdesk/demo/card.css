@@ -1,0 +1,404 @@
+:root {
+  /* Stable chrome rem base; Card labels use their own pixel channel below. */
+  font-size: 16px;
+
+  /* Windows 10 Card geometry, derived by applyLayoutSnapshot. */
+  --startdesk-card-label-font: 0px;
+  --startdesk-card-tile-width: 0px;
+  --startdesk-card-tile-height: 0px;
+  --startdesk-card-inner-tile-width: calc(
+    var(--startdesk-card-tile-width) - 2 * var(--startdesk-card-label-font)
+  );
+  --startdesk-card-text-width: calc(
+    var(--startdesk-card-tile-width) - 0.6 * var(--startdesk-card-label-font)
+  );
+
+  /* Desktop backdrop tokens belong only to the Desktop surface. */
+  --startdesk-desktop-window-vertical-padding: 10px;
+  --startdesk-desktop-window-horizontal-padding: 20px;
+  --startdesk-desktop-background: #1e1c21;
+  --startdesk-desktop-background-image: none;
+  --startdesk-desktop-background-blend-mode: normal;
+  --startdesk-desktop-wallpaper-size: cover;
+  --startdesk-desktop-wallpaper-repeat: no-repeat;
+  --startdesk-desktop-wallpaper-position: center;
+  --startdesk-desktop-wallpaper-blur: 0px;
+  --startdesk-desktop-wallpaper-brightness: 1;
+  --startdesk-desktop-outgoing-image: none;
+  --startdesk-desktop-outgoing-opacity: 0;
+  --startdesk-desktop-outgoing-fade: 0ms;
+
+  /* Protected Windows 10 Card tokens. */
+  --startdesk-card-text-light: #eeeeee;
+  --startdesk-card-black: #000000;
+  /* Translucent over Wallpapers; on black they read #292e34 / #4e5862 and #314250 / #516d82. */
+  --startdesk-card-hover-veil: #c9e2ff34;
+  /* Unread Inbox Messages, on Cards and in folder windows alike. */
+  --startdesk-unread-badge: #e81123;
+  --startdesk-card-hover-line: #c9e2ff3b;
+  --startdesk-card-selected-veil: #9cd2ff50;
+  --startdesk-card-selected-line: #9cd2ff4b;
+  --startdesk-card-selected-text: #0078d7;
+
+  /* Windows 11 Card tokens: light veils; hover reads #232323 on black, #f9f9f9 on white. */
+  --startdesk-card-rounded-veil: #d9d9d929;
+  --startdesk-card-rounded-selected-veil: #d9d9d954;
+}
+
+/* The Card surface owns its reset; chrome controls do not inherit it. */
+/* Keep the reset scoped without making it outrank Card geometry rules. */
+:where(
+  #desktop,
+  #desktop *,
+  #desktop *::before,
+  #desktop *::after,
+  #drag-box,
+  #drag-box::before,
+  #drag-box::after
+) {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.startdesk-card,
+.startdesk-card *,
+.startdesk-card *::before,
+.startdesk-card *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  margin: 0;
+  background: var(--startdesk-desktop-background);
+  overscroll-behavior: none;
+}
+
+body::-webkit-scrollbar {
+  display: none;
+}
+
+#desktop {
+  font-family: "Segoe UI", Arial, sans-serif;
+  /* The backdrop paints on ::before so blur/brightness never reach Cards. */
+  position: relative;
+  isolation: isolate;
+  /* Clips the overhanging Wallpaper layers so they add no scrollable overflow. */
+  overflow: hidden;
+  overflow: clip;
+  background-color: var(--startdesk-desktop-background);
+  display: flex;
+  justify-content: center;
+  align-content: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: var(--startdesk-desktop-window-vertical-padding)
+    var(--startdesk-desktop-window-horizontal-padding);
+  animation: 300ms ease-in-out 0s 1 startdesk-card-fadein;
+}
+
+/*
+ * Wallpaper layers. They overhang the Desktop by twice the blur radius and
+ * #desktop clips them back to its box, so blurred edges never fade to the
+ * color and the overhang never makes the page scrollable.
+ * ::before paints the current Wallpaper; ::after holds the previous one and
+ * fades out over it when the Wallpaper changes.
+ */
+#desktop::before,
+#desktop::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc(-2 * var(--startdesk-desktop-wallpaper-blur));
+  pointer-events: none;
+  background-color: var(--startdesk-desktop-background);
+  background-image: var(--startdesk-desktop-background-image);
+  background-blend-mode: var(--startdesk-desktop-background-blend-mode);
+  background-size: var(--startdesk-desktop-wallpaper-size);
+  background-repeat: var(--startdesk-desktop-wallpaper-repeat);
+  background-position: var(--startdesk-desktop-wallpaper-position);
+  filter: blur(var(--startdesk-desktop-wallpaper-blur))
+    brightness(var(--startdesk-desktop-wallpaper-brightness));
+}
+
+#desktop::after {
+  background-image: var(--startdesk-desktop-outgoing-image);
+  opacity: var(--startdesk-desktop-outgoing-opacity);
+  transition: opacity var(--startdesk-desktop-outgoing-fade) ease;
+}
+
+@keyframes startdesk-card-fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+#desktop .tile {
+  width: var(--startdesk-card-tile-width);
+  height: var(--startdesk-card-tile-height);
+}
+
+#desktop .debugTile {
+  width: var(--startdesk-card-tile-width);
+  height: var(--startdesk-card-tile-height);
+  border-width: 1px;
+  border-style: solid;
+  border-color: #0078d7;
+}
+
+/* Protected Windows 10 shortcut appearance. */
+.startdesk-card,
+.startdesk-card:hover,
+.startdesk-card:visited {
+  color: var(--startdesk-card-text-light);
+  text-decoration: none;
+  text-shadow: 0px 0px 2px var(--startdesk-card-black),
+    -1px 0px 1px var(--startdesk-card-black),
+    2px 0px 2px var(--startdesk-card-black),
+    0px 2px 2px var(--startdesk-card-black);
+}
+
+.startdesk-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-left: var(--startdesk-card-label-font);
+  padding-right: var(--startdesk-card-label-font);
+  padding-top: calc(0.2 * var(--startdesk-card-label-font));
+  padding-bottom: calc(0.1 * var(--startdesk-card-label-font));
+  font-size: var(--startdesk-card-label-font);
+}
+
+.startdesk-card:hover {
+  cursor: default;
+}
+
+.startdesk-card:focus,
+.startdesk-card:hover {
+  background-color: var(--startdesk-card-hover-veil);
+  outline: 1px solid var(--startdesk-card-hover-line);
+  outline-offset: -2px;
+}
+
+/*
+ * After hover and focus, so a selected Card keeps its selected colors under the pointer.
+ * A Folder or Recycle Bin shortcut a drag would land in, on the Desktop or a
+ * Folder view's stage, looks selected in its own family.
+ */
+.startdesk-card.selected,
+.startdesk-card[data-drop-target] {
+  background-color: var(--startdesk-card-selected-veil);
+  outline: 1px solid var(--startdesk-card-selected-line);
+  outline-offset: -2px;
+}
+
+/* Windows 11 shortcut: the Windows 10 Card with a rounded, borderless veil. */
+.startdesk-card[data-card-visual-family="windows-11"] {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The veil sits half a pixel inside the Card, so neighbouring highlights keep a 1px gap. */
+.startdesk-card[data-card-visual-family="windows-11"]::before {
+  content: "";
+  position: absolute;
+  inset: 0.5px;
+  z-index: -1;
+  border-radius: calc(0.25 * var(--startdesk-card-label-font));
+  pointer-events: none;
+}
+
+.startdesk-card[data-card-visual-family="windows-11"]:focus,
+.startdesk-card[data-card-visual-family="windows-11"]:hover,
+.startdesk-card[data-card-visual-family="windows-11"].selected,
+.startdesk-card[data-card-visual-family="windows-11"][data-drop-target] {
+  background-color: transparent;
+  outline: none;
+}
+
+.startdesk-card[data-card-visual-family="windows-11"]:focus::before,
+.startdesk-card[data-card-visual-family="windows-11"]:hover::before {
+  background-color: var(--startdesk-card-rounded-veil);
+}
+
+.startdesk-card[data-card-visual-family="windows-11"].selected::before,
+.startdesk-card[data-card-visual-family="windows-11"][data-drop-target]::before {
+  background-color: var(--startdesk-card-rounded-selected-veil);
+}
+
+/*
+ * Engines that still paint the lines past the clamp (Firefox) need two guards:
+ * clip at the content box so the bottom padding doesn't reveal the third line,
+ * and draw the shadow as a filter over the clipped label, since a text-shadow
+ * on the hidden line bleeds up into the visible ones.
+ */
+.startdesk-card .cardName {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-align: center;
+  word-break: break-word;
+  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: content-box;
+  width: var(--startdesk-card-tile-width);
+  padding-left: calc(0.25 * var(--startdesk-card-label-font));
+  padding-right: calc(0.25 * var(--startdesk-card-label-font));
+  padding-top: calc(0.5 * var(--startdesk-card-label-font));
+  padding-bottom: calc(0.25 * var(--startdesk-card-label-font));
+  font-size: var(--startdesk-card-label-font);
+  text-shadow: none;
+  filter: drop-shadow(0 0 1px var(--startdesk-card-black))
+    drop-shadow(1px 1px 1px var(--startdesk-card-black));
+}
+
+.startdesk-card .cardImage {
+  width: var(--startdesk-card-inner-tile-width);
+  height: var(--startdesk-card-inner-tile-width);
+}
+
+/* An Inbox shortcut counts its unread Messages over its icon's top-right corner. */
+.startdesk-card[data-unread] {
+  position: relative;
+}
+
+.startdesk-card .unreadBadge {
+  position: absolute;
+  top: calc(0.05 * var(--startdesk-card-label-font));
+  left: calc(50% + 0.5 * var(--startdesk-card-inner-tile-width));
+  transform: translateX(-75%);
+  min-width: calc(1.6 * var(--startdesk-card-label-font));
+  height: calc(1.6 * var(--startdesk-card-label-font));
+  padding: 0 calc(0.45 * var(--startdesk-card-label-font));
+  border-radius: 999px;
+  background: var(--startdesk-unread-badge);
+  box-shadow: 0 0 0 calc(0.12 * var(--startdesk-card-label-font)) #00000059;
+  color: #ffffff;
+  font-size: var(--startdesk-card-label-font);
+  font-weight: 600;
+  line-height: calc(1.6 * var(--startdesk-card-label-font));
+  text-align: center;
+  text-shadow: none;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Iconify replaces its placeholder span with a classless direct-child SVG. */
+.startdesk-card > svg {
+  width: var(--startdesk-card-inner-tile-width);
+  height: var(--startdesk-card-inner-tile-width);
+}
+
+#desktop .cardInput,
+.folderTile .cardInput {
+  box-sizing: content-box;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  padding: calc(0.3 * var(--startdesk-card-label-font))
+    calc(0.3 * var(--startdesk-card-label-font)) 0
+    calc(0.3 * var(--startdesk-card-label-font));
+  max-width: var(--startdesk-card-text-width);
+  font-size: var(--startdesk-card-label-font);
+  overflow: hidden;
+  text-align: center;
+  resize: none;
+  font-family: inherit;
+  font-style: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+}
+
+/* Chrome surfaces make fields inherit their color, here the Card's ivory on a white field. */
+.folderTile .cardInput {
+  background-color: Field;
+  color: FieldText;
+}
+
+#desktop .cardInput::selection,
+.folderTile .cardInput::selection {
+  background: var(--startdesk-card-selected-text);
+  color: white;
+}
+
+/* Above #desktop, which is positioned (and later in the DOM) for its backdrop layers. */
+#drag-box {
+  position: absolute;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  background: #0078d730;
+  border: 1px solid var(--startdesk-card-selected-text);
+  opacity: 0;
+}
+
+/* Tab group colors, matching the browsers' own: vivid in light UI mode, soft in dark. A pill's text reads on its color. */
+:root {
+  --startdesk-tab-group-grey: #5f6368;
+  --startdesk-tab-group-blue: #1a73e8;
+  --startdesk-tab-group-red: #d93025;
+  --startdesk-tab-group-yellow: #f9ab00;
+  --startdesk-tab-group-green: #1e8e3e;
+  --startdesk-tab-group-pink: #d01884;
+  --startdesk-tab-group-purple: #a142f4;
+  --startdesk-tab-group-cyan: #007b83;
+  --startdesk-tab-group-orange: #fa903e;
+}
+
+html.dark {
+  --startdesk-tab-group-grey: #dadce0;
+  --startdesk-tab-group-blue: #8ab4f8;
+  --startdesk-tab-group-red: #f28b82;
+  --startdesk-tab-group-yellow: #fdd663;
+  --startdesk-tab-group-green: #81c995;
+  --startdesk-tab-group-pink: #ff8bcb;
+  --startdesk-tab-group-purple: #d7aefb;
+  --startdesk-tab-group-cyan: #78d9ec;
+  --startdesk-tab-group-orange: #fcad70;
+}
+
+[data-tab-group-color="grey"] { --tab-group-color: var(--startdesk-tab-group-grey); }
+[data-tab-group-color="blue"] { --tab-group-color: var(--startdesk-tab-group-blue); }
+[data-tab-group-color="red"] { --tab-group-color: var(--startdesk-tab-group-red); }
+[data-tab-group-color="yellow"] { --tab-group-color: var(--startdesk-tab-group-yellow); }
+[data-tab-group-color="green"] { --tab-group-color: var(--startdesk-tab-group-green); }
+[data-tab-group-color="pink"] { --tab-group-color: var(--startdesk-tab-group-pink); }
+[data-tab-group-color="purple"] { --tab-group-color: var(--startdesk-tab-group-purple); }
+[data-tab-group-color="cyan"] { --tab-group-color: var(--startdesk-tab-group-cyan); }
+[data-tab-group-color="orange"] { --tab-group-color: var(--startdesk-tab-group-orange); }
+
+
+:root {
+  --tab-group-text: #ffffff;
+}
+
+html.dark {
+  --tab-group-text: #202124;
+}
+
+/* A Tab Group Folder's dot sits over its icon's bottom-right corner, like the Inbox's badge on the top. */
+.startdesk-card[data-tab-group-dot] {
+  position: relative;
+}
+
+.startdesk-card .tabGroupDot {
+  position: absolute;
+  top: calc(var(--startdesk-card-inner-tile-width) - 0.55 * var(--startdesk-card-label-font));
+  left: calc(50% + 0.5 * var(--startdesk-card-inner-tile-width));
+  transform: translateX(-75%);
+  width: calc(0.9 * var(--startdesk-card-label-font));
+  height: calc(0.9 * var(--startdesk-card-label-font));
+  border-radius: 999px;
+  background: var(--tab-group-color);
+  box-shadow: 0 0 0 calc(0.12 * var(--startdesk-card-label-font)) #00000059;
+  pointer-events: none;
+}

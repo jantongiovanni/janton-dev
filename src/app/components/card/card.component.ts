@@ -30,6 +30,13 @@ export class CardComponent {
       chips?: string[],
     }[],
   }} = {
+    startdesk: {
+      title: 'StartDesk',
+      description: 'A browser new tab extension that turns every new tab into a fast, calm desktop of cards for your links, notes and tools.',
+      chips: ['Browser Extension', 'Chrome', 'Firefox', 'Typescript', 'New!'],
+      images: ['/assets/startdesk/card.webp'],
+      pageLink: '/startdesk',
+    },
     customNewTabRedirect: {
       title: 'Custom New Tab Redirect',
       description: 'A fast and customizable chrome extension for controlling a new tab page.',
