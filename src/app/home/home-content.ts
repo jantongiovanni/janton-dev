@@ -88,7 +88,7 @@ export const ROLES: Role[] = [
     title: 'Fullstack Engineer',
     team: 'Service Engine',
     now: true,
-    text: 'I joined BizzyCar’s first pod to build Service Engine, our campaigns for the service work beyond recalls. I ship features end to end now: the API and its Lambdas, the web apps, and the design system they share.',
+    text: 'I joined BizzyCar’s first pod to build Service Engine, our campaigns that bring dealerships service work beyond recalls. I ship features end to end now: the API and its Lambdas, the web apps, and the design system they share.',
     // TODO(joe): add the API's language and framework.
     tags: ['Angular', 'Signals', 'TypeScript', 'AWS Lambda', 'Cypress', 'CodeRabbit', 'Cursor'],
   },

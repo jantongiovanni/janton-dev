@@ -250,6 +250,22 @@ body:has(.jd) {
     background: #22a35a;
   }
 
+  // The StartDesk live demo only runs on a computer (wide, with a mouse), so
+  // links to it only show there; touch screens get the page instead.
+  .jd-demo-only {
+    display: none !important;
+  }
+
+  @media (min-width: 768px) and (pointer: fine) {
+    .jd-demo-only {
+      display: inline-flex !important;
+    }
+
+    .jd-touch-only {
+      display: none !important;
+    }
+  }
+
   // Shared by every section: a centered heading block.
   .jd-section-head {
     max-width: 640px;
@@ -593,6 +609,7 @@ body:has(.jd) {
   .jd-stage-feature {
     position: relative;
     z-index: 10;
+    scroll-margin-top: 76px;
   }
 
   .jd-window {
@@ -894,9 +911,12 @@ body:has(.jd) {
   }
 
   // With motion allowed, the panel and copy stay pinned while the window
-  // rises over them and settles in the middle of the screen.
-  @media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
+  // rises over them and settles in the middle of the screen. Phones and
+  // portrait tablets keep the plain layout: there the window is too small
+  // for the screen and would float in a tall, empty panel.
+  @media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 768px) and (min-aspect-ratio: 5/4) {
     & {
+      --jd-win-w: min(max(1200px, 62.5vw), 100vw - 48px, (100lvh - 120px) / var(--jd-win-ratio));
       --jd-win-rest: calc((100lvh + 60px - var(--jd-gutter) - var(--jd-win-h)) / 2);
     }
 
@@ -926,11 +946,6 @@ body:has(.jd) {
     }
   }
 
-  @media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 768px) {
-    & {
-      --jd-win-w: min(1200px, 100vw - 48px, (100lvh - 120px) / var(--jd-win-ratio));
-    }
-  }
 
   // ---------- The featured project, under its window ----------
 

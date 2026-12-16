@@ -94,7 +94,11 @@
                 <img [src]="featured.still" alt="" width="1920" height="975" fetchpriority="high" />
               </div>
             </div>
-            <span class="jd-window-cta">Try the live demo<svg aria-hidden="true"><use href="#jd-arrow" /></svg></span>
+            <span class="jd-window-cta">
+              <span class="jd-demo-only">Try the live demo</span>
+              <span class="jd-touch-only">See StartDesk</span>
+              <svg aria-hidden="true"><use href="#jd-arrow" /></svg>
+            </span>
           </div>
         </a>
       </section>
@@ -114,7 +118,7 @@
       </ul>
       <div class="jd-feature-keys">
         <a class="key key-blue key-sm" routerLink="/startdesk">See the page</a>
-        <a class="key key-dark key-sm" routerLink="/startdesk" fragment="try">Try the live demo</a>
+        <a class="key key-dark key-sm jd-demo-only" routerLink="/startdesk" fragment="try">Try the live demo</a>
       </div>
     </div>
 
@@ -131,7 +135,7 @@
         <span class="jd-mark" aria-hidden="true">J</span>
         <span>janton.dev</span>
       </a>
-      <p>Built by Joe A. with Angular and a few WebGL shaders, self-hosted with Coolify.</p>
+      <p>Built by Joe A with Angular and a few WebGL shaders. Self-hosted with Coolify.</p>
       <nav class="jd-footer-links" aria-label="More">
         <a routerLink="/startdesk">StartDesk</a>
         <a href="https://github.com/jantongiovanni/janton-dev" target="_blank" rel="noopener">Source</a>

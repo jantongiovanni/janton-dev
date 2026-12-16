@@ -105,17 +105,22 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   // The janton.dev card's Visit link wonders why you'd visit the page you're on.
   .jd-link-wrap {
+    position: relative;
     display: inline-flex;
-    align-items: center;
   }
 
   .jd-self {
-    margin-left: 6px;
+    position: absolute;
+    top: -15px;
+    right: -11px;
+    font-size: 18px;
+    line-height: 1;
     opacity: 0;
-    transform: translateX(-3px);
+    transform: translateY(6px) scale(0.6) rotate(-12deg);
     transition:
       opacity 0.15s,
-      transform 0.15s;
+      transform 0.25s $ease;
+    pointer-events: none;
   }
 
   .jd-link-wrap:hover .jd-self,
