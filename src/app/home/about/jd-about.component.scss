@@ -1,0 +1,140 @@
+// About (three numbered cells) and the closing "say hi" over the glow topo.
+// Global but scoped under .jd (see home.component.scss for the tokens).
+
+.jd {
+  .jd-about {
+    padding-bottom: 112px;
+    scroll-margin-top: 40px;
+  }
+
+  .jd-about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 1416px;
+    margin: 0 auto;
+    border-block: 1px solid #ffffff12;
+  }
+
+  .jd-about-cell {
+    padding: 36px 20px 40px;
+
+    h3 {
+      margin-top: 14px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--jd-muted);
+      text-wrap: pretty;
+    }
+  }
+
+  .jd-about-num {
+    font-family: var(--jd-mono);
+    font-size: 11px;
+    color: var(--jd-accent-text);
+  }
+
+  // ---------- Say hi ----------
+
+  .jd-final {
+    position: relative;
+    overflow: hidden;
+    padding: 24px 20px 120px;
+    text-align: center;
+    scroll-margin-top: 40px;
+
+    .gl {
+      top: auto;
+      bottom: 0;
+      height: 420px;
+    }
+  }
+
+  .jd-final-glow {
+    position: absolute;
+    inset: auto 0 0;
+    height: 420px;
+    pointer-events: none;
+    background: radial-gradient(45% 60% at 50% 100%, rgba(68, 99, 255, 0.24), transparent 70%);
+  }
+
+  .jd-final-inner {
+    position: relative;
+
+    > p {
+      max-width: 440px;
+      margin: 16px auto 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--jd-muted);
+      text-wrap: balance;
+    }
+  }
+
+  .jd-final-mark {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto;
+    border-radius: 16px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    color: #fff;
+    background: linear-gradient(160deg, #5a76ff, #2f47d6);
+    box-shadow:
+      inset 0 0 0 1px #ffffff26,
+      inset 0 1px #ffffff40,
+      0 14px 40px -10px #4463ff99;
+  }
+
+  .jd-final h2 {
+    margin-top: 32px;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .jd-final-keys {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 32px;
+  }
+
+  @media (min-width: 768px) {
+    .jd-about {
+      padding-bottom: 144px;
+    }
+
+    .jd-about-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-inline: 1px solid #ffffff12;
+    }
+
+    .jd-about-cell {
+      padding: 44px 36px 48px;
+    }
+
+    .jd-final {
+      padding-bottom: 160px;
+    }
+
+    .jd-final h2 {
+      font-size: 52px;
+    }
+
+    .jd-final-inner > p {
+      font-size: 16px;
+    }
+  }
+}

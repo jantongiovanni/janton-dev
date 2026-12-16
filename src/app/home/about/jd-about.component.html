@@ -1,0 +1,33 @@
+<section class="jd-about" id="about" aria-labelledby="jd-about-title">
+  <div class="jd-section-head">
+    <p class="label">About</p>
+    <h2 id="jd-about-title">A bit more about me.</h2>
+  </div>
+  <div class="seams jd-about-grid">
+    @for (item of about; track item.title; let i = $index) {
+      <div class="jd-about-cell">
+        <span class="jd-about-num">0{{ i + 1 }}</span>
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.text }}</p>
+      </div>
+    }
+  </div>
+</section>
+
+<section class="jd-final" id="hello" aria-labelledby="jd-final-title">
+  <div class="jd-final-glow"></div>
+  <canvas sdTopoGl="glow"></canvas>
+  <div class="jd-final-inner">
+    <span class="jd-final-mark" aria-hidden="true">J</span>
+    <h2 id="jd-final-title">Thanks for stopping by!</h2>
+    <p>Have a great day ✌️ If you want to talk shop, here’s where to find me.</p>
+    <div class="jd-final-keys">
+      @for (s of socials; track s.name) {
+        <a class="key key-dark" [href]="s.href" target="_blank" rel="noopener">
+          <svg aria-hidden="true"><use [attr.href]="'#jd-' + s.icon" /></svg>
+          {{ s.name }}
+        </a>
+      }
+    </div>
+  </div>
+</section>

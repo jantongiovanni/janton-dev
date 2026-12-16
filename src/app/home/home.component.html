@@ -1,86 +1,146 @@
-<header>
-  <div>
-  </div>
-</header>
-<div class="home-page">
-  <div class="border-wrapper dashed-border">
-    <div class="container-wrapper dashed-border header-container">
-      <div class="header-content rounded-container">
-        <div class="header-content-inner">
-          <h1 class="header-title">Hey, I'm Joe.<br>Nice to meet ya!</h1>
-          <br>
-          <p class="header-description">
-            I'm a frontend engineer passionate about crafting clear, responsive UIs, writing solid code, and also just and being an all around pretty alright guy to work with, or so I hope. 😉 I'm big on performance, and nailing the details. Thoughtful designs and little interactions that make a site feel better, really make my day.
-            <br><br>
-            Currently, I'm working as a frontend engineer at <a class="underline-link" href="https://bizzycar.com"
-            target="_blank" rel="noreferrer noopener">BizzyCar</a>, helping to make the roads safer by getting more recalls fixed than ever before.
-            <br><br>
-            More than anything, I love getting to build cool stuff. Take a look at some of the things I've been working on!
-          </p>
-        </div>
-        
+<div class="jd">
+  <jd-icons />
+
+  <header class="jd-header" #header>
+    <nav class="jd-header-bar" aria-label="janton.dev">
+      <a class="jd-brand" href="/" (click)="toTop($event)">
+        <span class="jd-mark" aria-hidden="true">J</span>
+        <span>janton.dev</span>
+      </a>
+      <div class="jd-header-links">
+        <a href="#projects" (click)="scrollTo('projects', $event)">Projects</a>
+        <a href="#work" (click)="scrollTo('work', $event)">Work</a>
+        <a href="#about" (click)="scrollTo('about', $event)">About</a>
       </div>
-      <div class="rounded-container header-demo">
-        <topo-map></topo-map>
+      <div class="jd-header-end">
+        <a class="key key-blue key-sm" href="#hello" (click)="scrollTo('hello', $event)">Say hi</a>
+        <button type="button" class="jd-menu-button" [attr.aria-expanded]="menuOpen" aria-label="Menu" (click)="menuOpen = !menuOpen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
       </div>
-    </div>
-  </div>
-  
-  <div class="border-wrapper dashed-border">
-    <div class="container-wrapper dashed-border options-container">
-      <div class="rounded-container">
-        <div class="options-header">
-          <h2>Projects</h2>
+      @if (menuOpen) {
+        <div class="jd-menu">
+          <a href="#projects" (click)="scrollTo('projects', $event)">Projects</a>
+          <a href="#work" (click)="scrollTo('work', $event)">Work</a>
+          <a href="#about" (click)="scrollTo('about', $event)">About</a>
         </div>
-        <app-card [key]="'startdesk'"></app-card>
-        <app-card [key]="'customNewTabRedirect'"></app-card>
-        <app-card [key]="'topoMap'"></app-card>
-        <app-card [key]="'jantondev'"></app-card>
+      }
+    </nav>
+  </header>
+
+  <main>
+    <div class="jd-stage">
+      <div class="jd-stage-back">
+        <section class="jd-stage-panel" aria-label="Hello">
+          <canvas sdTopoGl="hero" [sdTopoEdge]="edge"></canvas>
+          <div class="jd-stage-edge" #edge></div>
+          <div class="ring-line jd-stage-ring"></div>
+        </section>
       </div>
-      <div class="rounded-container">
-        <div class="options-header">
-          <h2>Work</h2>
+
+      <div class="jd-stage-copy" #copy>
+        <p class="reveal label jd-hero-eyebrow">Fullstack engineer · Seattle area</p>
+        <h1 class="reveal jd-hero-title" style="animation-delay: 70ms">
+          Hey, I’m Joe.<br />
+          Nice to meet ya!
+        </h1>
+        <p class="reveal jd-hero-sub" style="animation-delay: 140ms">
+          I build clear, fast interfaces, and since July, the APIs behind them too. I’m big on performance and nailing
+          the details, and the little interactions that make a site feel better really make my day.
+        </p>
+        <div class="reveal jd-hero-ctas" style="animation-delay: 210ms">
+          <a class="key key-blue" href="#projects" (click)="scrollTo('projects', $event)">
+            <span class="dot"></span>
+            See my projects
+          </a>
+          <a class="key key-dark" href="#work" (click)="scrollTo('work', $event)">What I do at BizzyCar</a>
         </div>
-        <app-card [key]="'bizzycar'"></app-card>
+        <p class="reveal jd-hero-note" style="animation-delay: 280ms">
+          <span class="pulse"></span>
+          Fullstack at BizzyCar · building StartDesk on the side
+        </p>
       </div>
-      <div class="rounded-container">
-        <div class="options-header">
-          <h2>Joe!</h2>
-        </div>
-        <div class="project-container">
-          <div class="project-card">
-            <h3>A bit more about me</h3>
-            <br>
-            <p>
-              <strong>Tech.</strong> Angular (with TypeScript) or vanilla JS are my go-tos. I have good experience with React Native, though I'm a bit out of practice 😄 I love CSS (and SCSS). With five years of experience, I love being in the mix across the full process - planning, design, implementation, testing, review, and of course, iteration.
-              <br><br>
-              <strong>Life.</strong> I'm a husband and a new dad (as of March 2025 👶), and we have two cats - Honey and Clover. I'm based near Seattle and love getting outside with my family: camping, hiking, paddle boarding, or just exploring the PNW. Go Kraken, go Mariners!
-              <br><br>
-              <strong>Elsewhere.</strong> You can find me on
-              <a class="underline-link" href="https://bsky.app/profile/janton.dev"
-          target="_blank" rel="noreferrer noopener">Bluesky</a>,
-          <a class="underline-link" href="https://www.linkedin.com/in/joe-antongiovanni/"
-          target="_blank" rel="noreferrer noopener">LinkedIn</a>, and
-          <a class="underline-link" href="https://github.com/jantongiovanni"
-          target="_blank" rel="noreferrer noopener">GitHub</a>
-              <br><br>
-              Thanks for stopping by - have a great day! ✌️
-            </p>
+
+      <section class="jd-stage-feature" id="projects" #feature aria-labelledby="jd-featured-title">
+        <a
+          class="reveal jd-window"
+          #featureWindow
+          routerLink="/startdesk"
+          style="animation-delay: 200ms"
+          aria-label="StartDesk, my latest project. See its page and try the live demo."
+        >
+          <div class="fit fit-1440 app-shadow jd-window-fit">
+            <div class="fit-in jd-browser" aria-hidden="true">
+              <div class="jd-browser-bar">
+                <div class="jd-lights"><span></span><span></span><span></span></div>
+                <div class="jd-browser-tab">
+                  <svg><use href="#jd-startdesk" /></svg>
+                  <span>Joe’s desktop</span>
+                </div>
+                <span class="jd-browser-new">+</span>
+                <span class="jd-browser-pill"><span class="pulse"></span>Latest project</span>
+              </div>
+              <div class="jd-browser-toolbar">
+                <svg class="jd-tb-icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+                <svg class="jd-tb-icon is-off" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+                <svg class="jd-tb-icon" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
+                <div class="jd-omnibox">
+                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+                  <span>Search or type a URL</span>
+                </div>
+                <span class="jd-avatar">J</span>
+              </div>
+              <div class="jd-browser-view">
+                <img [src]="featured.still" alt="" width="1920" height="975" fetchpriority="high" />
+              </div>
+            </div>
+            <span class="jd-window-cta">Try the live demo<svg aria-hidden="true"><use href="#jd-arrow" /></svg></span>
           </div>
-        </div>
+        </a>
+      </section>
+    </div>
+
+    <div class="jd-feature-after">
+      <p class="label">Latest project</p>
+      <h2 class="jd-feature-name" id="jd-featured-title">
+        <svg aria-hidden="true"><use href="#jd-startdesk" /></svg>
+        {{ featured.name }}
+      </h2>
+      <p class="jd-feature-text">{{ featured.text }}</p>
+      <ul class="jd-tags" aria-label="Built with">
+        @for (tag of featured.tags; track tag) {
+          <li>{{ tag }}</li>
+        }
+      </ul>
+      <div class="jd-feature-keys">
+        <a class="key key-blue key-sm" routerLink="/startdesk">See the page</a>
+        <a class="key key-dark key-sm" routerLink="/startdesk" fragment="try">Try the live demo</a>
       </div>
     </div>
-  </div>
-  <div class="border-wrapper dashed-border">
-    <footer class="container-wrapper dashed-border footer">
-      <p>
-        Built by <a class="underline-link" href="https://github.com/jantongiovanni"
-          target="_blank" rel="noreferrer noopener">Joe A</a>.
-      </p>
-      <p>
-        UI inspired by <a class="underline-link" href="https://ui.shadcn.com/"
-          target="_blank" rel="noreferrer noopener">shadcn</a>.
-      </p>
-    </footer>
-  </div>
+
+    <jd-projects />
+
+    <jd-work />
+
+    <jd-about />
+  </main>
+
+  <footer class="jd-footer">
+    <div class="jd-footer-top">
+      <a class="jd-brand" href="/" (click)="toTop($event)">
+        <span class="jd-mark" aria-hidden="true">J</span>
+        <span>janton.dev</span>
+      </a>
+      <p>Built by Joe A. with Angular and a few WebGL shaders, self-hosted with Coolify.</p>
+      <nav class="jd-footer-links" aria-label="More">
+        <a routerLink="/startdesk">StartDesk</a>
+        <a href="https://github.com/jantongiovanni/janton-dev" target="_blank" rel="noopener">Source</a>
+        <a href="/" (click)="toTop($event)">Back to top</a>
+      </nav>
+    </div>
+    <div class="jd-footer-bottom">
+      <span>© {{ year }} Joe A</span>
+      <span class="jd-footer-place">Seattle area · PNW</span>
+    </div>
+  </footer>
 </div>
