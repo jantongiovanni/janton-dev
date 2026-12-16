@@ -1,0 +1,195 @@
+// The hero's trail map: the map, its summit pins and the intro. Global but
+// scoped under .jd (see home.component.scss for the tokens and primitives).
+
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+.jd {
+  .jd-hero {
+    padding: var(--jd-gutter);
+  }
+
+  .jd-map {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 2 * var(--jd-gutter));
+    border-radius: 20px;
+    background: var(--jd-panel);
+
+    > .gl {
+      z-index: 0;
+    }
+  }
+
+  // Keeps the copy readable: the map fades out under it.
+  .jd-map-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(180deg, #0c0c0e 8%, #0c0c0ed9 38%, #0c0c0e73 62%, #0c0c0e00 82%);
+  }
+
+  .jd-map-ring {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  // ---------- Summits ----------
+
+  .jd-pin {
+    display: none;
+    position: absolute;
+    z-index: 4;
+    align-items: center;
+    gap: 8px;
+    translate: -6px -50%;
+    font-family: var(--jd-mono);
+    font-size: 11px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--jd-fg);
+  }
+
+  // A summit: the map's triangle, in the accent.
+  .jd-pin-mark {
+    width: 12px;
+    height: 11px;
+    flex: none;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    background: var(--jd-accent);
+    filter: drop-shadow(0 0 6px var(--jd-accent));
+    transition: scale 0.25s $ease;
+  }
+
+  .jd-pin-name {
+    padding: 6px 8px;
+    border-radius: 7px;
+    background: #0c0c0ed9;
+    box-shadow: 0 0 0 1px #ffffff17;
+    transition:
+      background-color 0.15s,
+      box-shadow 0.15s;
+  }
+
+  .jd-pin:hover,
+  .jd-pin:focus-visible {
+    .jd-pin-mark {
+      scale: 1.25;
+    }
+
+    .jd-pin-name {
+      background: #18181bf2;
+      box-shadow: 0 0 0 1px var(--jd-accent);
+    }
+  }
+
+  // ---------- Copy ----------
+
+  .jd-hero-copy {
+    position: relative;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 112px 24px 96px;
+  }
+
+  .jd-hero-eyebrow {
+    color: var(--jd-muted);
+  }
+
+  .jd-hero-title {
+    margin-top: 20px;
+    font-size: min(44px, 11vw);
+    font-weight: 500;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .jd-hero-sub {
+    max-width: 500px;
+    margin-top: 20px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--jd-muted);
+    text-wrap: pretty;
+  }
+
+  .jd-hero-ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .jd-hero-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    font-size: 11.5px;
+    color: var(--jd-faint);
+  }
+
+  // ---------- Breakpoints ----------
+
+  @media (min-width: 768px) {
+    .jd-map {
+      height: calc(100svh - 2 * var(--jd-gutter));
+      min-height: 680px;
+      max-height: 1120px;
+      border-radius: 24px;
+    }
+
+    // The copy runs wider on tablets, so the shade reaches further in.
+    .jd-map-shade {
+      background:
+        radial-gradient(130% 75% at 0% 50%, #0c0c0ef2 22%, #0c0c0ea6 50%, #0c0c0e00 76%),
+        linear-gradient(180deg, #0c0c0ecc, #0c0c0e00 18%);
+    }
+
+    .jd-hero-copy {
+      margin: auto 0;
+      padding: 96px 0 96px clamp(48px, 7vw, 120px);
+      max-width: 88vw;
+    }
+
+    .jd-hero-title {
+      margin-top: 24px;
+      font-size: min(80px, 8.6vw);
+    }
+
+    .jd-hero-sub {
+      font-size: 16px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .jd-map-shade {
+      background:
+        radial-gradient(90% 80% at 0% 50%, #0c0c0ef2 18%, #0c0c0ea6 45%, #0c0c0e00 72%),
+        linear-gradient(180deg, #0c0c0ecc, #0c0c0e00 18%);
+    }
+
+    .jd-pin {
+      display: flex;
+    }
+
+    .jd-hero-copy {
+      max-width: min(820px, 66vw);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .jd-hero-title {
+      font-size: 92px;
+    }
+  }
+}

@@ -12,18 +12,17 @@ import {
 } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
-import { TopoGlDirective } from '../startdesk/topo-gl.directive';
 import { JdAboutComponent } from './about/jd-about.component';
+import { JdHeroComponent } from './hero/jd-hero.component';
 import { DESCRIPTION, FEATURED } from './home-content';
 import { JdIconsComponent } from './icons/jd-icons.component';
 import { JdProjectsComponent } from './projects/jd-projects.component';
 import { JdWorkComponent } from './work/jd-work.component';
 
 /**
- * The janton.dev homepage, built from the StartDesk page's parts: a sticky
- * hero panel with the topographic shader, copy that fades as a window (the
- * latest project, StartDesk) rises over it, then more projects, work at
- * BizzyCar, a bit about Joe and a way to say hi.
+ * The janton.dev homepage: a trail map hero, the latest project (StartDesk)
+ * in a browser window, then more projects, work at BizzyCar, a bit about Joe
+ * and a way to say hi.
  *
  * Styles are global but scoped under `.jd` (ViewEncapsulation.None), so the
  * section components share one set of tokens and primitives.
@@ -31,15 +30,13 @@ import { JdWorkComponent } from './work/jd-work.component';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterLink, TopoGlDirective, JdIconsComponent, JdProjectsComponent, JdWorkComponent, JdAboutComponent],
+  imports: [RouterLink, JdIconsComponent, JdHeroComponent, JdProjectsComponent, JdWorkComponent, JdAboutComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   encapsulation: ViewEncapsulation.None,
 })
 export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('header') private headerRef?: ElementRef<HTMLElement>;
-  @ViewChild('copy') private copyRef?: ElementRef<HTMLElement>;
-  @ViewChild('feature') private featureRef?: ElementRef<HTMLElement>;
   @ViewChild('featureWindow') private windowRef?: ElementRef<HTMLElement>;
 
   readonly featured = FEATURED;
@@ -47,6 +44,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   menuOpen = false;
 
   private frame = 0;
+  private seen?: IntersectionObserver;
 
   constructor(
     private zone: NgZone,
@@ -65,6 +63,19 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
       window.addEventListener('scroll', this.onScroll, { passive: true });
       window.addEventListener('resize', this.onScroll, { passive: true });
       this.update();
+      // The window settles in (scales up) the first time it comes into view.
+      const win = this.windowRef?.nativeElement;
+      if (win) {
+        this.seen = new IntersectionObserver(
+          ([entry]) => {
+            if (!entry.isIntersecting) return;
+            win.classList.add('is-seen');
+            this.seen?.disconnect();
+          },
+          { threshold: 0.25 },
+        );
+        this.seen.observe(win);
+      }
     });
   }
 
@@ -72,6 +83,7 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     window.removeEventListener('scroll', this.onScroll);
     window.removeEventListener('resize', this.onScroll);
     cancelAnimationFrame(this.frame);
+    this.seen?.disconnect();
   }
 
   scrollTo(id: string, event?: Event): void {
@@ -94,44 +106,8 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
     });
   };
 
-  /**
-   * The nav turns into a floating island once the window reaches it. While
-   * the hero copy is sticky, it fades and lifts as the window rises over it,
-   * and the window grows from 92% to full size on its way to rest.
-   */
+  /** The nav turns into a floating island as soon as the page scrolls. */
   private update(): void {
-    const header = this.headerRef?.nativeElement;
-    const copy = this.copyRef?.nativeElement;
-    const feature = this.featureRef?.nativeElement;
-    const win = this.windowRef?.nativeElement;
-    if (!header || !copy || !feature || !win) return;
-    header.toggleAttribute('data-island', feature.getBoundingClientRect().top < 60);
-
-    if (getComputedStyle(copy).position !== 'sticky') {
-      copy.style.removeProperty('opacity');
-      copy.style.removeProperty('transform');
-      copy.style.removeProperty('visibility');
-      win.style.removeProperty('scale');
-      win.style.removeProperty('will-change');
-      return;
-    }
-    const first = copy.firstElementChild as HTMLElement | null;
-    const last = copy.lastElementChild as HTMLElement | null;
-    if (!first || !last) return;
-    const middle = (first.offsetTop + last.offsetTop + last.offsetHeight) / 2;
-    const fadeEnd = feature.offsetTop - middle;
-    const fade = fadeEnd > 0 ? clamp(window.scrollY / fadeEnd) : 1;
-    copy.style.opacity = String(1 - fade);
-    copy.style.transform = `translateY(${-24 * fade}px)`;
-    copy.style.visibility = fade === 1 ? 'hidden' : 'visible';
-
-    const restAt = feature.offsetTop - parseFloat(getComputedStyle(feature).scrollMarginTop || '0');
-    const grow = restAt > 0 ? clamp(window.scrollY / restAt) : 1;
-    win.style.scale = String(0.92 + grow * (2 - grow) * 0.08);
-    win.style.willChange = grow > 0 && grow < 1 ? 'scale' : '';
+    this.headerRef?.nativeElement.toggleAttribute('data-island', window.scrollY > 24);
   }
-}
-
-function clamp(value: number): number {
-  return Math.min(Math.max(value, 0), 1);
 }

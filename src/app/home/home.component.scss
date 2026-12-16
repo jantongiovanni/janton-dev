@@ -1,5 +1,5 @@
-// janton.dev homepage shell: tokens, shared primitives, nav, hero stage, the
-// featured window and footer. Global (ViewEncapsulation.None) but scoped under
+// janton.dev homepage shell: tokens, shared primitives, nav, the latest
+// project's window and footer (the hero lives in hero/). Global (ViewEncapsulation.None) but scoped under
 // .jd; the section components add their own rules the same way. The look and
 // most measurements come from the StartDesk page (src/app/startdesk/).
 
@@ -22,13 +22,6 @@ body:has(.jd) {
   --jd-green: #4cc584;
   --jd-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
   --jd-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  // Hero geometry: the featured window's size (a 1440px browser frame, 815px
-  // tall), where it starts and how far it overlaps the hero panel. Phone first.
-  --jd-win-ratio: 0.566;
-  --jd-win-w: 100%;
-  --jd-win-h: calc((100vw - 32px) * var(--jd-win-ratio));
-  --jd-win-top: 0px;
-  --jd-win-overlap: calc(var(--jd-win-h) / 2);
   --jd-gutter: 8px;
 
   position: relative;
@@ -521,109 +514,43 @@ body:has(.jd) {
     }
   }
 
-  // ---------- Hero stage ----------
+  // ---------- Latest project: StartDesk, in a browser window ----------
 
-  .jd-stage {
-    position: relative;
-    display: flow-root;
-  }
-
-  .jd-stage-back {
-    position: absolute;
-    inset: 0 0 calc(var(--jd-win-h) - var(--jd-win-overlap));
-    padding: var(--jd-gutter);
-  }
-
-  .jd-stage-panel {
-    position: relative;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 20px;
-    background: var(--jd-panel);
-  }
-
-  .jd-stage-edge {
-    position: absolute;
-    inset-inline: 0;
-    top: calc(var(--jd-win-top) - var(--jd-gutter));
-  }
-
-  .jd-stage-ring {
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-  }
-
-  .jd-stage-copy {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: var(--jd-win-top);
-    padding: 96px 24px 36px;
-    text-align: center;
-  }
-
-  .jd-hero-eyebrow {
-    color: var(--jd-muted);
-  }
-
-  .jd-hero-title {
-    margin-top: 22px;
-    font-size: min(40px, 10.5vw);
-    font-weight: 500;
-    line-height: 1.02;
-    letter-spacing: -0.04em;
-    text-wrap: balance;
-  }
-
-  .jd-hero-sub {
-    max-width: 540px;
-    margin-top: 20px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--jd-muted);
-    text-wrap: balance;
-  }
-
-  .jd-hero-ctas {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 28px;
-  }
-
-  .jd-hero-note {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    margin-top: 18px;
-    font-size: 11.5px;
-    color: var(--jd-faint);
-    text-wrap: balance;
-  }
-
-  .jd-stage-feature {
-    position: relative;
-    z-index: 10;
-    scroll-margin-top: 76px;
+  .jd-latest {
+    padding-top: 112px;
+    scroll-margin-top: 40px;
   }
 
   .jd-window {
     display: block;
     width: 100%;
-    max-width: var(--jd-win-w);
-    margin: 0 auto;
+    max-width: 1232px;
+    margin: 48px auto 0;
     padding: 0 16px;
-    transform-origin: top;
   }
 
   .jd-window-fit {
     aspect-ratio: 1440 / 815;
     border-radius: 8px;
+  }
+
+  // The window settles in the first time it comes into view.
+  @media (prefers-reduced-motion: no-preference) {
+    .jd-window {
+      opacity: 0;
+      translate: 0 40px;
+      scale: 0.95;
+      transition:
+        opacity 0.8s $ease,
+        translate 1s $ease,
+        scale 1s $ease;
+
+      &.is-seen {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
   }
 
   // ---------- The featured window: a browser on StartDesk ----------
@@ -852,36 +779,15 @@ body:has(.jd) {
 
   @media (min-width: 768px) {
     & {
-      --jd-win-w: min(1200px, 100vw - 48px);
-      --jd-win-h: calc(var(--jd-win-w) * var(--jd-win-ratio));
-      --jd-win-top: 700px;
-      --jd-win-overlap: 220px;
       --jd-gutter: 12px;
     }
 
-    .jd-stage-panel {
-      border-radius: 24px;
-    }
-
-    .jd-stage-copy {
-      padding: 156px 32px 48px;
-    }
-
-    .jd-hero-title {
-      margin-top: 26px;
-      font-size: min(72px, 9.4vw);
-    }
-
-    .jd-hero-sub {
-      font-size: 16px;
-    }
-
-    .jd-stage-feature {
-      padding: 0 24px;
+    .jd-latest {
+      padding-top: 144px;
     }
 
     .jd-window {
-      padding: 0;
+      padding: 0 32px;
     }
 
     .jd-window-fit {
@@ -889,72 +795,14 @@ body:has(.jd) {
     }
   }
 
-  @media (min-width: 1024px) {
-    & {
-      --jd-win-top: 740px;
-      --jd-win-overlap: 260px;
-    }
-
-    .jd-stage-copy {
-      padding-top: 168px;
-    }
-  }
-
-  @media (min-width: 1280px) {
-    & {
-      --jd-win-top: 780px;
-    }
-
-    .jd-hero-title {
-      font-size: 92px;
-    }
-  }
-
-  // With motion allowed, the panel and copy stay pinned while the window
-  // rises over them and settles in the middle of the screen. Phones and
-  // portrait tablets keep the plain layout: there the window is too small
-  // for the screen and would float in a tall, empty panel.
-  @media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 768px) and (min-aspect-ratio: 5/4) {
-    & {
-      --jd-win-w: min(max(1200px, 62.5vw), 100vw - 48px, (100lvh - 120px) / var(--jd-win-ratio));
-      --jd-win-rest: calc((100lvh + 60px - var(--jd-gutter) - var(--jd-win-h)) / 2);
-    }
-
-    .jd-stage-back {
-      bottom: 0;
-    }
-
-    .jd-stage-panel {
-      position: sticky;
-      top: var(--jd-gutter);
-      height: calc(100lvh - 2 * var(--jd-gutter));
-    }
-
-    .jd-stage-copy {
-      position: sticky;
-      top: 0;
-      min-height: min(var(--jd-win-top), 100svh - 72px);
-    }
-
-    .jd-stage-feature {
-      margin-bottom: calc(100lvh - var(--jd-win-rest) - var(--jd-win-h));
-      scroll-margin-top: var(--jd-win-rest);
-    }
-
-    .jd-window {
-      scale: 0.92;
-    }
-  }
-
-
-  // ---------- The featured project, under its window ----------
+  // ---------- The featured project's name, text and links ----------
 
   .jd-feature-after {
     display: flex;
     flex-direction: column;
     align-items: center;
     max-width: 680px;
-    margin: 36px auto 0;
+    margin: 0 auto;
     padding: 0 20px;
     text-align: center;
   }

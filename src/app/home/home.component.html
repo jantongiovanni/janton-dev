@@ -29,98 +29,65 @@
   </header>
 
   <main>
-    <div class="jd-stage">
-      <div class="jd-stage-back">
-        <section class="jd-stage-panel" aria-label="Hello">
-          <canvas sdTopoGl="hero" [sdTopoEdge]="edge"></canvas>
-          <div class="jd-stage-edge" #edge></div>
-          <div class="ring-line jd-stage-ring"></div>
-        </section>
-      </div>
+    <jd-hero (navigate)="scrollTo($event)" />
 
-      <div class="jd-stage-copy" #copy>
-        <p class="reveal label jd-hero-eyebrow">Fullstack engineer · Seattle</p>
-        <h1 class="reveal jd-hero-title" style="animation-delay: 70ms">
-          Hey, I’m Joe.<br />
-          Nice to meet ya!
-        </h1>
-        <p class="reveal jd-hero-sub" style="animation-delay: 140ms">
-          I build clear, fast interfaces, and recently, the APIs behind them too. I’m big on performance and nailing
-          the details, and the little interactions that make a site feel better really make my day.
-        </p>
-        <div class="reveal jd-hero-ctas" style="animation-delay: 210ms">
-          <a class="key key-blue" href="#projects" (click)="scrollTo('projects', $event)">
-            <span class="dot"></span>
-            See my projects
-          </a>
-          <a class="key key-dark" href="#work" (click)="scrollTo('work', $event)">What I do at BizzyCar</a>
+    <section class="jd-latest" id="projects" aria-labelledby="jd-featured-title">
+      <div class="jd-feature-after">
+        <p class="label">Latest project</p>
+        <h2 class="jd-feature-name" id="jd-featured-title">
+          <svg aria-hidden="true"><use href="#jd-startdesk" /></svg>
+          {{ featured.name }}
+        </h2>
+        <p class="jd-feature-text">{{ featured.text }}</p>
+        <ul class="jd-tags" aria-label="Built with">
+          @for (tag of featured.tags; track tag) {
+            <li>{{ tag }}</li>
+          }
+        </ul>
+        <div class="jd-feature-keys">
+          <a class="key key-blue key-sm" routerLink="/startdesk">See the page</a>
+          <a class="key key-dark key-sm jd-demo-only" routerLink="/startdesk" fragment="try">Try the live demo</a>
         </div>
-        <p class="reveal jd-hero-note" style="animation-delay: 280ms">
-          <span class="pulse"></span>
-          Fullstack at BizzyCar · building StartDesk on the side
-        </p>
       </div>
-
-      <section class="jd-stage-feature" id="projects" #feature aria-labelledby="jd-featured-title">
-        <a
-          class="reveal jd-window"
-          #featureWindow
-          routerLink="/startdesk"
-          style="animation-delay: 200ms"
-          aria-label="StartDesk, my latest project. See its page and try the live demo."
-        >
-          <div class="fit fit-1440 app-shadow jd-window-fit">
-            <div class="fit-in jd-browser" aria-hidden="true">
-              <div class="jd-browser-bar">
-                <div class="jd-lights"><span></span><span></span><span></span></div>
-                <div class="jd-browser-tab">
-                  <svg><use href="#jd-startdesk" /></svg>
-                  <span>Joe’s desktop</span>
-                </div>
-                <span class="jd-browser-new">+</span>
-                <span class="jd-browser-pill"><span class="pulse"></span>Latest project</span>
+      <a
+        class="jd-window"
+        #featureWindow
+        routerLink="/startdesk"
+        aria-label="StartDesk, my latest project. See its page and try the live demo."
+      >
+        <div class="fit fit-1440 app-shadow jd-window-fit">
+          <div class="fit-in jd-browser" aria-hidden="true">
+            <div class="jd-browser-bar">
+              <div class="jd-lights"><span></span><span></span><span></span></div>
+              <div class="jd-browser-tab">
+                <svg><use href="#jd-startdesk" /></svg>
+                <span>Joe’s desktop</span>
               </div>
-              <div class="jd-browser-toolbar">
-                <svg class="jd-tb-icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
-                <svg class="jd-tb-icon is-off" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
-                <svg class="jd-tb-icon" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
-                <div class="jd-omnibox">
-                  <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
-                  <span>Search or type a URL</span>
-                </div>
-                <span class="jd-avatar">J</span>
-              </div>
-              <div class="jd-browser-view">
-                <img [src]="featured.still" alt="" width="1920" height="975" fetchpriority="high" />
-              </div>
+              <span class="jd-browser-new">+</span>
+              <span class="jd-browser-pill"><span class="pulse"></span>Latest project</span>
             </div>
-            <span class="jd-window-cta">
-              <span class="jd-demo-only">Try the live demo</span>
-              <span class="jd-touch-only">See StartDesk</span>
-              <svg aria-hidden="true"><use href="#jd-arrow" /></svg>
-            </span>
+            <div class="jd-browser-toolbar">
+              <svg class="jd-tb-icon" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg>
+              <svg class="jd-tb-icon is-off" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+              <svg class="jd-tb-icon" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
+              <div class="jd-omnibox">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4 4" /></svg>
+                <span>Search or type a URL</span>
+              </div>
+              <span class="jd-avatar">J</span>
+            </div>
+            <div class="jd-browser-view">
+              <img [src]="featured.still" alt="" width="1920" height="975" loading="lazy" />
+            </div>
           </div>
-        </a>
-      </section>
-    </div>
-
-    <div class="jd-feature-after">
-      <p class="label">Latest project</p>
-      <h2 class="jd-feature-name" id="jd-featured-title">
-        <svg aria-hidden="true"><use href="#jd-startdesk" /></svg>
-        {{ featured.name }}
-      </h2>
-      <p class="jd-feature-text">{{ featured.text }}</p>
-      <ul class="jd-tags" aria-label="Built with">
-        @for (tag of featured.tags; track tag) {
-          <li>{{ tag }}</li>
-        }
-      </ul>
-      <div class="jd-feature-keys">
-        <a class="key key-blue key-sm" routerLink="/startdesk">See the page</a>
-        <a class="key key-dark key-sm jd-demo-only" routerLink="/startdesk" fragment="try">Try the live demo</a>
-      </div>
-    </div>
+          <span class="jd-window-cta">
+            <span class="jd-demo-only">Try the live demo</span>
+            <span class="jd-touch-only">See StartDesk</span>
+            <svg aria-hidden="true"><use href="#jd-arrow" /></svg>
+          </span>
+        </div>
+      </a>
+    </section>
 
     <jd-projects />
 
