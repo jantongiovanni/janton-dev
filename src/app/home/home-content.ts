@@ -127,15 +127,15 @@ export const PR_SPLIT = [
 export const ABOUT = [
   {
     title: 'Tech',
-    text: 'Angular (with TypeScript) or vanilla JS are my go-tos, and since July I’ve been writing the APIs and Lambdas behind my UIs too. I have good experience with React Native, though I’m a bit out of practice 😄 I love CSS (and SCSS), and being in the mix across the full process: planning, design, implementation, testing, review, and of course, iteration.',
+    text: 'Angular and TypeScript are home base, and I’ve always loved working on mobile with React Native. These days I write the APIs behind my UIs too. I love CSS and the small details, and being in the mix from planning and design through review.',
   },
   {
     title: 'Life',
-    text: 'I’m a husband and a new dad (as of March 2025 👶), and we have two cats, Honey and Clover. I’m based near Seattle and love getting outside with my family: camping, hiking, paddle boarding, or just exploring the PNW. Go Kraken, go Mariners!',
+    text: 'I’m a husband, a dad since March 2025 👶, and we have two cats, Honey and Clover. We’re in Seattle and get outside as much as we can: camping, hiking, paddle boarding and exploring the PNW.',
   },
   {
     title: 'Now',
-    text: 'Shipping Service Engine features at BizzyCar, getting StartDesk ready to launch, and going deeper on the API, my big focus for 2027. Also still trying to be an all around pretty alright guy to work with, or so I hope 😉',
+    text: 'Shipping Service Engine features at BizzyCar, going deeper on the API side in 2027, and working on StartDesk when I can. Also using my experience to get the most out of AI: knowing what to hand off, and what to double-check.',
   },
 ];
 

@@ -10,6 +10,12 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     scroll-margin-top: 40px;
   }
 
+  // The headline's arrows, quieter than the words.
+  .jd-step {
+    font-weight: 400;
+    color: var(--jd-faint);
+  }
+
   .jd-inline-link {
     color: var(--jd-fg);
     text-decoration: underline;
@@ -166,7 +172,8 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     display: grid;
     gap: 10px;
     padding: 24px 0 24px 24px;
-    border-top: 1px solid #ffffff0d;
+    // The divider starts at the copy, so it never crosses the timeline.
+    background: linear-gradient(#ffffff0d 0 0) right top / calc(100% - 24px) 1px no-repeat;
 
     // The timeline: a rail down the left with a node per role.
     &::before {
@@ -496,6 +503,7 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
       grid-template-columns: 200px minmax(0, 1fr);
       gap: 24px;
       padding: 28px 0 28px 28px;
+      background-size: calc(100% - 28px) 1px;
 
       &::after {
         top: 34px;

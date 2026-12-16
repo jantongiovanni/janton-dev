@@ -7,7 +7,7 @@
 
   <div class="seams jd-project-grid">
     @for (p of projects; track p.id) {
-      <article class="jd-project">
+      <article class="jd-project" [id]="p.id">
         <div class="jd-project-visual ring-line" [class]="'is-' + p.id">
           @switch (p.id) {
             @case ('topomap') {

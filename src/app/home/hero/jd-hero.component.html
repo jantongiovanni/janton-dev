@@ -3,20 +3,6 @@
     <canvas jdMapGl [jdMapUnit]="unit()"></canvas>
     <div class="jd-map-shade"></div>
 
-    <!-- The page's sections, pinned as summits. -->
-    @for (pin of pins(); track pin.target) {
-      <a
-        class="jd-pin"
-        [href]="'#' + pin.target"
-        [style.left.px]="pin.x"
-        [style.top.px]="pin.y"
-        (click)="go(pin.target, $event)"
-      >
-        <span class="jd-pin-mark" aria-hidden="true"></span>
-        <span class="jd-pin-name">{{ pin.name }}</span>
-      </a>
-    }
-
     <div class="jd-hero-copy" #copy>
       <p class="reveal label jd-hero-eyebrow">Fullstack engineer · Seattle</p>
       <h1 class="reveal jd-hero-title" id="jd-hero-title" style="animation-delay: 70ms">
@@ -36,9 +22,24 @@
       </div>
       <p class="reveal jd-hero-note" style="animation-delay: 280ms">
         <span class="pulse"></span>
-        Fullstack at BizzyCar · building StartDesk on the side
+        Fullstack at BizzyCar · Solo dev behind StartDesk
       </p>
     </div>
+
+    <!-- Summits after the intro, so it reads first: each project, then Work and About. -->
+    @for (pin of pins(); track pin.target) {
+      <a
+        class="jd-pin"
+        [class.is-big]="pin.big"
+        [href]="'#' + pin.target"
+        [style.left.px]="pin.x"
+        [style.top.px]="pin.y"
+        (click)="go(pin.target, $event)"
+      >
+        <span class="jd-pin-mark" aria-hidden="true"></span>
+        <span class="jd-pin-name">{{ pin.name }}</span>
+      </a>
+    }
 
     <div class="ring-line jd-map-ring"></div>
   </div>

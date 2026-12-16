@@ -28,26 +28,6 @@ export function terrain(x: number, y: number): number {
   return fbm(x * 1.5 + w0 * 1.2 + 3.1, y * 1.5 + w1 * 1.2) + x * 0.28 + 0.05;
 }
 
-/** Climbs from a world point to the nearest summit, staying within `reach` units. */
-export function climb(x: number, y: number, reach = 0.22): { x: number; y: number } {
-  const step = 0.006;
-  let px = x;
-  let py = y;
-  for (let i = 0; i < 90; i++) {
-    const h = terrain(px, py);
-    const gx = (terrain(px + 0.002, py) - h) / 0.002;
-    const gy = (terrain(px, py + 0.002) - h) / 0.002;
-    const g = Math.hypot(gx, gy);
-    if (g < 0.05) break;
-    const nx = px + (gx / g) * step;
-    const ny = py + (gy / g) * step;
-    if (Math.hypot(nx - x, ny - y) > reach) break;
-    px = nx;
-    py = ny;
-  }
-  return { x: px, y: py };
-}
-
 // ---- The noise, written to match the shader's prelude line for line ----
 
 const fract = (v: number) => v - Math.floor(v);

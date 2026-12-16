@@ -78,6 +78,25 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
       box-shadow 0.15s;
   }
 
+  // StartDesk's pin: the biggest summit in the group of projects.
+  .jd-pin.is-big {
+    gap: 10px;
+    translate: -9px -50%;
+    font-size: 14px;
+
+    .jd-pin-mark {
+      width: 18px;
+      height: 16px;
+      filter: drop-shadow(0 0 10px var(--jd-accent));
+    }
+
+    .jd-pin-name {
+      padding: 9px 12px;
+      border-radius: 10px;
+      box-shadow: 0 0 0 1px #4463ff66;
+    }
+  }
+
   .jd-pin:hover,
   .jd-pin:focus-visible {
     .jd-pin-mark {
@@ -141,10 +160,11 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   // ---------- Breakpoints ----------
 
   @media (min-width: 768px) {
+    // Fills the screen inside the gutter, like the StartDesk page's hero. The
+    // floor keeps the copy clear of the edges on short windows.
     .jd-map {
       height: calc(100svh - 2 * var(--jd-gutter));
       min-height: 680px;
-      max-height: 1120px;
       border-radius: 24px;
     }
 

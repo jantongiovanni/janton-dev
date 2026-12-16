@@ -89,7 +89,14 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
   scrollTo(id: string, event?: Event): void {
     event?.preventDefault();
     this.menuOpen = false;
-    this.doc.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    const target = this.doc.getElementById(id);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // A project card picked from the map lights up (again, if it already did).
+    if (target?.classList.contains('jd-project')) {
+      target.classList.remove('is-pinged');
+      void target.offsetWidth;
+      target.classList.add('is-pinged');
+    }
   }
 
   toTop(event: Event): void {
