@@ -48,6 +48,22 @@
   </div>
   <div class="sd-browser-end">
     <span class="sd-live-pill"><span class="pulse"></span>Live demo, nothing is saved</span>
+    @if (tourShown) {
+      <div class="sd-tour-controls" role="group" aria-label="Guided tour">
+        <button type="button" class="sd-tour-toggle" (click)="toggleTour()">
+          @if (tourState === 'playing') {
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5v13M15.5 5.5v13" /></svg>
+            <span>Pause tour</span>
+          } @else {
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-solid" d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l10.6-6.8a.8.8 0 0 0 0-1.4L9.2 4.5a.8.8 0 0 0-1.2.7Z" /></svg>
+            <span>Play tour</span>
+          }
+        </button>
+        <button type="button" class="sd-browser-button" title="Restart the tour" aria-label="Restart the tour" (click)="restartTour()">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3M4.5 4.5v4h4" /></svg>
+        </button>
+      </div>
+    }
     <a class="sd-browser-button" [href]="demoHref" target="_blank" rel="noopener" title="Open the demo in its own tab">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" /></svg>
     </a>
@@ -75,7 +91,7 @@
   </button>
   <span class="sd-avatar" aria-hidden="true">J</span>
 </div>
-<div class="sd-browser-view" [style.background-color]="tone">
+<div class="sd-browser-view" #view [style.background-color]="tone">
   @for (still of stills; track still.key) {
     <img
       class="sd-still"
@@ -131,4 +147,9 @@
       <button type="button" (click)="showTab(t.tab)">View</button>
     </div>
   }
+</div>
+<!-- The guided tour's pointer: a plain arrow, its tip at the point. -->
+<div class="sd-tour-pointer" #pointer aria-hidden="true">
+  <svg class="sd-tour-arrow" viewBox="0 0 24 36"><path d="M2 2v26.5l6.3-6.1 4.3 9.9 4.9-2.1-4.2-9.6h8.9Z" /></svg>
+  <span class="sd-tour-keys"></span>
 </div>

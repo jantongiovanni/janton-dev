@@ -15,6 +15,8 @@ import {
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DEMO_PRESETS, DEMO_URL, DemoPresetId, SHOTS } from '../startdesk-content';
+import { DemoTour, SdTour, TourPoint, TourState } from './sd-tour';
+import { JOE_TOUR } from './sd-tour-script';
 
 /** A still of a desk: the whole desk on phones, and on a computer a stand-in until the live desk first paints. */
 type Still = { key: number; id: DemoPresetId; shown: boolean };
@@ -62,6 +64,14 @@ const TOAST_MS = 4000;
 const TOAST_LINGER_MS = 1600;
 /** Most pretend tabs open at once; the oldest close to make room. */
 const MAX_SITE_TABS = 6;
+/** The desk the guided tour plays on. */
+const TOUR_PRESET: DemoPresetId = 'joe';
+/** How much of the demo window must be on screen for the tour to start by itself. */
+const TOUR_IN_VIEW = 0.6;
+/** Below this much on screen, the tour holds until the window is back. */
+const TOUR_OUT_OF_VIEW = 0.3;
+/** The beat between Joe's desktop showing and the tour starting by itself. */
+const TOUR_BEAT_MS = 1000;
 
 /**
  * The demo window: a browser the size of a 1080p screen whose first tabs are
@@ -70,6 +80,11 @@ const MAX_SITE_TABS = 6;
  * fades in once it has painted. A link the demo opens becomes a pretend tab
  * here instead of a real one. Phones only get the stills, which fade in the
  * same way.
+ *
+ * On Joe's desktop a guided tour plays (sd-tour.ts): a pointer works the
+ * live desk while the visitor watches, with Pause/Play and Restart in the
+ * top right. It starts once the window is mostly on screen, holds while it
+ * isn't, and hands over the moment the visitor clicks or presses a key.
  */
 @Component({
   selector: 'sd-browser',
@@ -87,6 +102,8 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
   @Output() choose = new EventEmitter<DemoPresetId>();
 
   @ViewChild('frame') private frameRef?: ElementRef<HTMLIFrameElement>;
+  @ViewChild('view', { static: true }) private viewRef!: ElementRef<HTMLElement>;
+  @ViewChild('pointer', { static: true }) private pointerRef!: ElementRef<HTMLElement>;
 
   readonly presets = DEMO_PRESETS;
   readonly frames = SHOTS.frames;
@@ -101,6 +118,7 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
   toast: Toast | null = null;
   /** The tab that just opened, or was asked for again, glows for a moment. */
   flashId = -1;
+  tourState: TourState = 'idle';
 
   private stillKey = 0;
   private loadSeq = 0;
@@ -108,29 +126,61 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
   private timers = new Set<number>();
   private toastTimer = 0;
 
+  private tour: SdTour | null = null;
+  /** The tour starts by itself once, unless the visitor asks for less motion or goes their own way first. */
+  private autoplay = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private beatTimer = 0;
+  private inView = false;
+  private outOfView = true;
+  private viewOrigin: TourPoint | null = null;
+  private observer?: IntersectionObserver;
+  /** A restart waits for its fresh desk to paint and fade in. */
+  private reloadWait: { load: string; done: () => void } | null = null;
+
   constructor(
     private zone: NgZone,
     private cdr: ChangeDetectorRef,
     private sanitizer: DomSanitizer,
+    private host: ElementRef<HTMLElement>,
   ) {}
 
   ngOnInit(): void {
     if (this.stills.length === 0) this.standIn();
-    this.zone.runOutsideAngular(() => window.addEventListener('message', this.onMessage));
+    this.zone.runOutsideAngular(() => {
+      window.addEventListener('message', this.onMessage);
+      const host = this.host.nativeElement;
+      host.addEventListener('pointerdown', this.onFramePress, true);
+      host.addEventListener('keydown', this.onFramePress, true);
+      document.addEventListener('visibilitychange', this.onVisibility);
+      this.observer = new IntersectionObserver(this.onIntersect, {
+        threshold: [0, TOUR_OUT_OF_VIEW, TOUR_IN_VIEW],
+      });
+      this.observer.observe(host);
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['preset'] && !changes['preset'].firstChange) {
+      // Another desk ends the tour; back on Joe's desktop, Play waits for a click.
+      this.endTour();
+      this.autoplay = false;
       this.site = null;
       this.openDesk(this.preset);
     }
     if (changes['live']) {
+      this.endTour();
       this.setLive(this.live);
     }
   }
 
   ngOnDestroy(): void {
+    this.endTour();
     window.removeEventListener('message', this.onMessage);
+    const host = this.host.nativeElement;
+    host.removeEventListener('pointerdown', this.onFramePress, true);
+    host.removeEventListener('keydown', this.onFramePress, true);
+    document.removeEventListener('visibilitychange', this.onVisibility);
+    this.observer?.disconnect();
     this.timers.forEach((timer) => clearTimeout(timer));
     clearTimeout(this.toastTimer);
   }
@@ -146,6 +196,11 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
 
   get demoHref(): string {
     return `${DEMO_URL}?preset=${this.preset}`;
+  }
+
+  /** The tour's controls show on Joe's live desktop once it's on show. */
+  get tourShown(): boolean {
+    return this.live && this.preset === TOUR_PRESET && (this.deskShown || this.tourState !== 'idle');
   }
 
   altFor(id: DemoPresetId): string {
@@ -190,6 +245,118 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
   releaseToast(): void {
     if (this.toast) this.hideToastAfter(TOAST_LINGER_MS);
   }
+
+  // ---------- The guided tour ----------
+
+  toggleTour(): void {
+    this.autoplay = false;
+    clearTimeout(this.beatTimer);
+    this.zone.runOutsideAngular(() => {
+      const tour = this.ensureTour();
+      if (tour.state === 'playing') tour.pause();
+      else tour.play();
+    });
+  }
+
+  restartTour(): void {
+    this.autoplay = false;
+    clearTimeout(this.beatTimer);
+    this.zone.runOutsideAngular(() => void this.ensureTour().restart());
+  }
+
+  private ensureTour(): SdTour {
+    if (this.tour) return this.tour;
+    this.tour = new SdTour(
+      {
+        pointer: this.pointerRef.nativeElement,
+        origin: () => (this.viewOrigin ??= {
+          x: this.viewRef.nativeElement.offsetLeft,
+          y: this.viewRef.nativeElement.offsetTop,
+        }),
+        demo: () => this.demoTour(),
+        changed: () => this.zone.run(() => (this.tourState = this.tour?.state ?? 'idle')),
+        reload: () => this.reloadDesk(),
+      },
+      JOE_TOUR,
+    );
+    return this.tour;
+  }
+
+  /** The live desk's tour helper, once the desk is on show. */
+  private demoTour(): DemoTour | null {
+    if (!this.deskShown) return null;
+    try {
+      const frameWindow = this.frameRef?.nativeElement.contentWindow as (Window & { startdeskTour?: DemoTour }) | null;
+      return frameWindow?.startdeskTour ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** A fresh Joe's desktop for a restart, with no pretend tabs: resolves once it has faded in. */
+  private reloadDesk(): Promise<void> {
+    return new Promise((done) => {
+      this.zone.run(() => {
+        this.strip = [];
+        this.site = null;
+        this.hideToast();
+        this.openDesk(TOUR_PRESET);
+        this.reloadWait = { load: String(this.loadSeq), done };
+      });
+    });
+  }
+
+  private endTour(): void {
+    clearTimeout(this.beatTimer);
+    this.reloadWait = null;
+    this.tour?.stop();
+  }
+
+  /** Starts the tour by itself, once: Joe's desktop on show and mostly on screen, and the visitor not yet at it. */
+  private maybeAutoplay(): void {
+    clearTimeout(this.beatTimer);
+    if (!this.autoplayReady()) return;
+    this.beatTimer = window.setTimeout(() => {
+      if (!this.autoplayReady()) return;
+      this.autoplay = false;
+      this.ensureTour().play();
+    }, TOUR_BEAT_MS);
+  }
+
+  private autoplayReady(): boolean {
+    const demo = this.demoTour();
+    return (
+      this.autoplay &&
+      this.live &&
+      this.preset === TOUR_PRESET &&
+      this.inView &&
+      !document.hidden &&
+      (this.tour?.state ?? 'idle') === 'idle' &&
+      !!demo &&
+      !demo.acted()
+    );
+  }
+
+  /** A click or key press in the frame around the demo (its tabs, toast or pretend page) hands it over too. */
+  private onFramePress = (event: Event) => {
+    if (!this.tour || this.tour.state === 'idle') return;
+    if ((event.target as Element | null)?.closest?.('.sd-tour-controls')) return;
+    this.tour.takeover();
+  };
+
+  private onIntersect = (entries: IntersectionObserverEntry[]) => {
+    const entry = entries[entries.length - 1];
+    const ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
+    this.inView = ratio >= TOUR_IN_VIEW - 0.001;
+    this.outOfView = ratio < TOUR_OUT_OF_VIEW;
+    this.tour?.hold('view', this.outOfView);
+    this.maybeAutoplay();
+  };
+
+  private onVisibility = () => {
+    this.tour?.hold('hidden', document.hidden);
+    this.maybeAutoplay();
+  };
 
   // ---------- Desks and stills ----------
 
@@ -345,6 +512,17 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
       const { preset, load } = data as { preset?: unknown; load?: unknown };
       if (preset !== this.preset || load !== String(this.loadSeq)) return;
       this.zone.run(() => this.revealDesk());
+      const wait = this.reloadWait;
+      if (wait?.load === load) {
+        this.reloadWait = null;
+        // Outside Angular, so the tour's frames don't run change detection.
+        const timer = window.setTimeout(() => {
+          this.timers.delete(timer);
+          wait.done();
+        }, DESK_FADE_MS);
+        this.timers.add(timer);
+      }
+      this.maybeAutoplay();
     } else if (data?.type === 'startdesk-demo:open') {
       const opened = this.readOpen(data);
       if (opened) this.zone.run(() => this.openTabs(opened.tabs, opened.groupName));
