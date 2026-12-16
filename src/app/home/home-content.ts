@@ -88,9 +88,8 @@ export const ROLES: Role[] = [
     title: 'Fullstack Engineer',
     team: 'Service Engine',
     now: true,
-    text: 'I joined BizzyCar’s first pod to build Service Engine, our campaigns that bring dealerships service work beyond recalls. I ship features end to end now: the API and its Lambdas, the web apps, and the design system they share.',
-    // TODO(joe): add the API's language and framework.
-    tags: ['Angular', 'Signals', 'TypeScript', 'AWS Lambda', 'Cypress', 'CodeRabbit', 'Cursor'],
+    text: 'I joined BizzyCar’s first pod to build Service Engine, our campaigns that bring dealerships service work beyond recalls. Now I work across the whole stack: the API and its Lambdas, the web apps, and the design system they share.',
+    tags: ['Angular', 'Signals', 'TypeScript', 'Ruby', 'AWS Lambda', 'Cypress', 'CodeRabbit', 'Cursor'],
   },
   {
     when: '2021 – 2026',
@@ -123,47 +122,6 @@ export const YEAR = {
 export const PR_SPLIT = [
   { period: 'Jan – Jun', role: 'Frontend', front: 69, back: 0 },
   { period: 'Jul – Dec', role: 'Service Engine pod', front: 50, back: 22 },
-];
-
-/** The June test coverage push on the main web app, in percent. */
-export const COVERAGE = [
-  { name: 'Statements', before: 80.57, after: 96.48 },
-  { name: 'Lines', before: 80.82, after: 96.58 },
-  { name: 'Functions', before: 80.88, after: 95.56 },
-  { name: 'Branches', before: 73.05, after: 86.06 },
-];
-
-/** The State Inspections & Emissions campaign, as the pieces Joe built. */
-export const CAMPAIGN_STEPS = [
-  'Campaign type',
-  'Op code config',
-  'CSV upload',
-  'Inbox pipeline',
-  'Dialer inbox',
-  'Tested end to end, staging to prod',
-];
-
-export const WORK_TILES = [
-  {
-    icon: 'blocks',
-    title: 'Hive Design System',
-    text: 'Button, icon button and stepper components, data table work and a sticky footer row, each documented on the system’s own site.',
-  },
-  {
-    icon: 'spark',
-    title: 'AI tooling champion',
-    text: 'Rolled out CodeRabbit across our web repos, wrote the best-practices doc our AI tools read, and built Angular refactor skills.',
-  },
-  {
-    icon: 'wrench',
-    title: 'Production fixes',
-    text: 'Rebuilt dealer discovery when outreach skipped stores, then recovered a failed production run by hand so it still launched on time.',
-  },
-  {
-    icon: 'pin',
-    title: 'Hack day: VIN-Point',
-    text: 'A map of every VIN near a dealership, color-coded by value, with clustering and filters. Demo-ready in one day.',
-  },
 ];
 
 export const ABOUT = [

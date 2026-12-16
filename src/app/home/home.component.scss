@@ -1044,10 +1044,6 @@ body:has(.jd) {
     color: var(--jd-faint);
   }
 
-  .jd-footer-place {
-    font-family: var(--jd-mono);
-  }
-
   @media (min-width: 768px) {
     .jd-footer {
       padding: 48px 40px 36px;
