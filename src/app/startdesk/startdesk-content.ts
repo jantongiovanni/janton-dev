@@ -1,6 +1,6 @@
 /**
  * Everything on janton.dev/startdesk that is likely to change before launch:
- * store links, demo presets and the copy lists. Headline copy lives in the
+ * store links, the demo's Desktops and the copy lists. Headline copy lives in the
  * templates next to its layout.
  */
 
@@ -50,27 +50,125 @@ export function installTarget(browser: Browser): InstallTarget {
 /**
  * The live demo: the real app, built from the winstart repo with
  * `npm run build:demo` and copied into src/assets/startdesk/demo/.
- * Each preset id must match one in winstart's src/demo/presets.ts.
  */
 export const DEMO_URL = 'assets/startdesk/demo/index.html';
 
 /**
- * The demo's desks. `tone` is the median color of the desk's still (its
- * Wallpaper at its brightness): the view shows it while a desk opens, the way
- * a fresh StartDesk new tab shows its backdrop color before the desk fades in.
+ * The demo's Desktops, in the order its number keys switch to them. Each id
+ * matches one in winstart's src/demo/presets.ts, which `?desktop=` opens on.
+ * `tone` is the median color of the Desktop's still (its Wallpaper at its
+ * brightness): the view shows it while a Desktop opens, the way a fresh
+ * StartDesk new tab shows its backdrop color before its Cards fade in.
  */
-export const DEMO_PRESETS = [
+export const DEMO_DESKTOPS = [
   { id: 'joe', name: "Joe's desktop", tone: '#0b0813' },
   { id: 'developer', name: 'Developer', tone: '#06120b' },
   { id: 'aesthetic', name: 'Aesthetic', tone: '#ae7683' },
   { id: 'student', name: 'Student', tone: '#516595' },
   { id: 'work', name: 'Work', tone: '#13181f' },
+  { id: 'weekend', name: 'Weekend', tone: '#140a05' },
 ] as const;
 
-export type DemoPresetId = (typeof DEMO_PRESETS)[number]['id'];
+export type DemoDesktopId = (typeof DEMO_DESKTOPS)[number]['id'];
+
+/** What a visitor can try in the demo. The ids are the demo's own (winstart's src/demo/tries.ts). */
+export type TryId =
+  | 'search'
+  | 'switch-desktop'
+  | 'open-tab-group'
+  | 'keep-tab'
+  | 'see-shortcuts'
+  | 'change-wallpaper'
+  | 'move-cards'
+  | 'make-folder'
+  | 'change-look'
+  | 'undo-delete';
+
+export type TryItem = {
+  id: TryId;
+  title: string;
+  how: string;
+  /** Its key, where it has one; `apple` is what a Mac calls it. */
+  key?: { label: string; apple?: string };
+};
+
+export type TryList = { title: string; items: TryItem[] };
+
+/** The lists on either side of the demo: ideas, in no set order. The demo says when one has been done. */
+export const TRY_LISTS: [TryList, TryList] = [
+  {
+    title: 'Get around',
+    items: [
+      {
+        id: 'search',
+        title: 'Find anything',
+        how: 'Every Desktop, plus your open tabs.',
+        key: { label: 'Space' },
+      },
+      {
+        id: 'switch-desktop',
+        title: 'Switch Desktops',
+        how: 'Hold it, pick one, let go. Or just press 1 to 6.',
+        key: { label: 'Alt', apple: '⌥' },
+      },
+      {
+        id: 'open-tab-group',
+        title: 'Open a tab group',
+        how: 'Click the Morning Folder, then Open Group.',
+      },
+      {
+        id: 'keep-tab',
+        title: 'Keep an open tab',
+        how: 'Drag one from Open Tabs to the desktop.',
+      },
+      {
+        id: 'see-shortcuts',
+        title: 'See every shortcut',
+        how: 'Nearly everything here has a key.',
+        key: { label: '?' },
+      },
+    ],
+  },
+  {
+    title: 'Make it yours',
+    items: [
+      {
+        id: 'change-wallpaper',
+        title: 'Change a wallpaper',
+        how: 'Every Desktop can have its own.',
+      },
+      {
+        id: 'move-cards',
+        title: 'Move a few Cards',
+        how: 'Drag a box around them, then drag them anywhere.',
+      },
+      {
+        id: 'make-folder',
+        title: 'Make a Folder',
+        how: 'Right-click an empty spot, then drop Cards in.',
+      },
+      {
+        id: 'change-look',
+        title: 'Change the look',
+        how: 'Light or dark, Classic or Modern Cards.',
+      },
+      {
+        id: 'undo-delete',
+        title: 'Undo a delete',
+        how: 'Bin a Card, then bring it back.',
+        key: { label: 'Ctrl Z', apple: '⌘Z' },
+      },
+    ],
+  },
+];
+
+/** Whether this is an Apple platform, whose keys go by other names. */
+export function isApplePlatform(platform: string): boolean {
+  return /Mac|iPhone|iPad/.test(platform);
+}
 
 /**
- * Stills of the demo presets, made from the demo build with Playwright.
+ * Stills of the demo's Desktops, made from the demo build with Playwright.
  * `frames` are exactly the demo window's view (1920x975, a 1080p screen less
  * the frame's tab strip and toolbar), so a still and the live demo line up;
  * the rest are 16:10.
@@ -82,15 +180,17 @@ export const SHOTS = {
     aesthetic: 'assets/startdesk/shots/frame-aesthetic.webp',
     student: 'assets/startdesk/shots/frame-student.webp',
     work: 'assets/startdesk/shots/frame-work.webp',
-  } satisfies Record<DemoPresetId, string>,
+    weekend: 'assets/startdesk/shots/frame-weekend.webp',
+  } satisfies Record<DemoDesktopId, string>,
   desk: 'assets/startdesk/shots/desk-joe-960.webp',
   thumbs: {
     joe: 'assets/startdesk/shots/thumb-joe.webp',
-    joe2: 'assets/startdesk/shots/thumb-joe-2.webp',
-    joe3: 'assets/startdesk/shots/thumb-joe-3.webp',
     developer: 'assets/startdesk/shots/thumb-developer.webp',
+    aesthetic: 'assets/startdesk/shots/thumb-aesthetic.webp',
     student: 'assets/startdesk/shots/thumb-student.webp',
-  },
+    work: 'assets/startdesk/shots/thumb-work.webp',
+    weekend: 'assets/startdesk/shots/thumb-weekend.webp',
+  } satisfies Record<DemoDesktopId, string>,
   looks: [
     { src: 'assets/startdesk/shots/desk-joe-960.webp', wallpaper: 'Topo dusk', mode: 'Dark' },
     { src: 'assets/startdesk/shots/look-blush-light.webp', wallpaper: 'Topo blush', mode: 'Light' },
@@ -104,7 +204,7 @@ export const ONBOARDING_STEPS = [
   'Add your first Card',
   'Move a Card',
   'Make a Folder',
-  'Change your backdrop',
+  'Change your background',
   'Make a second Desktop',
   'See every keyboard shortcut',
 ];
@@ -113,7 +213,7 @@ export const SMALL_FEATURES = [
   {
     icon: 'keyboard',
     title: 'Keyboard support',
-    text: 'Arrow keys, Enter, copy, paste, Undo. Press ? for the full list.',
+    text: 'Search, switch, select, copy, undo. Press ? for the full list.',
   },
   {
     icon: 'bin',
@@ -133,11 +233,11 @@ export const SMALL_FEATURES = [
 ];
 
 export const FREE_INCLUDES = [
-  { title: 'Nine Desktops', text: 'Name them, fill them, switch with the number keys.' },
+  { title: 'Nine Desktops', text: 'Name them, fill them, see them all in the switcher.' },
+  { title: 'Search', text: 'Every Desktop, your bookmarks and your open tabs.' },
   { title: 'Folders and tab groups', text: 'Folders that open as real, colored browser tab groups.' },
-  { title: 'Wallpapers and Slideshows', text: 'Any picture or picture link, or a rotating set.' },
+  { title: 'Wallpapers and Slideshows', text: 'One for each Desktop: a picture, a link or a rotating set.' },
   { title: '300,000+ icons', text: 'Open-source icons for every Card, or upload your own.' },
-  { title: 'Backup, Restore and Undo', text: 'A Recycle Bin and Undo for every change.' },
 ];
 
 export const FAQS = [

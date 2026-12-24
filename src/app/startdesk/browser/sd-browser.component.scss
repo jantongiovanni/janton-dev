@@ -1,13 +1,13 @@
 // The demo window: a browser frame the size of a 1080p screen (1920x1080,
 // scaled by .fit), so the app inside it, Settings and menus included, keeps a
-// real screen's proportions. Its first tabs are the demo's desks, with
-// pretend tabs for the pages it opens. Global but scoped under .sd, like the
-// page's other components.
+// real screen's proportions. Its first tab is StartDesk, with pretend tabs
+// for the pages it opens. Global but scoped under .sd, like the page's other
+// components.
 
 $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
 .sd {
-  // ---------- Demo window: a browser whose tabs are the demo's presets ----------
+  // ---------- Demo window: a browser with StartDesk in it ----------
 
   .sd-browser {
     display: flex;
@@ -18,8 +18,8 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     background: var(--sd-bg);
   }
 
-  // The frame's own controls are drawn a size up, so the desk tabs stay as
-  // easy to read as they were in a smaller frame. 55px + 50px leaves the view
+  // The frame's own controls are drawn a size up, so they stay easy to read
+  // when the frame is scaled down. 55px + 50px leaves the view
   // 1920x975.
   .sd-browser-bar,
   .sd-browser-toolbar {
@@ -212,6 +212,25 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   }
 
+  .sd-tb-reload {
+    display: grid;
+    place-items: center;
+    height: 28px;
+    border-radius: 6px;
+
+    &:disabled {
+      cursor: default;
+    }
+
+    &:not(:disabled):hover {
+      background: #ffffff0d;
+
+      .sd-tb-icon {
+        color: var(--sd-fg);
+      }
+    }
+  }
+
   .sd-omnibox {
     display: flex;
     flex: 1;
@@ -323,7 +342,7 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     background: #3f7f6b;
   }
 
-  // Shows the desk's tone while a desk opens. The desk (live or a still)
+  // Shows a Desktop's tone while it opens. The Desktop (live or a still)
   // leaves at once and fades in over 300ms, like a fresh StartDesk new tab.
   .sd-browser-view {
     position: relative;

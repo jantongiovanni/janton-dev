@@ -14,10 +14,10 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { DEMO_PRESETS, DEMO_URL, DemoPresetId, SHOTS } from '../startdesk-content';
+import { DEMO_DESKTOPS, DEMO_URL, DemoDesktopId, SHOTS, TRY_LISTS, TryId } from '../startdesk-content';
 
-/** A still of a desk: the whole desk on phones, and on a computer a stand-in until the live desk first paints. */
-type Still = { key: number; id: DemoPresetId; shown: boolean };
+/** A still of a Desktop: all there is on phones, and on a computer a stand-in until the live demo first paints. */
+type Still = { key: number; id: DemoDesktopId; shown: boolean };
 
 /** Chrome's tab group colors in dark mode, by the names the demo sends. */
 const GROUP_COLORS: Record<string, string> = {
@@ -46,13 +46,13 @@ type SiteTab = {
   group: TabGroup | null;
 };
 
-/** What sits in the tab strip after the desks: a group's label, or a tab. */
+/** What sits in the tab strip after StartDesk's own tab: a group's label, or a tab. */
 type StripItem = { key: string; group: TabGroup | null; tab: SiteTab | null };
 
 type Toast = { tab: SiteTab; title: string; text: string };
 
 /**
- * How long a desk takes to fade in: the same 300ms as a fresh StartDesk new
+ * How long a Desktop takes to fade in: the same 300ms as a fresh StartDesk new
  * tab (#desktop's startdesk-card-fadein in winstart's card.css). The CSS
  * transitions on the view's iframe and stills match it.
  */
@@ -62,14 +62,20 @@ const TOAST_MS = 4000;
 const TOAST_LINGER_MS = 1600;
 /** Most pretend tabs open at once; the oldest close to make room. */
 const MAX_SITE_TABS = 6;
+/** How much of the window must be on screen for the page to hand it StartDesk's keys. */
+const KEYS_VISIBLE_SHARE = 0.75;
+/** StartDesk's one-press keys: Search, the Desktop switcher, the shortcuts, and the Desktops. */
+const DEMO_KEYS = /^(?: |Alt|\?|[1-9])$/;
+
+const TRY_IDS: ReadonlySet<unknown> = new Set(TRY_LISTS.flatMap(({ items }) => items.map(({ id }) => id)));
 
 /**
- * The demo window: a browser the size of a 1080p screen whose first tabs are
- * the demo's desks. On a computer the view is the live app. Every desk opens
- * like a fresh new tab: the view shows the desk's tone at once, and the desk
- * fades in once it has painted. A link the demo opens becomes a pretend tab
- * here instead of a real one. Phones only get the stills, which fade in the
- * same way.
+ * The demo window: a browser the size of a 1080p screen whose first tab is
+ * StartDesk. On a computer the view is the live app, with all of the demo's
+ * Desktops in it. It opens like a fresh new tab: the view shows the Desktop's
+ * tone at once, and the Desktop fades in once it has painted. A link the demo
+ * opens becomes a pretend tab here instead of a real one. Phones only get a
+ * still of one Desktop at a time, which fades in the same way.
  */
 @Component({
   selector: 'sd-browser',
@@ -79,29 +85,31 @@ const MAX_SITE_TABS = 6;
   encapsulation: ViewEncapsulation.None,
 })
 export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
-  /** The desk to show; switching it opens the new desk like a fresh tab. */
-  @Input({ required: true }) preset!: DemoPresetId;
+  /** The Desktop whose still to show. The live demo starts on the first and switches its own. */
+  @Input({ required: true }) desktop!: DemoDesktopId;
   /** Whether to run the live demo (big screens with a mouse) or only show stills. */
   @Input() live = false;
-  /** A desk tab was picked. */
-  @Output() choose = new EventEmitter<DemoPresetId>();
+  /** The visitor did one of the things to try in the demo. */
+  @Output() tried = new EventEmitter<TryId>();
 
   @ViewChild('frame') private frameRef?: ElementRef<HTMLIFrameElement>;
 
-  readonly presets = DEMO_PRESETS;
   readonly frames = SHOTS.frames;
+  readonly demoHref = DEMO_URL;
 
   src: SafeResourceUrl | null = null;
-  /** Whether the live desk has painted and is on show. */
+  /** Whether the live demo has painted and is on show. */
   deskShown = false;
   stills: Still[] = [];
   strip: StripItem[] = [];
-  /** The pretend tab on show, or null for the desk. */
+  /** The pretend tab on show, or null for StartDesk. */
   site: SiteTab | null = null;
   toast: Toast | null = null;
   /** The tab that just opened, or was asked for again, glows for a moment. */
   flashId = -1;
 
+  /** Picked from the lists before the demo was ready; started once it is. */
+  private waitingTry: TryId | null = null;
   private stillKey = 0;
   private loadSeq = 0;
   private nextId = 1;
@@ -112,17 +120,20 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
     private zone: NgZone,
     private cdr: ChangeDetectorRef,
     private sanitizer: DomSanitizer,
+    private host: ElementRef<HTMLElement>,
   ) {}
 
   ngOnInit(): void {
     if (this.stills.length === 0) this.standIn();
-    this.zone.runOutsideAngular(() => window.addEventListener('message', this.onMessage));
+    this.zone.runOutsideAngular(() => {
+      window.addEventListener('message', this.onMessage);
+      window.addEventListener('keydown', this.onPageKey);
+    });
   }
 
   ngOnChanges(changes: SimpleChanges): void {
-    if (changes['preset'] && !changes['preset'].firstChange) {
-      this.site = null;
-      this.openDesk(this.preset);
+    if (changes['desktop'] && !changes['desktop'].firstChange && !this.live) {
+      this.stills = [{ key: ++this.stillKey, id: this.desktop, shown: false }];
     }
     if (changes['live']) {
       this.setLive(this.live);
@@ -131,36 +142,46 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
 
   ngOnDestroy(): void {
     window.removeEventListener('message', this.onMessage);
+    window.removeEventListener('keydown', this.onPageKey);
     this.timers.forEach((timer) => clearTimeout(timer));
     clearTimeout(this.toastTimer);
   }
 
-  get presetName(): string {
-    return this.presets.find((p) => p.id === this.preset)?.name ?? '';
-  }
-
-  /** The color the view shows while a desk opens. */
+  /** The color the view shows while a Desktop opens. */
   get tone(): string {
-    return this.presets.find((p) => p.id === this.preset)?.tone ?? '#0b0711';
+    return DEMO_DESKTOPS.find((d) => d.id === this.desktop)?.tone ?? '#0b0711';
   }
 
-  get demoHref(): string {
-    return `${DEMO_URL}?preset=${this.preset}`;
-  }
-
-  altFor(id: DemoPresetId): string {
-    const name = this.presets.find((p) => p.id === id)?.name ?? '';
+  altFor(id: DemoDesktopId): string {
+    const name = DEMO_DESKTOPS.find((d) => d.id === id)?.name ?? '';
     return `A StartDesk new tab, ${name}: Cards arranged around a topographic wallpaper.`;
-  }
-
-  /** A desk tab: the desk on show comes back to the front; another one opens. */
-  pickDesk(id: DemoPresetId): void {
-    this.site = null;
-    if (id !== this.preset) this.choose.emit(id);
   }
 
   showDesk(): void {
     this.site = null;
+  }
+
+  /** The reload button: nothing in the demo is saved, so it comes back as it was. */
+  reload(): void {
+    if (!this.live) return;
+    this.site = null;
+    this.deskShown = false;
+    this.stills = [];
+    this.navigate();
+  }
+
+  /** Has the demo start one of the things to try, as soon as it's ready to. */
+  startTry(id: TryId): void {
+    if (!this.live) return;
+    this.site = null;
+    this.hideToast();
+    if (!this.deskShown) {
+      this.waitingTry = id;
+      return;
+    }
+    // Before the demo hears: what it opens takes the focus from here on.
+    this.focusDemo();
+    this.post({ type: 'startdesk-demo:show', id });
   }
 
   showTab(tab: SiteTab): void {
@@ -191,7 +212,7 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
     if (this.toast) this.hideToastAfter(TOAST_LINGER_MS);
   }
 
-  // ---------- Desks and stills ----------
+  // ---------- The live demo and stills ----------
 
   /** A still has loaded (or failed): fade it in, if it isn't showing yet. */
   stillLoaded(still: Still): void {
@@ -201,42 +222,27 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
 
   private setLive(live: boolean): void {
     this.deskShown = false;
-    // A still of the desk shows at once; on a computer only until the live desk has painted.
+    // A still shows at once; on a computer only until the live demo has painted.
     this.standIn();
-    this.src = live ? this.sanitizer.bypassSecurityTrustResourceUrl(this.loadUrl(this.preset)) : null;
+    this.src = live ? this.sanitizer.bypassSecurityTrustResourceUrl(this.loadUrl()) : null;
   }
 
-  /** Shows a still of the current desk at once, keeping one that already shows it. */
+  /** Shows a still of the Desktop at once, keeping one that already shows it. */
   private standIn(): void {
     const current = this.stills[0];
-    if (current?.id === this.preset && current.shown) return;
-    this.stills = [{ key: ++this.stillKey, id: this.preset, shown: true }];
+    if (current?.id === this.desktop && current.shown) return;
+    this.stills = [{ key: ++this.stillKey, id: this.desktop, shown: true }];
   }
 
-  /**
-   * Opens a desk the way a new tab opens: the old desk goes at once, the view
-   * shows the new desk's tone, and the desk fades in once it has painted (a
-   * still fades in once it has loaded). No still stands in for it.
-   */
-  private openDesk(id: DemoPresetId): void {
-    this.deskShown = false;
-    if (this.live) {
-      this.stills = [];
-      this.navigate(id);
-    } else {
-      this.stills = [{ key: ++this.stillKey, id, shown: false }];
-    }
-  }
-
-  /** The demo's address for a desk, with a load count its ready message echoes. */
-  private loadUrl(id: DemoPresetId): string {
+  /** The demo's address, opened on the Desktop the still shows, with a load count its ready message echoes. */
+  private loadUrl(): string {
     this.loadSeq += 1;
-    return new URL(`${DEMO_URL}?preset=${id}&load=${this.loadSeq}`, document.baseURI).href;
+    return new URL(`${DEMO_URL}?desktop=${this.desktop}&load=${this.loadSeq}`, document.baseURI).href;
   }
 
-  /** Loads a desk in the frame without adding to the page's history. */
-  private navigate(id: DemoPresetId): void {
-    const url = this.loadUrl(id);
+  /** Loads the demo afresh without adding to the page's history. */
+  private navigate(): void {
+    const url = this.loadUrl();
     const frameWindow = this.frameRef?.nativeElement.contentWindow;
     try {
       if (frameWindow) {
@@ -249,14 +255,52 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
     this.src = this.sanitizer.bypassSecurityTrustResourceUrl(url);
   }
 
-  /** The live desk has painted: fade it in, then drop the still it covered. */
+  /** The live demo has painted: fade it in, then drop the still it covered. */
   private revealDesk(): void {
     this.deskShown = true;
+    if (this.waitingTry) {
+      const id = this.waitingTry;
+      this.waitingTry = null;
+      this.startTry(id);
+    }
     if (this.stills.length === 0) return;
     const covered = this.stillKey;
     this.later(() => {
       if (this.deskShown) this.stills = this.stills.filter((still) => still.key > covered);
     }, DESK_FADE_MS + 100);
+  }
+
+  // ---------- Keys ----------
+
+  /**
+   * StartDesk's keys work while the page has the focus too, once the demo is
+   * what the visitor is looking at: Space would otherwise scroll it away, and
+   * Alt go to the browser's menu.
+   */
+  private onPageKey = (event: KeyboardEvent) => {
+    if (!DEMO_KEYS.test(event.key) || event.defaultPrevented || event.repeat) return;
+    if (event.ctrlKey || event.metaKey || (event.shiftKey && event.key !== '?')) return;
+    if (!this.deskShown || this.site || !this.onScreen()) return;
+    const target = event.target instanceof Element ? event.target : null;
+    if (event.key === ' ' && target?.closest('a, button, [role="tab"]')) return;
+    event.preventDefault();
+    this.focusDemo();
+    this.post({ type: 'startdesk-demo:key', key: event.key });
+  };
+
+  private onScreen(): boolean {
+    const box = this.host.nativeElement.getBoundingClientRect();
+    const seen = Math.min(box.bottom, window.innerHeight) - Math.max(box.top, 0);
+    return box.height > 0 && seen / box.height >= KEYS_VISIBLE_SHARE;
+  }
+
+  private focusDemo(): void {
+    this.frameRef?.nativeElement.focus({ preventScroll: true });
+    this.frameRef?.nativeElement.contentWindow?.focus();
+  }
+
+  private post(message: { type: string; id?: TryId; key?: string }): void {
+    this.frameRef?.nativeElement.contentWindow?.postMessage(message, window.location.origin);
   }
 
   // ---------- Pretend tabs ----------
@@ -342,9 +386,11 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
     if (event.source !== this.frameRef?.nativeElement.contentWindow) return;
     const data = event.data as { type?: unknown } | null;
     if (data?.type === 'startdesk-demo:ready') {
-      const { preset, load } = data as { preset?: unknown; load?: unknown };
-      if (preset !== this.preset || load !== String(this.loadSeq)) return;
+      if ((data as { load?: unknown }).load !== String(this.loadSeq)) return;
       this.zone.run(() => this.revealDesk());
+    } else if (data?.type === 'startdesk-demo:did') {
+      const { id } = data as { id?: unknown };
+      if (TRY_IDS.has(id)) this.zone.run(() => this.tried.emit(id as TryId));
     } else if (data?.type === 'startdesk-demo:open') {
       const opened = this.readOpen(data);
       if (opened) this.zone.run(() => this.openTabs(opened.tabs, opened.groupName));

@@ -16,8 +16,17 @@ import { RouterLink } from '@angular/router';
 import { SdBrowserComponent } from './browser/sd-browser.component';
 import { SdClosingComponent } from './closing/sd-closing.component';
 import { SdFeaturesComponent } from './features/sd-features.component';
-import { DEMO_PRESETS, DemoPresetId, InstallTarget, detectBrowser, installTarget } from './startdesk-content';
+import {
+  DEMO_DESKTOPS,
+  DemoDesktopId,
+  InstallTarget,
+  TRY_LISTS,
+  TryId,
+  detectBrowser,
+  installTarget,
+} from './startdesk-content';
 import { TopoGlDirective } from './topo-gl.directive';
+import { SdTriesComponent } from './tries/sd-tries.component';
 
 const FONTS_HREF =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap';
@@ -25,8 +34,8 @@ const FONTS_HREF =
 /**
  * StartDesk landing page (janton.dev/startdesk), modeled on
  * aidesigner.ai/desktop: a sticky hero panel with a topographic shader, copy
- * that fades as the live demo window rises over it, then the feature grid,
- * pricing and a closing call to action.
+ * that fades as the live demo window rises over it with lists of things to
+ * try in it, then the feature grid, pricing and a closing call to action.
  *
  * Styles are global but scoped under `.sd` (ViewEncapsulation.None), so the
  * section components share one set of tokens and primitives.
@@ -34,7 +43,14 @@ const FONTS_HREF =
 @Component({
   selector: 'app-startdesk',
   standalone: true,
-  imports: [RouterLink, TopoGlDirective, SdBrowserComponent, SdFeaturesComponent, SdClosingComponent],
+  imports: [
+    RouterLink,
+    TopoGlDirective,
+    SdBrowserComponent,
+    SdTriesComponent,
+    SdFeaturesComponent,
+    SdClosingComponent,
+  ],
   templateUrl: './startdesk.component.html',
   styleUrl: './startdesk.component.scss',
   encapsulation: ViewEncapsulation.None,
@@ -44,15 +60,18 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild('demo') private demoRef?: ElementRef<HTMLElement>;
   @ViewChild('demoWindow') private demoWindowRef?: ElementRef<HTMLElement>;
   @ViewChild('header') private headerRef?: ElementRef<HTMLElement>;
+  @ViewChild(SdBrowserComponent) private browser?: SdBrowserComponent;
 
-  readonly presets = DEMO_PRESETS;
+  readonly desktops = DEMO_DESKTOPS;
   readonly year = new Date().getFullYear();
   install: InstallTarget = installTarget('chrome');
 
-  /** Which preset the demo window shows. */
-  preset: DemoPresetId = 'joe';
+  /** Which Desktop the demo window's still shows; the live demo switches its own. */
+  desktop: DemoDesktopId = 'joe';
   /** The live demo only loads where it is big enough to use. */
   demoLive = false;
+  /** What the visitor has tried in the demo so far. */
+  tried: ReadonlySet<TryId> = new Set();
   menuOpen = false;
 
   private frame = 0;
@@ -99,9 +118,19 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
     this.title.setTitle('janton.dev');
   }
 
-  /** Switches the demo window to a preset; each one is a fresh, unsaved copy. */
-  choosePreset(id: DemoPresetId): void {
-    this.preset = id;
+  get triedAll(): boolean {
+    return TRY_LISTS.every(({ items }) => items.every(({ id }) => this.tried.has(id)));
+  }
+
+  onTried(id: TryId): void {
+    this.tried = new Set([...this.tried, id]);
+  }
+
+  /** An item on the lists was picked: bring the demo to rest if it isn't, and start the item in it. */
+  startTry(id: TryId): void {
+    const box = this.demoWindowRef?.nativeElement.getBoundingClientRect();
+    if (box && (box.top < 0 || box.bottom > window.innerHeight)) this.scrollTo('try');
+    this.browser?.startTry(id);
   }
 
   scrollTo(id: string, event?: Event): void {
@@ -134,7 +163,8 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   /**
    * The nav turns into a floating island once the demo reaches it. While the
    * hero copy is sticky, it fades and lifts as the demo window rises over
-   * it, and the window grows from 92% to full size on its way to rest.
+   * it, and the window grows from 92% to full size on its way to rest, where
+   * the lists of things to try fade in around it.
    */
   private update(): void {
     const header = this.headerRef?.nativeElement;
@@ -150,6 +180,8 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
       copy.style.removeProperty('visibility');
       demoWindow.style.removeProperty('scale');
       demoWindow.style.removeProperty('will-change');
+      demo.style.removeProperty('--sd-tries-in');
+      demo.removeAttribute('data-tries-away');
       return;
     }
     const first = copy.firstElementChild as HTMLElement | null;
@@ -166,6 +198,9 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
     const grow = restAt > 0 ? clamp(window.scrollY / restAt) : 1;
     demoWindow.style.scale = String(0.92 + grow * (2 - grow) * 0.08);
     demoWindow.style.willChange = grow > 0 && grow < 1 ? 'scale' : '';
+    const triesIn = clamp((grow - 0.6) / 0.35);
+    demo.style.setProperty('--sd-tries-in', triesIn.toFixed(3));
+    demo.toggleAttribute('data-tries-away', triesIn < 0.5);
   }
 
   private loadFonts(): void {

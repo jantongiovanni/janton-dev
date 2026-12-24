@@ -1,0 +1,286 @@
+// The lists of things to try. Beside the demo where the window is wide enough
+// (the page's shell sizes the demo to leave them room), else as two rows
+// under it. Shown only where the demo runs live: big screens with a mouse.
+// Global but scoped under .sd, like the page's other components.
+
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+.sd {
+  sd-tries {
+    display: none;
+  }
+
+  .sd-try-list {
+    border-radius: 16px;
+    background: #111114d9;
+    box-shadow:
+      inset 0 0 0 1px #ffffff14,
+      0 24px 60px -30px #000;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+  }
+
+  .sd-try-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+
+    .label {
+      color: var(--sd-muted);
+    }
+  }
+
+  .sd-try-count {
+    font-family: var(--sd-mono);
+    font-size: 11px;
+    color: var(--sd-faint);
+  }
+
+  .sd-try {
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    align-items: center;
+    width: 100%;
+    text-align: left;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background: #ffffff0a;
+
+      .sd-try-check {
+        box-shadow: inset 0 0 0 1.5px var(--sd-accent-text);
+      }
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  .sd-try-check {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1.5px #ffffff38;
+    transition:
+      background-color 0.25s,
+      box-shadow 0.15s;
+
+    svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: #06210f;
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 20;
+      stroke-dashoffset: 20;
+    }
+  }
+
+  .sd-try-title {
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: var(--sd-fg);
+    transition: color 0.25s;
+  }
+
+  .sd-try-key {
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-family: var(--sd-mono);
+    font-size: 10.5px;
+    line-height: 1.3;
+    white-space: nowrap;
+    color: var(--sd-fg);
+    background: #26262b;
+    box-shadow:
+      inset 0 0 0 1px #ffffff1a,
+      0 1.5px #050506;
+  }
+
+  .sd-try-how {
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--sd-muted);
+  }
+
+  .sd-try.is-done {
+    .sd-try-check,
+    &:hover .sd-try-check {
+      background: #4cc584;
+      box-shadow: none;
+
+      svg {
+        stroke-dashoffset: 0;
+        transition: stroke-dashoffset 0.35s 0.12s ease-out;
+      }
+    }
+
+    .sd-try-title {
+      color: var(--sd-muted);
+    }
+
+    .sd-try-how {
+      color: var(--sd-faint);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sd-try.is-done .sd-try-check {
+      animation: sd-try-pop 0.4s $ease;
+    }
+  }
+
+  // Under the demo: a row for each list, titles and keys only.
+  @media (min-width: 768px) and (max-width: 1499.98px) and (pointer: fine) {
+    sd-tries {
+      position: absolute;
+      inset-inline: 0;
+      top: calc(100% + 14px);
+      display: grid;
+      gap: 8px;
+      width: 100%;
+      max-width: var(--sd-demo-w);
+      margin: 0 auto;
+    }
+
+    .sd-try-list {
+      display: flex;
+      align-items: center;
+      height: 38px;
+      padding: 0 4px 0 14px;
+      border-radius: 11px;
+
+      ul {
+        display: flex;
+        flex: 1;
+        justify-content: space-between;
+        min-width: 0;
+      }
+    }
+
+    .sd-try-head {
+      flex: none;
+      width: 104px;
+    }
+
+    .sd-try-count,
+    .sd-try-how {
+      display: none;
+    }
+
+    .sd-try {
+      grid-template-columns: 14px auto auto;
+      gap: 0 7px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 8px;
+      white-space: nowrap;
+    }
+
+    .sd-try-check {
+      width: 14px;
+      height: 14px;
+    }
+
+    .sd-try-title {
+      font-size: 12px;
+    }
+  }
+
+  // A narrow demo has room for the titles only.
+  @media (min-width: 768px) and (max-width: 1099.98px) and (pointer: fine) {
+    .sd-try-head,
+    .sd-try-key {
+      display: none;
+    }
+
+    .sd-try-list {
+      padding-left: 4px;
+    }
+
+    .sd-try {
+      gap: 0 5px;
+      padding: 0 6px;
+    }
+
+    .sd-try-title {
+      font-size: 11.5px;
+    }
+  }
+
+  // Beside the demo, level with its middle and as tall as each other.
+  @media (min-width: 1500px) and (pointer: fine) {
+    sd-tries {
+      position: absolute;
+      inset-inline: calc(50% - var(--sd-demo-w) / 2 - var(--sd-rail-gap) - var(--sd-rail-w));
+      top: 50%;
+      display: flex;
+      justify-content: space-between;
+      translate: 0 -50%;
+      pointer-events: none;
+    }
+
+    .sd-try-list {
+      width: var(--sd-rail-w);
+      padding: 8px;
+      pointer-events: auto;
+    }
+
+    .sd-try-head {
+      padding: 10px 10px 8px;
+    }
+
+    .sd-try {
+      gap: 3px 10px;
+      padding: 10px;
+      border-radius: 10px;
+    }
+
+    .sd-try-how {
+      grid-column: 2 / -1;
+      text-wrap: pretty;
+    }
+  }
+
+  @media (min-width: 2200px) and (pointer: fine) {
+    .sd-try-list {
+      padding: 12px;
+    }
+
+    .sd-try {
+      gap: 4px 12px;
+      padding: 13px 12px;
+    }
+
+    .sd-try-title {
+      font-size: 15px;
+    }
+
+    .sd-try-how {
+      font-size: 13.5px;
+    }
+
+    .sd-try-key {
+      font-size: 11.5px;
+    }
+  }
+}
+
+@keyframes sd-try-pop {
+  40% {
+    transform: scale(1.35);
+  }
+}
