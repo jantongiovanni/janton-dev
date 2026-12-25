@@ -67,7 +67,7 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   install: InstallTarget = installTarget('chrome');
 
   /** Which Desktop the demo window's still shows; the live demo switches its own. */
-  desktop: DemoDesktopId = 'joe';
+  desktop: DemoDesktopId = 'everyday';
   /** The live demo only loads where it is big enough to use. */
   demoLive = false;
   /** What the visitor has tried in the demo so far. */

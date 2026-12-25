@@ -61,7 +61,7 @@ export const DEMO_URL = 'assets/startdesk/demo/index.html';
  * StartDesk new tab shows its backdrop color before its Cards fade in.
  */
 export const DEMO_DESKTOPS = [
-  { id: 'joe', name: "Joe's desktop", tone: '#0b0813' },
+  { id: 'everyday', name: 'Everyday', tone: '#0b0813' },
   { id: 'developer', name: 'Developer', tone: '#06120b' },
   { id: 'aesthetic', name: 'Aesthetic', tone: '#14070e' },
   { id: 'student', name: 'Student', tone: '#040d12' },
@@ -177,16 +177,16 @@ export function isApplePlatform(platform: string): boolean {
  */
 export const SHOTS = {
   frames: {
-    joe: 'assets/startdesk/shots/frame-joe.webp',
+    everyday: 'assets/startdesk/shots/frame-everyday.webp',
     developer: 'assets/startdesk/shots/frame-developer.webp',
     aesthetic: 'assets/startdesk/shots/frame-aesthetic.webp',
     student: 'assets/startdesk/shots/frame-student.webp',
     work: 'assets/startdesk/shots/frame-work.webp',
     weekend: 'assets/startdesk/shots/frame-weekend.webp',
   } satisfies Record<DemoDesktopId, string>,
-  desk: 'assets/startdesk/shots/desk-joe-960.webp',
+  desk: 'assets/startdesk/shots/desk-everyday-960.webp',
   thumbs: {
-    joe: 'assets/startdesk/shots/thumb-joe.webp',
+    everyday: 'assets/startdesk/shots/thumb-everyday.webp',
     developer: 'assets/startdesk/shots/thumb-developer.webp',
     aesthetic: 'assets/startdesk/shots/thumb-aesthetic.webp',
     student: 'assets/startdesk/shots/thumb-student.webp',
@@ -194,7 +194,7 @@ export const SHOTS = {
     weekend: 'assets/startdesk/shots/thumb-weekend.webp',
   } satisfies Record<DemoDesktopId, string>,
   looks: [
-    { src: 'assets/startdesk/shots/desk-joe-960.webp', wallpaper: 'Topo dusk', mode: 'Dark' },
+    { src: 'assets/startdesk/shots/desk-everyday-960.webp', wallpaper: 'Topo dusk', mode: 'Dark' },
     { src: 'assets/startdesk/shots/look-rose-light.webp', wallpaper: 'Topo rose', mode: 'Light' },
     { src: 'assets/startdesk/shots/look-tide-light.webp', wallpaper: 'Topo tide', mode: 'Light' },
     { src: 'assets/startdesk/shots/look-terminal-dark.webp', wallpaper: 'Topo terminal', mode: 'Dark' },

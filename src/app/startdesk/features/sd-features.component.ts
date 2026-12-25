@@ -48,7 +48,7 @@ export class SdFeaturesComponent implements AfterViewInit, OnDestroy {
     { src: SHOTS.thumbs.student, name: 'Student', key: '4', wallpaper: 'Tide', x: 214, y: 96, r: 8, z: 1 },
     { src: SHOTS.thumbs.developer, name: 'Developer', key: '2', wallpaper: 'Terminal', x: -112, y: 48, r: -4, z: 2 },
     { src: SHOTS.thumbs.aesthetic, name: 'Aesthetic', key: '3', wallpaper: 'Rose', x: 112, y: 48, r: 4, z: 2 },
-    { src: SHOTS.thumbs.joe, name: "Joe's desktop", key: '1', wallpaper: 'Dusk', x: 0, y: 8, r: 0, z: 3, active: true },
+    { src: SHOTS.thumbs.everyday, name: 'Everyday', key: '1', wallpaper: 'Dusk', x: 0, y: 8, r: 0, z: 3, active: true },
   ];
 
   /** "Folders that open as tab groups": the Morning folder's Cards. */

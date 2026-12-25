@@ -16,7 +16,7 @@ describe('SdBrowserComponent', () => {
 
   beforeEach(() => {
     fixture = TestBed.createComponent(SdBrowserComponent);
-    fixture.componentRef.setInput('desktop', 'joe');
+    fixture.componentRef.setInput('desktop', 'everyday');
     fixture.componentRef.setInput('live', true);
     tried = [];
     fixture.componentInstance.tried.subscribe((id) => tried.push(id));
