@@ -5,7 +5,8 @@ import { TRY_LISTS, TryId, TryItem, TryList, isApplePlatform } from '../startdes
  * The lists of things to try, one on each side of the demo, or both under it
  * where there's no room beside it. They only suggest: the demo is the
  * visitor's to roam, and an item checks itself off when the demo says it has
- * been done. Picking one asks the demo to start it.
+ * been done. Picking one asks the demo to start it; the first one is ringed
+ * until the visitor has found that out, or has done something by themselves.
  */
 @Component({
   selector: 'sd-tries',
@@ -23,7 +24,19 @@ export class SdTriesComponent {
   readonly lists = TRY_LISTS;
   readonly total = TRY_LISTS.reduce((sum, { items }) => sum + items.length, 0);
 
+  private picked = false;
+
   private readonly apple = isApplePlatform(navigator.platform);
+
+  /** Whether to draw the visitor to the first item. */
+  get cued(): boolean {
+    return !this.picked && this.done.size === 0;
+  }
+
+  start(id: TryId): void {
+    this.picked = true;
+    this.pick.emit(id);
+  }
 
   keyOf({ key }: TryItem): string | null {
     return key ? ((this.apple && key.apple) || key.label) : null;

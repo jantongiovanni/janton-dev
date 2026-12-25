@@ -145,6 +145,10 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .sd-live-pill {
+    // Its pulsing dot paints after the view, or the browser would give all of
+    // the demo a layer of its own to keep it above the dot.
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: center;
     gap: 7px;

@@ -51,8 +51,8 @@ describe('SdBrowserComponent', () => {
     fixture.nativeElement.querySelectorAll('.sd-tab')[1].click();
     fixture.detectChanges();
     expect(fixture.componentInstance.site).not.toBeNull();
-    fixture.componentInstance.startTry('change-look');
+    fixture.componentInstance.startTry('change-icon');
     expect(fixture.componentInstance.site).toBeNull();
-    expect(posted).toHaveBeenCalledWith({ type: 'startdesk-demo:show', id: 'change-look' }, window.location.origin);
+    expect(posted).toHaveBeenCalledWith({ type: 'startdesk-demo:show', id: 'change-icon' }, window.location.origin);
   });
 });

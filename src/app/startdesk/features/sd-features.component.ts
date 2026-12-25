@@ -45,9 +45,9 @@ export class SdFeaturesComponent implements AfterViewInit, OnDestroy {
   /** "A wallpaper for every Desktop": the fan of Desktops, back to front. */
   readonly fan = [
     { src: SHOTS.thumbs.weekend, name: 'Weekend', key: '6', wallpaper: 'Ember', x: -214, y: 96, r: -8, z: 1 },
-    { src: SHOTS.thumbs.student, name: 'Student', key: '4', wallpaper: 'Sky', x: 214, y: 96, r: 8, z: 1 },
+    { src: SHOTS.thumbs.student, name: 'Student', key: '4', wallpaper: 'Tide', x: 214, y: 96, r: 8, z: 1 },
     { src: SHOTS.thumbs.developer, name: 'Developer', key: '2', wallpaper: 'Terminal', x: -112, y: 48, r: -4, z: 2 },
-    { src: SHOTS.thumbs.aesthetic, name: 'Aesthetic', key: '3', wallpaper: 'Blush', x: 112, y: 48, r: 4, z: 2 },
+    { src: SHOTS.thumbs.aesthetic, name: 'Aesthetic', key: '3', wallpaper: 'Rose', x: 112, y: 48, r: 4, z: 2 },
     { src: SHOTS.thumbs.joe, name: "Joe's desktop", key: '1', wallpaper: 'Dusk', x: 0, y: 8, r: 0, z: 3, active: true },
   ];
 

@@ -4,6 +4,10 @@
 // Global but scoped under .sd, like the page's other components.
 
 $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$ring:
+  0 0 0 1.5px #fff,
+  0 0 0 4.5px #4463ff,
+  0 0 24px 5px #4463ff8c;
 
 .sd {
   sd-tries {
@@ -137,9 +141,35 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   }
 
+  // The first item, until one has been picked: the same ring the demo puts
+  // around the Cards an item points at.
+  .sd-try.is-cued {
+    background: #4463ff24;
+    box-shadow: $ring;
+
+    .sd-try-check {
+      box-shadow: inset 0 0 0 1.5px #fff;
+    }
+  }
+
+  .sd-try-cue {
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.35;
+    white-space: nowrap;
+    color: #fff;
+    background: var(--sd-accent);
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .sd-try.is-done .sd-try-check {
       animation: sd-try-pop 0.4s $ease;
+    }
+
+    .sd-try.is-cued {
+      animation: sd-try-cue 2.4s ease-in-out infinite;
     }
   }
 
@@ -276,6 +306,16 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     .sd-try-key {
       font-size: 11.5px;
     }
+  }
+}
+
+@keyframes sd-try-cue {
+  50% {
+    transform: scale(1.025);
+    box-shadow:
+      0 0 0 1.5px #fff,
+      0 0 0 6px #4463ff,
+      0 0 38px 10px #4463ffb3;
   }
 }
 

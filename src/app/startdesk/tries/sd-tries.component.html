@@ -11,8 +11,9 @@
             type="button"
             class="sd-try"
             [class.is-done]="done.has(item.id)"
+            [class.is-cued]="cued && i === 0 && $first"
             [attr.title]="item.how"
-            (click)="pick.emit(item.id)"
+            (click)="start(item.id)"
           >
             <span class="sd-try-check" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" /></svg>
@@ -20,6 +21,8 @@
             <span class="sd-try-title">{{ item.title }}@if (done.has(item.id)) {<span class="sd-sr"> (done)</span>}</span>
             @if (keyOf(item); as key) {
               <kbd class="sd-try-key">{{ key }}</kbd>
+            } @else if (cued && i === 0 && $first) {
+              <span class="sd-try-cue" aria-hidden="true">Click to try</span>
             }
             <span class="sd-try-how">{{ item.how }}</span>
           </button>

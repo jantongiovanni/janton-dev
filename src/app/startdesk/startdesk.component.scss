@@ -253,8 +253,10 @@ body:has(.sd) {
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    // Not `both`: holding on to its last frame, the demo window would count as
+    // moving forever, and the browser may draw what moves less sharply.
     .reveal {
-      animation: sd-rise 0.8s $ease both;
+      animation: sd-rise 0.8s $ease backwards;
     }
 
     .pulse {

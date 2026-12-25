@@ -63,8 +63,8 @@ export const DEMO_URL = 'assets/startdesk/demo/index.html';
 export const DEMO_DESKTOPS = [
   { id: 'joe', name: "Joe's desktop", tone: '#0b0813' },
   { id: 'developer', name: 'Developer', tone: '#06120b' },
-  { id: 'aesthetic', name: 'Aesthetic', tone: '#ae7683' },
-  { id: 'student', name: 'Student', tone: '#516595' },
+  { id: 'aesthetic', name: 'Aesthetic', tone: '#14070e' },
+  { id: 'student', name: 'Student', tone: '#040d12' },
   { id: 'work', name: 'Work', tone: '#13181f' },
   { id: 'weekend', name: 'Weekend', tone: '#140a05' },
 ] as const;
@@ -73,16 +73,16 @@ export type DemoDesktopId = (typeof DEMO_DESKTOPS)[number]['id'];
 
 /** What a visitor can try in the demo. The ids are the demo's own (winstart's src/demo/tries.ts). */
 export type TryId =
-  | 'search'
-  | 'switch-desktop'
-  | 'open-tab-group'
-  | 'keep-tab'
-  | 'see-shortcuts'
-  | 'change-wallpaper'
+  | 'move-card'
   | 'move-cards'
   | 'make-folder'
-  | 'change-look'
-  | 'undo-delete';
+  | 'change-wallpaper'
+  | 'undo-delete'
+  | 'open-tab-group'
+  | 'change-icon'
+  | 'keep-tab'
+  | 'switch-desktop'
+  | 'search';
 
 export type TryItem = {
   id: TryId;
@@ -94,16 +94,59 @@ export type TryItem = {
 
 export type TryList = { title: string; items: TryItem[] };
 
-/** The lists on either side of the demo: ideas, in no set order. The demo says when one has been done. */
+/**
+ * The lists on either side of the demo: ideas, from the simplest to the more
+ * advanced, to do in any order. The demo says when one has been done.
+ */
 export const TRY_LISTS: [TryList, TryList] = [
   {
-    title: 'Get around',
+    title: 'Start here',
     items: [
       {
-        id: 'search',
-        title: 'Find anything',
-        how: 'Every Desktop, plus your open tabs.',
-        key: { label: 'Space' },
+        id: 'move-card',
+        title: 'Move a Card',
+        how: 'Drag one to any spot you like.',
+      },
+      {
+        id: 'move-cards',
+        title: 'Move a few at once',
+        how: 'Drag a box around them first.',
+      },
+      {
+        id: 'make-folder',
+        title: 'Make a Folder',
+        how: 'Right-click an empty spot, then drop Cards in.',
+      },
+      {
+        id: 'change-wallpaper',
+        title: 'Change a wallpaper',
+        how: 'Every Desktop can have its own.',
+      },
+      {
+        id: 'undo-delete',
+        title: 'Undo a delete',
+        how: 'Bin a Card, then bring it back.',
+        key: { label: 'Ctrl Z', apple: '⌘Z' },
+      },
+    ],
+  },
+  {
+    title: 'Go further',
+    items: [
+      {
+        id: 'open-tab-group',
+        title: 'Open a tab group',
+        how: 'Click the Morning Folder, then Open Group.',
+      },
+      {
+        id: 'change-icon',
+        title: 'Give a Card a new icon',
+        how: 'Search over 300,000, pick one, then Save.',
+      },
+      {
+        id: 'keep-tab',
+        title: 'Keep an open tab',
+        how: 'Drag one from Open Tabs to the desktop.',
       },
       {
         id: 'switch-desktop',
@@ -112,51 +155,10 @@ export const TRY_LISTS: [TryList, TryList] = [
         key: { label: 'Alt', apple: '⌥' },
       },
       {
-        id: 'open-tab-group',
-        title: 'Open a tab group',
-        how: 'Click the Morning Folder, then Open Group.',
-      },
-      {
-        id: 'keep-tab',
-        title: 'Keep an open tab',
-        how: 'Drag one from Open Tabs to the desktop.',
-      },
-      {
-        id: 'see-shortcuts',
-        title: 'See every shortcut',
-        how: 'Nearly everything here has a key.',
-        key: { label: '?' },
-      },
-    ],
-  },
-  {
-    title: 'Make it yours',
-    items: [
-      {
-        id: 'change-wallpaper',
-        title: 'Change a wallpaper',
-        how: 'Every Desktop can have its own.',
-      },
-      {
-        id: 'move-cards',
-        title: 'Move a few Cards',
-        how: 'Drag a box around them, then drag them anywhere.',
-      },
-      {
-        id: 'make-folder',
-        title: 'Make a Folder',
-        how: 'Right-click an empty spot, then drop Cards in.',
-      },
-      {
-        id: 'change-look',
-        title: 'Change the look',
-        how: 'Light or dark, Classic or Modern Cards.',
-      },
-      {
-        id: 'undo-delete',
-        title: 'Undo a delete',
-        how: 'Bin a Card, then bring it back.',
-        key: { label: 'Ctrl Z', apple: '⌘Z' },
+        id: 'search',
+        title: 'Find anything',
+        how: 'Every Desktop, plus your open tabs.',
+        key: { label: 'Space' },
       },
     ],
   },
@@ -193,8 +195,8 @@ export const SHOTS = {
   } satisfies Record<DemoDesktopId, string>,
   looks: [
     { src: 'assets/startdesk/shots/desk-joe-960.webp', wallpaper: 'Topo dusk', mode: 'Dark' },
-    { src: 'assets/startdesk/shots/look-blush-light.webp', wallpaper: 'Topo blush', mode: 'Light' },
-    { src: 'assets/startdesk/shots/look-sky-light.webp', wallpaper: 'Topo sky', mode: 'Light' },
+    { src: 'assets/startdesk/shots/look-rose-light.webp', wallpaper: 'Topo rose', mode: 'Light' },
+    { src: 'assets/startdesk/shots/look-tide-light.webp', wallpaper: 'Topo tide', mode: 'Light' },
     { src: 'assets/startdesk/shots/look-terminal-dark.webp', wallpaper: 'Topo terminal', mode: 'Dark' },
   ],
 };
