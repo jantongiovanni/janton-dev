@@ -1,19 +1,10 @@
 <div class="sd-browser-bar">
   <div class="sd-lights" aria-hidden="true"><span></span><span></span><span></span></div>
   <div class="sd-tabs" role="tablist" aria-label="Demo tabs">
-    @for (p of presets; track p.id) {
-      <button
-        type="button"
-        role="tab"
-        class="sd-tab"
-        [class.is-active]="p.id === preset && !site"
-        [attr.aria-selected]="p.id === preset && !site"
-        (click)="pickDesk(p.id)"
-      >
-        <svg class="sd-tab-icon" aria-hidden="true"><use href="#sd-mark" /></svg>
-        <span>{{ p.name }}</span>
-      </button>
-    }
+    <button type="button" role="tab" class="sd-tab" [class.is-active]="!site" [attr.aria-selected]="!site" (click)="showDesk()">
+      <svg class="sd-tab-icon" aria-hidden="true"><use href="#sd-mark" /></svg>
+      <span>StartDesk</span>
+    </button>
     @for (item of strip; track item.key) {
       @if (item.group; as group) {
         <span class="sd-tab-group" [style.--sd-group]="group.color">{{ group.name }}</span>
@@ -56,7 +47,9 @@
 <div class="sd-browser-toolbar">
   <svg class="sd-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
   <svg class="sd-tb-icon is-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
-  <svg class="sd-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
+  <button type="button" class="sd-tb-reload" [disabled]="!live" title="Start over with a fresh demo" aria-label="Start over with a fresh demo" (click)="reload()">
+    <svg class="sd-tb-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5v4h-4" /></svg>
+  </button>
   <div class="sd-omnibox" aria-hidden="true">
     @if (site) {
       <svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2" /><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>
@@ -107,7 +100,7 @@
         }
         <p class="sd-site-note">This is where {{ site.host }} would load. In the demo, Cards open as tabs up here, so you can keep exploring.</p>
         <div class="sd-site-actions">
-          <button type="button" class="sd-site-back" (click)="showDesk()">Back to {{ presetName }}</button>
+          <button type="button" class="sd-site-back" (click)="showDesk()">Back to StartDesk</button>
           <a class="sd-site-visit" [href]="site.url" target="_blank" rel="noopener">Visit {{ site.host }}</a>
         </div>
       </div>
