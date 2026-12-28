@@ -92,21 +92,28 @@
       <section class="sd-stage-demo" id="try" #demo aria-label="Live demo">
         <div class="reveal sd-demo-window" #demoWindow style="animation-delay: 200ms">
           <div class="fit fit-1920 app-shadow sd-demo-fit">
-            <sd-browser class="fit-in sd-browser" [preset]="preset" [live]="demoLive" (choose)="choosePreset($event)" />
+            <sd-browser class="fit-in sd-browser" [desktop]="desktop" [live]="demoLive" (tried)="onTried($event)" />
           </div>
         </div>
+        <sd-tries [done]="tried" (pick)="startTry($event)" />
       </section>
     </div>
 
     <div class="sd-demo-after">
-      @if (demoLive) {
-        <p><span class="label">Try it</span> This is the real StartDesk. Drag Cards around, right-click, open Settings, or click a Card to open it as a tab up top. Nothing you change is saved.</p>
+      @if (!demoLive) {
+        <p><span class="label">Live demo</span> The demo runs on a computer. Open this page on one to try every Desktop.</p>
+      } @else if (triedAll) {
+        <p><span class="label">All done</span> That’s everything on the lists. The one you install keeps what you change.</p>
+        <a class="key key-blue key-sm" [href]="install.href">
+          <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>
+          Add to {{ install.name }}
+        </a>
       } @else {
-        <p><span class="label">Live demo</span> The demo runs on a computer. Open this page on one to try every desktop.</p>
+        <p><span class="label">Try it</span> This is the real StartDesk, so go wherever you like. Pick anything on the lists to jump to it. Nothing you change is saved.</p>
       }
       <div class="sd-demo-chips">
-        @for (p of presets; track p.id) {
-          <button type="button" class="sd-chip" [class.is-active]="p.id === preset" (click)="choosePreset(p.id)">{{ p.name }}</button>
+        @for (d of desktops; track d.id) {
+          <button type="button" class="sd-chip" [class.is-active]="d.id === desktop" (click)="desktop = d.id">{{ d.name }}</button>
         }
       </div>
     </div>

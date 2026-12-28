@@ -1,0 +1,20 @@
+<div class="sd-panel-card sd-search" aria-hidden="true">
+  <div class="sd-search-field">
+    <svg class="sd-glyph" viewBox="0 0 24 24"><path [attr.d]="glyphs['search']" /></svg>
+    <span class="sd-search-typed">plan</span><i class="sd-search-caret"></i>
+    <kbd>Esc</kbd>
+  </div>
+  @for (r of found; track r.where; let i = $index) {
+    <div class="sd-search-group" [style.--i]="i">
+      <p>{{ r.where }}</p>
+      <div class="sd-search-row" [class.is-picked]="i === 0">
+        <span class="sd-mini-icon" [style.background]="r.color"><svg class="sd-glyph" viewBox="0 0 24 24"><path [attr.d]="glyphs[r.glyph]" /></svg></span>
+        <span class="sd-search-name">{{ r.before }}<mark>{{ r.match }}</mark>{{ r.after }}</span>
+        <span class="sd-search-url">{{ r.url }}</span>
+        @if (i === 0) {
+          <kbd>↵</kbd>
+        }
+      </div>
+    </div>
+  }
+</div>
