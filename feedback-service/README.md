@@ -19,7 +19,7 @@ Receives messages from the Feedback page in StartDesk's Settings and emails them
 
 ## Limits
 
-10 messages an hour from one address and 90 a day in all, which keeps a flood under the 100 a day that Resend's free plan sends. They are kept in memory, so a restart clears them.
+10 messages an hour from one address and 90 a day in all, which keeps a flood under the 100 a day that Resend's free plan sends. They are kept in memory, so a restart clears them, and an address is forgotten after its hour. The privacy policy (`src/app/startdesk/privacy/`) says so: change both together.
 
 ## Run it here
 

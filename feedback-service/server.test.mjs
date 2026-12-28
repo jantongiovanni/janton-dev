@@ -100,6 +100,19 @@ test('limits each sender by the hour and everyone by the day', () => {
   assert.equal(allow('b'), true);
 });
 
+test('forgets an address after an hour, with no other message to prompt it', (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  const allow = createLimiter({ perSender: 2, perDay: 4 });
+  allow('a');
+  t.mock.timers.tick(30 * 60 * 1000);
+  allow('b');
+  assert.deepEqual(allow.remembered(), ['a', 'b']);
+  t.mock.timers.tick(30 * 60 * 1000);
+  assert.deepEqual(allow.remembered(), ['b']);
+  t.mock.timers.tick(30 * 60 * 1000);
+  assert.deepEqual(allow.remembered(), []);
+});
+
 test('hands the email to Resend with the key', async (t) => {
   t.mock.method(console, 'error', () => {});
   const calls = [];

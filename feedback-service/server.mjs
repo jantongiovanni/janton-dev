@@ -52,13 +52,13 @@ export function feedbackEmail({ kind, message, email, about }, { from, to }) {
 
 /**
  * Lets `perSender` messages an hour through from one address, and `perDay` in
- * all, so a flood stays under what the email account may send. Kept in memory:
- * a restart forgets it.
+ * all, so a flood stays under what the email account may send. Kept in memory,
+ * and an address for that hour only, as the privacy policy promises.
  */
 export function createLimiter({ perSender, perDay, now = Date.now }) {
   const senders = new Map();
   let all = [];
-  return (sender) => {
+  const forgetOld = () => {
     const time = now();
     all = all.filter((at) => time - at < 24 * HOUR_MS);
     for (const [key, times] of senders) {
@@ -66,12 +66,18 @@ export function createLimiter({ perSender, perDay, now = Date.now }) {
       if (recent.length > 0) senders.set(key, recent);
       else senders.delete(key);
     }
+  };
+  const allow = (sender) => {
+    forgetOld();
+    const time = now();
     const mine = senders.get(sender) ?? [];
     if (mine.length >= perSender || all.length >= perDay) return false;
     senders.set(sender, [...mine, time]);
     all.push(time);
+    setTimeout(forgetOld, HOUR_MS).unref();
     return true;
   };
+  return Object.assign(allow, { remembered: () => [...senders.keys()] });
 }
 
 /** Hands an email to Resend; true once Resend has taken it. */
