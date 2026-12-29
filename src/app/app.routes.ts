@@ -7,5 +7,10 @@ export const routes: Routes = [
     path: 'startdesk',
     loadComponent: () => import('./startdesk/startdesk.component').then((m) => m.StartdeskComponent),
   },
+  {
+    path: 'startdesk/privacy',
+    loadComponent: () =>
+      import('./startdesk/privacy/sd-privacy.component').then((m) => m.SdPrivacyComponent),
+  },
   { path: '**', redirectTo: '' },
 ];

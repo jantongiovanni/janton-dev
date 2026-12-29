@@ -1,0 +1,179 @@
+// The Search panel finding "plan" as it is typed. Global but scoped under .sd,
+// like the page's other components. The loop only runs while its cell is on
+// screen (see .sd-anim in sd-features).
+
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$loop: 9s;
+
+.sd {
+  sd-search-visual {
+    display: block;
+  }
+
+  .sd-search {
+    max-width: 420px;
+    margin: 32px auto 0;
+    padding-bottom: 8px;
+
+    kbd {
+      display: inline-grid;
+      flex: none;
+      place-items: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-family: var(--sd-mono);
+      font-size: 9.5px;
+      line-height: 1;
+      color: var(--sd-muted);
+      background: #26262b;
+      box-shadow: inset 0 0 0 1px #ffffff1a;
+    }
+  }
+
+  .sd-search-field {
+    display: flex;
+    align-items: center;
+    height: 44px;
+    margin-bottom: 6px;
+    padding: 0 12px;
+    font-size: 14px;
+    border-bottom: 1px solid #ffffff12;
+
+    .sd-glyph {
+      margin-right: 10px;
+      color: var(--sd-muted);
+    }
+
+    kbd {
+      margin-left: auto;
+    }
+  }
+
+  .sd-search-typed {
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .sd-search-caret {
+    width: 1.5px;
+    height: 17px;
+    margin-left: 1px;
+    background: var(--sd-accent-text);
+  }
+
+  .sd-search-group {
+    padding: 0 6px;
+
+    > p {
+      padding: 6px 8px 4px;
+      font-size: 10.5px;
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--sd-faint);
+    }
+  }
+
+  .sd-search-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    &.is-picked {
+      background: #4463ff2e;
+      box-shadow: inset 0 0 0 1px #4463ff80;
+    }
+
+    mark {
+      border-radius: 2px;
+      color: #fff;
+      background: #4463ff73;
+    }
+  }
+
+  .sd-search-url {
+    flex: 1;
+    overflow: hidden;
+    font-size: 11.5px;
+    font-weight: 400;
+    text-overflow: ellipsis;
+    color: var(--sd-faint);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sd-search-typed {
+      animation: sd-search-type $loop steps(1) infinite;
+    }
+
+    .sd-search-caret {
+      animation: sd-search-blink 1s steps(1) infinite;
+    }
+
+    .sd-search-group {
+      animation: sd-search-find $loop $ease infinite;
+      animation-delay: calc(var(--i) * 0.07s);
+    }
+  }
+}
+
+// Search: "plan" goes in a letter at a time, and the results come in under it.
+@keyframes sd-search-type {
+  0% {
+    max-width: 0;
+  }
+
+  8% {
+    max-width: 0.61em;
+  }
+
+  11% {
+    max-width: 0.87em;
+  }
+
+  14% {
+    max-width: 1.43em;
+  }
+
+  17%,
+  95% {
+    max-width: 4em;
+  }
+
+  96%,
+  100% {
+    max-width: 0;
+  }
+}
+
+@keyframes sd-search-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes sd-search-find {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  16%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+
+  95%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}

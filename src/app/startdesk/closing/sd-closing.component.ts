@@ -8,7 +8,7 @@ import {
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { FAQS, FREE_INCLUDES, InstallTarget, ONBOARDING_STEPS, installTarget } from '../startdesk-content';
+import { FAQS, FREE_INCLUDES, InstallTarget, ONBOARDING_STEPS, SUPPORTER_PERKS, installTarget } from '../startdesk-content';
 import { TopoGlDirective } from '../topo-gl.directive';
 
 /** The page's closing run: onboarding, pricing, questions and the final call to action. */
@@ -27,6 +27,7 @@ export class SdClosingComponent implements AfterViewInit, OnDestroy {
   /** How many Welcome steps the mock shows as done. */
   readonly done = 4;
   readonly includes = FREE_INCLUDES;
+  readonly perks = SUPPORTER_PERKS;
   readonly faqs = FAQS;
   /** Each odometer wheel's strip, 0 to 9 and round to 0 again. */
   readonly digits = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0];

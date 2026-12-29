@@ -31,17 +31,17 @@ export type Project = {
 /** The project in the window that rises over the hero. */
 export const FEATURED = {
   name: 'StartDesk',
-  text: 'A browser extension that turns every new tab into a desktop you arrange yourself: your links as Cards on a grid, Folders that open as tab groups, nine Desktops and your own wallpaper.',
+  text: 'A browser extension that turns every new tab into a desktop you arrange yourself: your links as shortcuts on a grid, Folders that open as tab groups, multiple Desktops and your own wallpaper.',
   tags: ['Browser extension', 'TypeScript', 'Chrome', 'Edge', 'Firefox'],
   /** One of the StartDesk page's demo stills, 1920x975. */
-  still: 'assets/startdesk/shots/frame-joe.webp',
+  still: 'assets/startdesk/shots/frame-everyday.webp',
 };
 
 export const PROJECTS: Project[] = [
   {
     id: 'topomap',
     name: 'TopoMap',
-    text: 'The web’s only vanilla JavaScript canvas implementation of the popular topographic map view. Perlin noise in, contour lines out, every frame.',
+    text: 'An animated topographic map, drawn on a canvas in vanilla JavaScript. Perlin noise in, contour lines out, every frame.',
     tags: ['Canvas', 'TypeScript', 'Perlin noise', 'Marching squares'],
     links: [{ label: 'Live demo', href: 'https://codepen.io/josev1207/pen/ZEdEmgQ', icon: 'codepen' }],
   },
@@ -89,7 +89,7 @@ export const ROLES: Role[] = [
     team: 'Service Engine',
     now: true,
     text: 'I joined BizzyCar’s first pod to build Service Engine, our campaigns that bring dealerships service work beyond recalls. Now I work across the whole stack: the API and its Lambdas, the web apps, and the design system they share.',
-    tags: ['Angular', 'Signals', 'TypeScript', 'Ruby', 'AWS Lambda', 'Cypress', 'CodeRabbit', 'Cursor'],
+    tags: ['Angular', 'Signals', 'TypeScript', 'Ruby', 'AWS Lambda', 'Cypress', 'CodeRabbit', 'Cursor', 'Claude', 'Lovable'],
   },
   {
     when: '2021 – 2026',
@@ -131,7 +131,7 @@ export const ABOUT = [
   },
   {
     title: 'Life',
-    text: 'I’m a husband, a dad since March 2025 👶, and we have two cats, Honey and Clover. We’re in Seattle and get outside as much as we can: camping, hiking, paddle boarding and exploring the PNW.',
+    text: 'I’m a husband, a dad since March 2025 👶, and we have two cats, Honey and Clover. We’re near Seattle and get outside as much as we can: camping, hiking, paddle boarding and exploring the PNW.',
   },
   {
     title: 'Now',

@@ -29,6 +29,10 @@ body:has(.sd) {
   --sd-demo-top: 0px;
   --sd-demo-overlap: calc(var(--sd-demo-h) / 2);
   --sd-gutter: 8px;
+  // Room for the lists of things to try: on each side of the demo window, and
+  // under it. The lists' own styles say which of the two they use.
+  --sd-demo-side: 24px;
+  --sd-tries-h: 0px;
 
   position: relative;
   min-height: 100vh;
@@ -249,8 +253,10 @@ body:has(.sd) {
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    // Not `both`: holding on to its last frame, the demo window would count as
+    // moving forever, and the browser may draw what moves less sharply.
     .reveal {
-      animation: sd-rise 0.8s $ease both;
+      animation: sd-rise 0.8s $ease backwards;
     }
 
     .pulse {
@@ -465,7 +471,7 @@ body:has(.sd) {
 
   .sd-stage-back {
     position: absolute;
-    inset: 0 0 calc(var(--sd-demo-h) - var(--sd-demo-overlap));
+    inset: 0 0 calc(var(--sd-demo-h) + var(--sd-tries-h) - var(--sd-demo-overlap));
     padding: var(--sd-gutter);
   }
 
@@ -552,6 +558,26 @@ body:has(.sd) {
   .sd-stage-demo {
     position: relative;
     z-index: 10;
+    margin-bottom: var(--sd-tries-h);
+    scroll-margin-top: 76px;
+  }
+
+  // The lists wait for the demo window to come to rest; --sd-tries-in goes
+  // from 0 to 1 on its way there (see update() in the component).
+  sd-tries {
+    opacity: var(--sd-tries-in, 1);
+
+    .is-left {
+      transform: translateX(calc((1 - var(--sd-tries-in, 1)) * 18px));
+    }
+
+    .is-right {
+      transform: translateX(calc((1 - var(--sd-tries-in, 1)) * -18px));
+    }
+  }
+
+  [data-tries-away] .sd-try-list {
+    pointer-events: none;
   }
 
   .sd-demo-window {
@@ -568,9 +594,24 @@ body:has(.sd) {
     border-radius: 8px;
   }
 
+  @media (min-width: 768px) and (pointer: fine) {
+    & {
+      --sd-tries-h: 98px;
+    }
+  }
+
+  @media (min-width: 1500px) and (pointer: fine) {
+    & {
+      --sd-tries-h: 0px;
+      --sd-rail-w: clamp(212px, 12.6vw, 312px);
+      --sd-rail-gap: clamp(18px, 1.7vw, 44px);
+      --sd-demo-side: calc(var(--sd-rail-w) + var(--sd-rail-gap) + 24px);
+    }
+  }
+
   @media (min-width: 768px) {
     & {
-      --sd-demo-w: min(1360px, 100vw - 48px);
+      --sd-demo-w: min(1360px, 100vw - 2 * var(--sd-demo-side));
       --sd-demo-h: calc(var(--sd-demo-w) * 0.5625);
       --sd-demo-top: 730px;
       --sd-demo-overlap: 220px;
@@ -632,7 +673,7 @@ body:has(.sd) {
   // rises over them and settles in the middle of the screen.
   @media (prefers-reduced-motion: no-preference) and (min-height: 640px) {
     & {
-      --sd-demo-rest: calc((100lvh + 60px - var(--sd-gutter) - var(--sd-demo-h)) / 2);
+      --sd-demo-rest: calc((100lvh + 60px - var(--sd-gutter) - var(--sd-demo-h) - var(--sd-tries-h)) / 2);
     }
 
     .sd-stage-back {
@@ -663,7 +704,7 @@ body:has(.sd) {
 
   @media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 768px) {
     & {
-      --sd-demo-w: min(1680px, 100vw - 48px, (100lvh - 96px) * 16 / 9);
+      --sd-demo-w: min(1680px, 100vw - 2 * var(--sd-demo-side), (100lvh - 96px - var(--sd-tries-h)) * 16 / 9);
     }
   }
 
