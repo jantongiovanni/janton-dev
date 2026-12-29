@@ -208,7 +208,7 @@ export const ONBOARDING_STEPS = [
   'Make a Folder',
   'Change your background',
   'Make a second Desktop',
-  'See every keyboard shortcut',
+  'Search for anything',
 ];
 
 export const SMALL_FEATURES = [
