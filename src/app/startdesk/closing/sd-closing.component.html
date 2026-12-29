@@ -1,7 +1,7 @@
 <section class="sd-onboard" aria-labelledby="sd-onboard-title">
   <div class="sd-section-head">
     <h2 id="sd-onboard-title">You’ll know it in two minutes.</h2>
-    <p>A welcome checklist ticks itself off as you go, and what’s new arrives in your Inbox, never as a pop-up.</p>
+    <p>A welcome checklist ticks itself off as you go.</p>
   </div>
   <div class="sd-welcome-wrap sd-once">
     <div class="sd-welcome">
@@ -38,7 +38,7 @@
 <section class="sd-pricing" id="pricing" aria-labelledby="sd-pricing-title">
   <div class="sd-section-head">
     <h2 id="sd-pricing-title">Pricing</h2>
-    <p>StartDesk is free. If it earns a spot in your day, a supporter license is coming.</p>
+    <p>StartDesk is free. If it earns a spot in your day, the Supporter Pack adds a few cosmetic-only extras.</p>
   </div>
   <div class="sd-pricing-body">
     <div class="sd-ticket sd-once">
@@ -46,7 +46,7 @@
       <span class="sd-cut sd-cut-bottom"></span>
       <span class="sd-tear"></span>
       <div class="sd-ticket-main">
-        <p class="sd-ticket-kicker">StartDesk · every feature</p>
+        <p class="sd-ticket-kicker">StartDesk · free to use</p>
         <div class="sd-price">
           <span class="sd-sr">Free, 0 dollars</span>
           <span class="sd-price-cur" aria-hidden="true">$</span>
@@ -113,6 +113,22 @@
   </div>
 </section>
 
+<section class="sd-support" aria-labelledby="sd-support-title">
+  <div class="sd-section-head">
+    <h2 id="sd-support-title">Become a StartDesk supporter</h2>
+    <p>The Supporter Pack is $6, once, and helps me keep building StartDesk.</p>
+  </div>
+  <ul class="seams sd-support-grid">
+    @for (perk of perks; track perk.title) {
+      <li>
+        <h3>{{ perk.title }}</h3>
+        <p>{{ perk.text }}</p>
+      </li>
+    }
+  </ul>
+  <p class="sd-pricing-foot">You’ll find it in StartDesk, in Settings under Supporter.</p>
+</section>
+
 <section class="sd-faq" aria-labelledby="sd-faq-title">
   <div class="sd-section-head">
     <h2 id="sd-faq-title">Questions</h2>
@@ -135,7 +151,7 @@
       <svg aria-hidden="true"><use href="#sd-mark" /></svg>
     </div>
     <h2 id="sd-final-title">What’s going on your desktop?</h2>
-    <p>Install StartDesk, open a new tab, and put your first Card down.</p>
+    <p>Install StartDesk, open a new tab, and put your first shortcut down.</p>
     <div class="sd-final-ctas">
       <a class="sd-btn-primary" [href]="install.href">
         <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>

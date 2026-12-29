@@ -104,7 +104,7 @@ export const TRY_LISTS: [TryList, TryList] = [
     items: [
       {
         id: 'move-card',
-        title: 'Move a Card',
+        title: 'Move a shortcut',
         how: 'Drag one to any spot you like.',
       },
       {
@@ -115,7 +115,7 @@ export const TRY_LISTS: [TryList, TryList] = [
       {
         id: 'make-folder',
         title: 'Make a Folder',
-        how: 'Right-click an empty spot, then drop Cards in.',
+        how: 'Right-click an empty spot, then drop shortcuts in.',
       },
       {
         id: 'change-wallpaper',
@@ -125,7 +125,7 @@ export const TRY_LISTS: [TryList, TryList] = [
       {
         id: 'undo-delete',
         title: 'Undo a delete',
-        how: 'Bin a Card, then bring it back.',
+        how: 'Bin a shortcut, then bring it back.',
         key: { label: 'Ctrl Z', apple: '⌘Z' },
       },
     ],
@@ -140,7 +140,7 @@ export const TRY_LISTS: [TryList, TryList] = [
       },
       {
         id: 'change-icon',
-        title: 'Give a Card a new icon',
+        title: 'Give a shortcut a new icon',
         how: 'Search over 300,000, pick one, then Save.',
       },
       {
@@ -203,12 +203,12 @@ export const SHOTS = {
 
 /** Matches the Welcome message's checklist in the app (winstart #119). */
 export const ONBOARDING_STEPS = [
-  'Add your first Card',
-  'Move a Card',
+  'Add your first shortcut',
+  'Move a shortcut',
   'Make a Folder',
   'Change your background',
   'Make a second Desktop',
-  'See every keyboard shortcut',
+  'Search for anything',
 ];
 
 export const SMALL_FEATURES = [
@@ -225,12 +225,12 @@ export const SMALL_FEATURES = [
   {
     icon: 'backup',
     title: 'Backup and Restore',
-    text: 'Save your whole setup to a file and bring it to a new computer.',
+    text: 'Copy your Desktops, shortcuts and Settings, and bring them to a new computer.',
   },
   {
     icon: 'user-off',
     title: 'No account',
-    text: 'No sign-up, no sync server. Your desktop lives in your browser.',
+    text: 'No sign-up or sign-in. Your desktop lives in your browser.',
   },
 ];
 
@@ -239,13 +239,24 @@ export const FREE_INCLUDES = [
   { title: 'Search', text: 'Every Desktop, your bookmarks and your open tabs.' },
   { title: 'Folders and tab groups', text: 'Folders that open as real, colored browser tab groups.' },
   { title: 'Wallpapers and Slideshows', text: 'One for each Desktop: a picture, a link or a rotating set.' },
-  { title: '300,000+ icons', text: 'Open-source icons for every Card, or upload your own.' },
+  { title: '300,000+ icons', text: 'Open-source icons for every shortcut, or upload your own.' },
+];
+
+/** What the Supporter Pack adds. */
+export const SUPPORTER_PERKS = [
+  { title: 'Your own topo wallpapers', text: 'Roll maps in any colors you like, and keep your favorites in 4K.' },
+  { title: 'Icon colors', text: 'Recolor StartDesk’s own icons, your Folders and the icon on its tab.' },
+  { title: 'No more asking', text: 'The window that asks for support is gone for good.' },
 ];
 
 export const FAQS = [
   {
+    q: 'What’s the easiest way to import my frequently used websites?',
+    a: 'Drag them in. Open Bookmarks, Open Tabs or Recent in StartDesk and drag pages straight onto your desktop, or a whole bookmark folder at once. You can also right-click on any website and choose “Add to StartDesk.”',
+  },
+  {
     q: 'Does it slow down my browser?',
-    a: 'It loads when you open a new tab, straight from your browser’s own storage. The only other part is the right-click menu, which sleeps until you use it.',
+    a: 'No. StartDesk is plain JavaScript with no frameworks, and it loads from your computer, not a server. It’s optimized to open instantly on any computer, no matter how slow.',
   },
   {
     q: 'Where is my data stored?',

@@ -26,7 +26,7 @@ export class SdFeaturesComponent implements AfterViewInit, OnDestroy {
   readonly small = SMALL_FEATURES;
   readonly apple = isApplePlatform(navigator.platform);
 
-  /** "Put it where your hand expects it": a row of four slides to the left edge. */
+  /** "Every shortcut in its place": a row of four slides to the left edge. */
   readonly deskCards: DeskCard[] = [
     { glyph: 'mail', label: 'Mail', col: 0, row: 0, color: '#3b6cf6' },
     { glyph: 'calendar', label: 'Calendar', col: 1, row: 0, color: '#e5484d' },

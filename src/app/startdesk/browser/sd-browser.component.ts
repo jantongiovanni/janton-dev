@@ -154,7 +154,7 @@ export class SdBrowserComponent implements OnInit, OnChanges, OnDestroy {
 
   altFor(id: DemoDesktopId): string {
     const name = DEMO_DESKTOPS.find((d) => d.id === id)?.name ?? '';
-    return `A StartDesk new tab, ${name}: Cards arranged around a topographic wallpaper.`;
+    return `A StartDesk new tab, ${name}: shortcuts arranged around a topographic wallpaper.`;
   }
 
   showDesk(): void {

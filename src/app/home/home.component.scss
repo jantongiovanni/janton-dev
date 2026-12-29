@@ -1,111 +1,937 @@
-@import 'variables';
+// janton.dev homepage shell: tokens, shared primitives, nav, the latest
+// project's window and footer (the hero lives in hero/). Global (ViewEncapsulation.None) but scoped under
+// .jd; the section components add their own rules the same way. The look and
+// most measurements come from the StartDesk page (src/app/startdesk/).
 
-.home-page {
-  min-width: 30rem;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  height: 100%;
-  background-color: $background-primary;
-  //animation: 1000ms ease-in-out 0s 1 fade-in;
-  color: #FFFFFF;
-  font-family: "Nunito Sans", sans-serif;
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+html:has(.jd),
+body:has(.jd) {
+  background: #0a0a0c;
 }
 
-.header-title {
-  @media (max-width: 768px) {
-    font-size: 3.5rem;
+.jd {
+  --jd-panel: #0c0c0e;
+  --jd-panel2: #18181b;
+  --jd-panel3: #1e1e22;
+  --jd-fg: #ececef;
+  --jd-muted: #a0a0aa;
+  --jd-faint: #6c6c76;
+  --jd-accent: #4463ff;
+  --jd-accent-text: #8ea0ff;
+  --jd-green: #4cc584;
+  --jd-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --jd-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --jd-gutter: 8px;
+
+  position: relative;
+  min-height: 100vh;
+  overflow-x: clip;
+  font-family: var(--jd-sans);
+  font-feature-settings: 'cv11', 'ss01', 'ss03';
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  color: var(--jd-fg);
+  background: #0a0a0c;
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
   }
-}
 
-h1 {
-  font-size: 4em;
-}
-
-@keyframes fade-in {
-  from {
-    opacity:0;
+  a {
+    color: inherit;
+    text-decoration: none;
   }
-  to {
-    opacity:1;
+
+  ul,
+  ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
-}
 
-.header-description {
-  font-size: 1.125rem;
-  line-height: 1.45rem;
-  font-weight: 300;
-  //max-width: 34rem;
-}
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+  }
 
-.header-container {
-  gap: 1rem;
-  display: flex;
-  flex-direction: row;
-  //width: 100%;
+  a:focus-visible,
+  button:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #4463ff99;
+    outline-offset: 2px;
+  }
 
-  @media (max-width: 768px) {
+  // ---------- Primitives (the StartDesk page's, under .jd) ----------
+
+  .jd-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+  }
+
+  .jd-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .ring-line {
+    box-shadow: inset 0 0 0 1px #ffffff12;
+  }
+
+  .ring-strong {
+    box-shadow: inset 0 0 0 1px #ffffff21;
+  }
+
+  .seams {
+    background: #ffffff12;
+    gap: 1px;
+
+    > * {
+      background: var(--jd-panel);
+    }
+  }
+
+  .dots {
+    background-color: #121214;
+    background-image: radial-gradient(#ffffff14 1px, transparent 1.2px);
+    background-size: 16px 16px;
+  }
+
+  .gl {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 1s;
+  }
+
+  .label {
+    font-family: var(--jd-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--jd-faint);
+  }
+
+  .key {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 7px;
+    font-family: var(--jd-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition:
+      transform 0.1s,
+      background-color 0.1s,
+      box-shadow 0.1s;
+
+    &:hover {
+      transform: translateY(1px);
+    }
+
+    svg {
+      width: 13px;
+      height: 13px;
+      flex: none;
+    }
+
+    .dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 4px;
+      height: 4px;
+      border-radius: 9px;
+      background: #fff;
+    }
+  }
+
+  .key-blue {
+    color: #fff;
+    background: #4463ff;
+    box-shadow:
+      inset 0 1px #ffffff2e,
+      0 2px #1f2f99,
+      0 6px 16px -6px #4463ff99;
+
+    &:hover {
+      background: #3452f2;
+      box-shadow:
+        inset 0 1px #ffffff2e,
+        0 1px #1f2f99,
+        0 4px 12px -6px #4463ff99;
+    }
+  }
+
+  .key-dark {
+    color: var(--jd-fg);
+    background: #26262b;
+    box-shadow:
+      inset 0 1px #ffffff0f,
+      0 0 0 1px #ffffff12,
+      0 2px #050506;
+
+    &:hover {
+      background: #2c2c32;
+    }
+  }
+
+  .key-sm {
+    height: 32px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  // Draws a fixed-size mock (e.g. a 1440px browser) scaled to its container's width.
+  .fit {
+    position: relative;
+    overflow: hidden;
+    container-type: inline-size;
+
+    > .fit-in {
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform-origin: 0 0;
+      transform: scale(tan(atan2(100cqw, var(--fit-w))));
+    }
+  }
+
+  .fit-1440 {
+    --fit-w: 1440px;
+  }
+
+  .app-shadow {
+    box-shadow:
+      0 0 0 1px #ffffff1a,
+      0 50px 120px -40px #4463ff59,
+      0 30px 60px -20px #000000d9;
+  }
+
+  .pulse {
+    display: inline-block;
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22a35a;
+  }
+
+  // The StartDesk live demo only runs on a computer (wide, with a mouse), so
+  // links to it only show there; touch screens get the page instead.
+  .jd-demo-only {
+    display: none !important;
+  }
+
+  @media (min-width: 768px) and (pointer: fine) {
+    .jd-demo-only {
+      display: inline-flex !important;
+    }
+
+    .jd-touch-only {
+      display: none !important;
+    }
+  }
+
+  // Shared by every section: a centered heading block.
+  .jd-section-head {
+    max-width: 640px;
+    margin: 0 auto 48px;
+    padding: 0 20px;
+    text-align: center;
+
+    h2 {
+      margin-top: 14px;
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    > p:not(.label) {
+      max-width: 560px;
+      margin: 16px auto 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--jd-muted);
+      text-wrap: pretty;
+    }
+  }
+
+  // A row of small "built with" tags.
+  .jd-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-family: var(--jd-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
+      color: var(--jd-muted);
+      background: #ffffff08;
+      box-shadow: inset 0 0 0 1px #ffffff12;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .jd-section-head h2 {
+      font-size: 40px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: jd-rise 0.8s $ease both;
+    }
+
+    .pulse {
+      animation: jd-pulse 1.6s ease-in-out infinite;
+    }
+  }
+
+  // ---------- Nav ----------
+
+  .jd-header {
+    position: fixed;
+    inset-inline: 0;
+    top: 8px;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    padding: 0 12px;
+    pointer-events: none;
+    transition: top 0.45s $ease;
+  }
+
+  .jd-header-bar {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+    border-radius: 14px;
+    pointer-events: auto;
+    background: #18181b00;
+    box-shadow:
+      0 0 0 1px #fff0,
+      0 10px 30px -10px #0000;
+    transition-property: max-width, padding, background-color, box-shadow;
+    transition-duration: 0.45s;
+    transition-timing-function: $ease;
+  }
+
+  .jd-header[data-island] {
+    top: 12px;
+
+    .jd-header-bar {
+      max-width: 620px;
+      padding: 6px 6px 6px 12px;
+      background: #18181bf2;
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      box-shadow:
+        0 0 0 1px #ffffff17,
+        0 10px 30px -10px #000c;
+    }
+
+    .jd-header-links {
+      gap: 20px;
+    }
+  }
+
+  .jd-brand {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 9px;
+    color: var(--jd-fg);
+
+    span:last-child {
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  // The J monogram, cut like the blue keys, in the nav's JetBrains Mono (500
+  // is the heaviest weight the page loads).
+  .jd-mark {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    font-family: var(--jd-mono);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    color: #fff;
+    background: linear-gradient(160deg, #5a76ff, #3452f2);
+    box-shadow:
+      inset 0 1px #ffffff40,
+      0 1px #1f2f99;
+  }
+
+  .jd-header-links {
+    display: none;
+    align-items: center;
+    gap: 28px;
+    margin: 0 auto;
+    font-family: var(--jd-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--jd-muted);
+    transition: gap 0.45s $ease;
+
+    a {
+      transition: color 0.15s;
+
+      &:hover {
+        color: var(--jd-fg);
+      }
+    }
+  }
+
+  .jd-header-end {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+  }
+
+  .jd-menu-button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    color: var(--jd-muted);
+
+    &:hover {
+      background: #ffffff0d;
+    }
+
+    svg {
+      width: 16px;
+      height: 16px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+  }
+
+  .jd-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    display: flex;
     flex-direction: column;
+    padding: 6px;
+    border-radius: 14px;
+    background: #18181bf7;
+    box-shadow:
+      0 0 0 1px #ffffff17,
+      0 18px 40px -12px #000;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+
+    a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-family: var(--jd-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--jd-muted);
+
+      &:hover {
+        color: var(--jd-fg);
+        background: #ffffff0d;
+      }
+    }
   }
 
-  & > .rounded-container {
-    & + .rounded-container {
-      margin: 0;
+  @media (min-width: 768px) {
+    .jd-header {
+      top: 12px;
+    }
+
+    .jd-header[data-island] {
+      top: 16px;
+    }
+
+    .jd-header-bar {
+      padding: 16px 24px;
+    }
+
+    .jd-header-links {
+      display: flex;
+    }
+
+    .jd-header-end {
+      margin-left: 0;
+    }
+
+    .jd-menu-button,
+    .jd-menu {
+      display: none;
+    }
+  }
+
+  // ---------- Latest project: StartDesk, in a browser window ----------
+
+  .jd-latest {
+    padding-top: 112px;
+    scroll-margin-top: 40px;
+  }
+
+  .jd-window {
+    display: block;
+    width: 100%;
+    max-width: 1232px;
+    margin: 48px auto 0;
+    padding: 0 16px;
+  }
+
+  .jd-window-fit {
+    aspect-ratio: 1440 / 815;
+    border-radius: 8px;
+  }
+
+  // The window settles in the first time it comes into view.
+  @media (prefers-reduced-motion: no-preference) {
+    .jd-window {
+      opacity: 0;
+      translate: 0 40px;
+      scale: 0.95;
+      transition:
+        opacity 0.8s $ease,
+        translate 1s $ease,
+        scale 1s $ease;
+
+      &.is-seen {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+  }
+
+  // ---------- The featured window: a browser on StartDesk ----------
+
+  .jd-browser {
+    display: flex;
+    flex-direction: column;
+    width: 1440px;
+    height: 815px;
+    background: #0f0f11;
+  }
+
+  .jd-browser-bar {
+    display: flex;
+    flex: none;
+    align-items: flex-end;
+    height: 44px;
+    padding-right: 14px;
+    background: #141416;
+  }
+
+  .jd-lights {
+    display: flex;
+    flex: none;
+    align-self: center;
+    gap: 8px;
+    width: 78px;
+    padding-left: 14px;
+
+    span {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ff5f57;
+
+      &:nth-child(2) {
+        background: #febc2e;
+      }
+
+      &:nth-child(3) {
+        background: #28c840;
+      }
+    }
+  }
+
+  .jd-browser-tab {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 200px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 10px 10px 0 0;
+    font-size: 12.5px;
+    font-weight: 500;
+    background: var(--jd-panel3);
+
+    svg {
+      width: 12px;
+      height: 15px;
+    }
+  }
+
+  .jd-browser-new {
+    align-self: center;
+    margin-left: 14px;
+    font-size: 18px;
+    color: var(--jd-faint);
+  }
+
+  .jd-browser-pill {
+    display: inline-flex;
+    align-items: center;
+    align-self: center;
+    gap: 7px;
+    height: 26px;
+    margin-left: auto;
+    padding: 0 11px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--jd-green);
+    background: #22a35a1f;
+  }
+
+  .jd-browser-toolbar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 40px;
+    padding: 0 12px;
+    color: var(--jd-muted);
+    background: var(--jd-panel3);
+    border-bottom: 1px solid #ffffff12;
+
+    svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .jd-tb-icon {
+    width: 28px;
+    height: 28px;
+    padding: 6px;
+
+    &.is-off {
+      opacity: 0.4;
+    }
+  }
+
+  .jd-omnibox {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 9px;
+    height: 28px;
+    margin: 0 8px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--jd-faint);
+    background: #141416;
+
+    svg {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .jd-avatar {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 600;
+    color: #d5ffe6;
+    background: #2f6b4f;
+  }
+
+  .jd-browser-view {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    background: #0b0813;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition:
+        filter 0.4s $ease,
+        scale 0.6s $ease;
+    }
+  }
+
+  // "Try the live demo" sits on the window; on screens with a mouse it rises
+  // into view on hover.
+  .jd-window-cta {
+    position: absolute;
+    left: 50%;
+    bottom: 6%;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-family: var(--jd-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #fff;
+    background: #18181be6;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow:
+      0 0 0 1px #ffffff21,
+      0 12px 30px -10px #000;
+    translate: -50% 0;
+    transition:
+      opacity 0.3s $ease,
+      translate 0.3s $ease;
+
+    svg {
+      width: 13px;
+      height: 13px;
+    }
+  }
+
+  @media (hover: hover) {
+    .jd-window-cta {
+      opacity: 0;
+      translate: -50% 8px;
+    }
+
+    .jd-window:hover,
+    .jd-window:focus-visible {
+      .jd-window-cta {
+        opacity: 1;
+        translate: -50% 0;
+      }
+
+      .jd-browser-view img {
+        filter: brightness(0.82);
+        scale: 1.01;
+      }
+    }
+  }
+
+  @media (max-width: 479px) {
+    .jd-window-cta {
+      height: 30px;
+      padding: 0 12px;
+      font-size: 10px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    & {
+      --jd-gutter: 12px;
+    }
+
+    .jd-latest {
+      padding-top: 144px;
+    }
+
+    .jd-window {
+      padding: 0 32px;
+    }
+
+    .jd-window-fit {
+      border-radius: 12px;
+    }
+  }
+
+  // ---------- The featured project's name, text and links ----------
+
+  .jd-feature-after {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .jd-feature-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+
+    svg {
+      width: 22px;
+      height: 28px;
+    }
+  }
+
+  .jd-feature-text {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--jd-muted);
+    text-wrap: balance;
+  }
+
+  .jd-feature-after .jd-tags {
+    justify-content: center;
+    margin-top: 18px;
+  }
+
+  .jd-feature-keys {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  // ---------- Footer ----------
+
+  .jd-footer {
+    padding: 48px 20px 36px;
+    border-top: 1px solid #ffffff12;
+  }
+
+  .jd-footer-top,
+  .jd-footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .jd-footer-top {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    > p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--jd-faint);
+    }
+  }
+
+  .jd-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    font-size: 13px;
+    color: var(--jd-muted);
+
+    a:hover {
+      color: var(--jd-fg);
+    }
+  }
+
+  .jd-footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff12;
+    font-size: 12px;
+    color: var(--jd-faint);
+  }
+
+  @media (min-width: 768px) {
+    .jd-footer {
+      padding: 48px 40px 36px;
+    }
+
+    .jd-footer-top {
+      flex-direction: row;
+      align-items: center;
+      gap: 24px;
+
+      > p {
+        margin-right: auto;
+      }
     }
   }
 }
 
-.header-content {
-  flex: 1;
-  padding: 0;
+@keyframes jd-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
 
-  .header-content-inner {
-    padding: 2.5rem;
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.header-demo {
-  aspect-ratio: 1;
-  width: 33%;
-  flex: none;
-  padding: 0;
-  overflow: hidden;
-
-  @media (max-width: 768px) {
-    width: 100%;
-    max-height: 15rem;
+@keyframes jd-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
   }
-}
 
-.button-container {
-  display: flex;
-  flex-direction: row;
-  gap: 0.5rem;
-  margin-top: 0.5rem;
-}
-
-.options-container {
-  padding: 1.5rem;
-}
-
-.options-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  width: 100%;
-  border-bottom: 1px solid $border-color;
-  margin-bottom: 1.5rem;
-  padding-bottom: 1.5rem;
-}
-
-.footer {
-  display: flex;
-  flex-direction: row;
-  gap: 0.25rem;
-  padding: 1rem 1.5rem;
-  font-size: .875rem;
-}
-
-app-card + app-card {
-  margin-top: 1.5rem;
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
 }
