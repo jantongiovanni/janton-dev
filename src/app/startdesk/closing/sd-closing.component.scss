@@ -676,6 +676,11 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   @media (min-width: 640px) {
     .sd-faq-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      // An odd number of questions: the first takes the whole row.
+      > :first-child:nth-last-child(odd) {
+        grid-column: 1 / -1;
+      }
     }
   }
 

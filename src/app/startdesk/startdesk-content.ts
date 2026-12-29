@@ -251,6 +251,10 @@ export const SUPPORTER_PERKS = [
 
 export const FAQS = [
   {
+    q: 'What’s the easiest way to import my frequently used websites?',
+    a: 'Drag them in. Open Bookmarks, Open Tabs or Recent in StartDesk and drag pages straight onto your desktop, or a whole bookmark folder at once. You can also right-click any page and choose Add to StartDesk.',
+  },
+  {
     q: 'Does it slow down my browser?',
     a: 'No. StartDesk is plain JavaScript with no frameworks, and it loads from your computer, not a server. It’s built to open instantly on any machine, old laptops included.',
   },
