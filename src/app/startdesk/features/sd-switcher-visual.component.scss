@@ -1,0 +1,254 @@
+// The Desktop switcher: hold Alt, step to the third Desktop, let go. Global
+// but scoped under .sd, like the page's other components. The loop only runs
+// while its cell is on screen (see .sd-anim in sd-features).
+
+$ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$loop: 9s;
+
+.sd {
+  sd-switcher-visual {
+    display: block;
+  }
+
+  .sd-switch-fit {
+    max-width: 480px;
+    margin: 32px auto 0;
+    border-radius: 12px;
+    aspect-ratio: 480 / 300;
+  }
+
+  .sd-switch {
+    width: 480px;
+    height: 300px;
+
+    kbd {
+      display: inline-grid;
+      flex: none;
+      place-items: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-family: var(--sd-mono);
+      font-size: 9.5px;
+      line-height: 1;
+      color: var(--sd-muted);
+      background: #26262b;
+      box-shadow: inset 0 0 0 1px #ffffff1a;
+    }
+
+    > img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .sd-switch-next {
+    opacity: 0;
+  }
+
+  .sd-switch-panel {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    display: grid;
+    grid-template-columns: repeat(3, 116px);
+    gap: 4px;
+    padding: 6px;
+    border-radius: 12px;
+    background: #161618f2;
+    box-shadow:
+      0 0 0 1px #ffffff1f,
+      0 0 0 400px #00000073,
+      0 24px 50px -12px #000;
+    translate: -50% 0;
+  }
+
+  .sd-switch-item {
+    position: relative;
+    height: 91px;
+    padding: 5px;
+
+    p {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      height: 16px;
+      font-size: 9.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    kbd {
+      min-width: 13px;
+      height: 13px;
+      padding: 0 3px;
+      font-size: 8px;
+    }
+
+    img {
+      width: 106px;
+      height: 61px;
+      margin-top: 4px;
+      border-radius: 4px;
+      object-fit: cover;
+    }
+  }
+
+  .sd-switch-ring {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 116px;
+    height: 91px;
+    border-radius: 8px;
+    background: #4463ff24;
+    box-shadow: inset 0 0 0 1.5px var(--sd-accent);
+  }
+
+  .sd-switch-keys {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    display: flex;
+    gap: 6px;
+    translate: -50% 0;
+
+    kbd {
+      height: 26px;
+      min-width: 28px;
+      padding: 0 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--sd-fg);
+      box-shadow:
+        inset 0 0 0 1px #ffffff2e,
+        0 2.5px #050506,
+        0 8px 18px #000a;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .sd-switch-next {
+      animation: sd-switch-next $loop linear infinite;
+    }
+
+    .sd-switch-panel {
+      animation: sd-switch-panel $loop $ease infinite;
+    }
+
+    .sd-switch-ring {
+      animation: sd-switch-ring $loop $ease infinite;
+    }
+
+    .sd-switch-alt {
+      animation: sd-switch-alt $loop linear infinite;
+    }
+
+    .sd-switch-arrow {
+      animation: sd-switch-arrow $loop linear infinite;
+    }
+  }
+}
+
+// The switcher: Alt goes down at 10%, the arrow is pressed at 24% and 36%,
+// and Alt comes up at 50% on the third Desktop.
+@keyframes sd-switch-alt {
+  0%,
+  9% {
+    transform: none;
+  }
+
+  11%,
+  49% {
+    color: #fff;
+    background: var(--sd-accent);
+    transform: translateY(2px);
+  }
+
+  51%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sd-switch-arrow {
+  0%,
+  22%,
+  28%,
+  34%,
+  40%,
+  100% {
+    transform: none;
+  }
+
+  24%,
+  26%,
+  36%,
+  38% {
+    color: #fff;
+    background: var(--sd-accent);
+    transform: translateY(2px);
+  }
+}
+
+@keyframes sd-switch-panel {
+  0%,
+  11% {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  14%,
+  50% {
+    opacity: 1;
+    transform: none;
+  }
+
+  53%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes sd-switch-ring {
+  0%,
+  24% {
+    transform: none;
+  }
+
+  27%,
+  36% {
+    transform: translateX(120px);
+  }
+
+  39%,
+  56% {
+    transform: translateX(240px);
+  }
+
+  57%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sd-switch-next {
+  0%,
+  50% {
+    opacity: 0;
+  }
+
+  53%,
+  92% {
+    opacity: 1;
+  }
+
+  97%,
+  100% {
+    opacity: 0;
+  }
+}

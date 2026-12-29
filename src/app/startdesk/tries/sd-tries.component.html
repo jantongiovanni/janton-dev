@@ -1,0 +1,34 @@
+@for (list of lists; track list.title; let i = $index) {
+  <section class="sd-try-list" [class.is-left]="i === 0" [class.is-right]="i === 1" [attr.aria-label]="'Things to try: ' + list.title">
+    <header class="sd-try-head">
+      <h2 class="label">{{ list.title }}</h2>
+      <span class="sd-try-count" aria-hidden="true">{{ doneIn(list) }}/{{ list.items.length }}</span>
+    </header>
+    <ul>
+      @for (item of list.items; track item.id) {
+        <li>
+          <button
+            type="button"
+            class="sd-try"
+            [class.is-done]="done.has(item.id)"
+            [class.is-cued]="cued && i === 0 && $first"
+            [attr.title]="item.how"
+            (click)="start(item.id)"
+          >
+            <span class="sd-try-check" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" /></svg>
+            </span>
+            <span class="sd-try-title">{{ item.title }}@if (done.has(item.id)) {<span class="sd-sr"> (done)</span>}</span>
+            @if (keyOf(item); as key) {
+              <kbd class="sd-try-key">{{ key }}</kbd>
+            } @else if (cued && i === 0 && $first) {
+              <span class="sd-try-cue" aria-hidden="true">Click to try</span>
+            }
+            <span class="sd-try-how">{{ item.how }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+}
+<p class="sd-sr" role="status">{{ done.size > 0 ? done.size + ' of ' + total + ' things tried' : '' }}</p>

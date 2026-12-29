@@ -17,6 +17,8 @@
   --startdesk-desktop-window-vertical-padding: 10px;
   --startdesk-desktop-window-horizontal-padding: 20px;
   --startdesk-desktop-background: #1e1c21;
+  /* Behind the Wallpaper, on its own layer: the blend color, once there is an image to blend. */
+  --startdesk-desktop-behind-image: var(--startdesk-desktop-background);
   --startdesk-desktop-background-image: none;
   --startdesk-desktop-background-blend-mode: normal;
   --startdesk-desktop-wallpaper-size: cover;
@@ -25,6 +27,7 @@
   --startdesk-desktop-wallpaper-blur: 0px;
   --startdesk-desktop-wallpaper-brightness: 1;
   --startdesk-desktop-outgoing-image: none;
+  --startdesk-desktop-outgoing-behind-image: transparent;
   --startdesk-desktop-outgoing-opacity: 0;
   --startdesk-desktop-outgoing-fade: 0ms;
 
@@ -84,8 +87,13 @@ body::-webkit-scrollbar {
   display: none;
 }
 
-#desktop {
+/* The drag image hangs off body, outside #desktop, so it needs the Card font too. */
+#desktop,
+#dragImage {
   font-family: "Segoe UI", Arial, sans-serif;
+}
+
+#desktop {
   /* The backdrop paints on ::before so blur/brightness never reach Cards. */
   position: relative;
   isolation: isolate;
@@ -112,12 +120,13 @@ body::-webkit-scrollbar {
  */
 #desktop::before,
 #desktop::after {
+  background-color: var(--startdesk-desktop-outgoing-behind-image);
   content: "";
   position: absolute;
   z-index: -1;
   inset: calc(-2 * var(--startdesk-desktop-wallpaper-blur));
   pointer-events: none;
-  background-color: var(--startdesk-desktop-background);
+  background-color: var(--startdesk-desktop-behind-image);
   background-image: var(--startdesk-desktop-background-image);
   background-blend-mode: var(--startdesk-desktop-background-blend-mode);
   background-size: var(--startdesk-desktop-wallpaper-size);
