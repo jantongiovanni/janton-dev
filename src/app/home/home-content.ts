@@ -89,7 +89,7 @@ export const ROLES: Role[] = [
     team: 'Service Engine',
     now: true,
     text: 'I joined BizzyCar’s first pod to build Service Engine, our campaigns that bring dealerships service work beyond recalls. Now I work across the whole stack: the API and its Lambdas, the web apps, and the design system they share.',
-    tags: ['Angular', 'Signals', 'TypeScript', 'Ruby', 'AWS Lambda', 'Cypress', 'CodeRabbit', 'Cursor'],
+    tags: ['Angular', 'Signals', 'TypeScript', 'Ruby', 'AWS Lambda', 'Cypress', 'CodeRabbit', 'Cursor', 'Claude', 'Lovable'],
   },
   {
     when: '2021 – 2026',
