@@ -230,7 +230,7 @@ export const SMALL_FEATURES = [
   {
     icon: 'user-off',
     title: 'No account',
-    text: 'No sign-up, no sync server. Your desktop lives in your browser.',
+    text: 'No sign-up or sign-in. Your desktop lives in your browser.',
   },
 ];
 
