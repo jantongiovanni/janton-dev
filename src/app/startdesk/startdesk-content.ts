@@ -140,6 +140,13 @@ export const FREE_INCLUDES = [
   { title: 'Backup, Restore and Undo', text: 'A Recycle Bin and Undo for every change.' },
 ];
 
+/** What the Supporter Pack adds. */
+export const SUPPORTER_PERKS = [
+  { title: 'Your own topo wallpapers', text: 'Roll maps in any colors you like, and keep your favorites in 4K.' },
+  { title: 'Icon colors', text: 'Recolor StartDesk’s own icons, your Folders and the icon on its tab.' },
+  { title: 'No more asking', text: 'The window that asks for support is gone for good.' },
+];
+
 export const FAQS = [
   {
     q: 'Does it slow down my browser?',

@@ -113,6 +113,22 @@
   </div>
 </section>
 
+<section class="sd-support" aria-labelledby="sd-support-title">
+  <div class="sd-section-head">
+    <h2 id="sd-support-title">Become a StartDesk supporter</h2>
+    <p>The Supporter Pack is $12, once, and helps me keep building StartDesk.</p>
+  </div>
+  <ul class="seams sd-support-grid">
+    @for (perk of perks; track perk.title) {
+      <li>
+        <h3>{{ perk.title }}</h3>
+        <p>{{ perk.text }}</p>
+      </li>
+    }
+  </ul>
+  <p class="sd-pricing-foot">You’ll find it in StartDesk, in Settings under Supporter.</p>
+</section>
+
 <section class="sd-faq" aria-labelledby="sd-faq-title">
   <div class="sd-section-head">
     <h2 id="sd-faq-title">Questions</h2>

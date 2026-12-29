@@ -518,32 +518,39 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     text-wrap: balance;
   }
 
-  // ---------- Questions ----------
+  // ---------- Supporters and questions ----------
 
+  .sd-support,
   .sd-faq {
     padding: 0 20px 112px;
   }
 
+  .sd-support-grid,
   .sd-faq-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     max-width: 1120px;
     margin: 40px auto 0;
+    padding: 0;
     overflow: hidden;
+    list-style: none;
     border-radius: 14px;
     box-shadow: 0 0 0 1px #ffffff12;
 
-    > div {
+    > div,
+    > li {
       padding: 28px;
     }
 
-    dt {
+    dt,
+    h3 {
       font-size: 15px;
       font-weight: 600;
       letter-spacing: -0.01em;
     }
 
-    dd {
+    dd,
+    p {
       margin: 6px 0 0;
       font-size: 13.5px;
       line-height: 1.55;
@@ -677,7 +684,12 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
       font-size: 44px;
     }
 
+    .sd-support-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
     .sd-onboard,
+    .sd-support,
     .sd-faq {
       padding-bottom: 144px;
     }

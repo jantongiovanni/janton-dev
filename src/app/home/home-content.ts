@@ -41,7 +41,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'topomap',
     name: 'TopoMap',
-    text: 'The web’s only vanilla JavaScript canvas implementation of the popular topographic map view. Perlin noise in, contour lines out, every frame.',
+    text: 'An animated topographic map, drawn on a canvas in vanilla JavaScript. Perlin noise in, contour lines out, every frame.',
     tags: ['Canvas', 'TypeScript', 'Perlin noise', 'Marching squares'],
     links: [{ label: 'Live demo', href: 'https://codepen.io/josev1207/pen/ZEdEmgQ', icon: 'codepen' }],
   },
@@ -131,7 +131,7 @@ export const ABOUT = [
   },
   {
     title: 'Life',
-    text: 'I’m a husband, a dad since March 2025 👶, and we have two cats, Honey and Clover. We’re in Seattle and get outside as much as we can: camping, hiking, paddle boarding and exploring the PNW.',
+    text: 'I’m a husband, a dad since March 2025 👶, and we have two cats, Honey and Clover. We’re near Seattle and get outside as much as we can: camping, hiking, paddle boarding and exploring the PNW.',
   },
   {
     title: 'Now',
