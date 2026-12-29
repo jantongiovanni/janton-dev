@@ -16,6 +16,7 @@ import { RouterLink } from '@angular/router';
 import { SdBrowserComponent } from './browser/sd-browser.component';
 import { SdClosingComponent } from './closing/sd-closing.component';
 import { SdFeaturesComponent } from './features/sd-features.component';
+import { loadFonts } from './fonts';
 import {
   DEMO_DESKTOPS,
   DemoDesktopId,
@@ -27,9 +28,6 @@ import {
 } from './startdesk-content';
 import { TopoGlDirective } from './topo-gl.directive';
 import { SdTriesComponent } from './tries/sd-tries.component';
-
-const FONTS_HREF =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=JetBrains+Mono:wght@400;500&display=swap';
 
 /**
  * StartDesk landing page (janton.dev/startdesk), modeled on
@@ -94,7 +92,7 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
         'StartDesk replaces your browser’s new tab with a desktop you arrange yourself. Free for Chrome, Edge and Firefox.',
     });
     this.install = installTarget(detectBrowser(navigator.userAgent));
-    this.loadFonts();
+    loadFonts(this.doc);
   }
 
   ngAfterViewInit(): void {
@@ -201,14 +199,6 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
     const triesIn = clamp((grow - 0.6) / 0.35);
     demo.style.setProperty('--sd-tries-in', triesIn.toFixed(3));
     demo.toggleAttribute('data-tries-away', triesIn < 0.5);
-  }
-
-  private loadFonts(): void {
-    if (this.doc.querySelector(`link[href="${FONTS_HREF}"]`)) return;
-    const link = this.doc.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = FONTS_HREF;
-    this.doc.head.appendChild(link);
   }
 }
 
