@@ -26,7 +26,7 @@
         </div>
         <div class="sd-stat-visual">
           <div class="sd-stat-shot ring-line">
-            <img [src]="shots.desk" alt="A StartDesk Desktop: Cards grouped into zones around a topographic wallpaper." loading="lazy" width="960" height="600" />
+            <img [src]="shots.desk" alt="A StartDesk Desktop: shortcuts grouped into zones around a topographic wallpaper." loading="lazy" width="960" height="600" />
           </div>
           <span class="sd-pin-chip ring-strong" style="top: -24px; left: 50%; translate: -50% 0">
             <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Watch list, top middle
@@ -178,12 +178,12 @@
     <div class="sd-cell sd-half">
       <div class="sd-cell-head">
         <h3>Make it look like yours</h3>
-        <p>Your wallpaper, light or dark, Classic or Modern Cards.</p>
+        <p>Your wallpaper, light or dark, Classic or Modern style.</p>
       </div>
       <div class="sd-panel-card sd-anim sd-looks">
         <div class="sd-panel-tabs">
           <span class="is-active"><ng-container *ngTemplateOutlet="glyph; context: { name: 'photo' }" />Background</span>
-          <span><ng-container *ngTemplateOutlet="glyph; context: { name: 'tabs' }" />Cards</span>
+          <span><ng-container *ngTemplateOutlet="glyph; context: { name: 'tabs' }" />Shortcuts</span>
           <span class="sd-hide-xs"><ng-container *ngTemplateOutlet="glyph; context: { name: 'globe' }" />Mode</span>
         </div>
         <div class="sd-panel-crumbs">
@@ -210,7 +210,7 @@
             <div class="sd-seg sd-seg-mode"><i></i><span>System</span><span>Light</span><span>Dark</span></div>
           </div>
           <div class="sd-looks-row">
-            <span class="sd-looks-label">Cards</span>
+            <span class="sd-looks-label">Shortcuts</span>
             <div class="sd-seg sd-seg-style"><i></i><span>Classic</span><span>Modern</span></div>
           </div>
         </div>
@@ -286,7 +286,7 @@
     <div class="sd-cell sd-half">
       <div class="sd-cell-head">
         <h3>An icon for everything</h3>
-        <p>Search the open-source icon library from the Card editor, or use the site’s own.</p>
+        <p>Search the open-source icon library from the shortcut editor, or use the site’s own.</p>
       </div>
       <div class="sd-icons-box ring-line">
         <canvas sdTopoGl="contour"></canvas>

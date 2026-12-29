@@ -104,7 +104,7 @@ export const TRY_LISTS: [TryList, TryList] = [
     items: [
       {
         id: 'move-card',
-        title: 'Move a Card',
+        title: 'Move a shortcut',
         how: 'Drag one to any spot you like.',
       },
       {
@@ -115,7 +115,7 @@ export const TRY_LISTS: [TryList, TryList] = [
       {
         id: 'make-folder',
         title: 'Make a Folder',
-        how: 'Right-click an empty spot, then drop Cards in.',
+        how: 'Right-click an empty spot, then drop shortcuts in.',
       },
       {
         id: 'change-wallpaper',
@@ -125,7 +125,7 @@ export const TRY_LISTS: [TryList, TryList] = [
       {
         id: 'undo-delete',
         title: 'Undo a delete',
-        how: 'Bin a Card, then bring it back.',
+        how: 'Bin a shortcut, then bring it back.',
         key: { label: 'Ctrl Z', apple: '⌘Z' },
       },
     ],
@@ -140,7 +140,7 @@ export const TRY_LISTS: [TryList, TryList] = [
       },
       {
         id: 'change-icon',
-        title: 'Give a Card a new icon',
+        title: 'Give a shortcut a new icon',
         how: 'Search over 300,000, pick one, then Save.',
       },
       {
@@ -203,8 +203,8 @@ export const SHOTS = {
 
 /** Matches the Welcome message's checklist in the app (winstart #119). */
 export const ONBOARDING_STEPS = [
-  'Add your first Card',
-  'Move a Card',
+  'Add your first shortcut',
+  'Move a shortcut',
   'Make a Folder',
   'Change your background',
   'Make a second Desktop',
@@ -225,7 +225,7 @@ export const SMALL_FEATURES = [
   {
     icon: 'backup',
     title: 'Backup and Restore',
-    text: 'Copy your Desktops, Cards and Settings, and bring them to a new computer.',
+    text: 'Copy your Desktops, shortcuts and Settings, and bring them to a new computer.',
   },
   {
     icon: 'user-off',
@@ -239,7 +239,7 @@ export const FREE_INCLUDES = [
   { title: 'Search', text: 'Every Desktop, your bookmarks and your open tabs.' },
   { title: 'Folders and tab groups', text: 'Folders that open as real, colored browser tab groups.' },
   { title: 'Wallpapers and Slideshows', text: 'One for each Desktop: a picture, a link or a rotating set.' },
-  { title: '300,000+ icons', text: 'Open-source icons for every Card, or upload your own.' },
+  { title: '300,000+ icons', text: 'Open-source icons for every shortcut, or upload your own.' },
 ];
 
 /** What the Supporter Pack adds. */

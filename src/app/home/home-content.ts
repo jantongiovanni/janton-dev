@@ -31,7 +31,7 @@ export type Project = {
 /** The project in the window that rises over the hero. */
 export const FEATURED = {
   name: 'StartDesk',
-  text: 'A browser extension that turns every new tab into a desktop you arrange yourself: your links as Cards on a grid, Folders that open as tab groups, nine Desktops and your own wallpaper.',
+  text: 'A browser extension that turns every new tab into a desktop you arrange yourself: your links as shortcuts on a grid, Folders that open as tab groups, nine Desktops and your own wallpaper.',
   tags: ['Browser extension', 'TypeScript', 'Chrome', 'Edge', 'Firefox'],
   /** One of the StartDesk page's demo stills, 1920x975. */
   still: 'assets/startdesk/shots/frame-everyday.webp',

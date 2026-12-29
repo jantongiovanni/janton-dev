@@ -98,7 +98,7 @@
         @if (site.group; as group) {
           <p class="sd-site-group" [style.--sd-group]="group.color"><span></span>Opened with the {{ group.name }} tab group</p>
         }
-        <p class="sd-site-note">This is where {{ site.host }} would load. In the demo, Cards open as tabs up here, so you can keep exploring.</p>
+        <p class="sd-site-note">This is where {{ site.host }} would load. In the demo, shortcuts open as tabs up here, so you can keep exploring.</p>
         <div class="sd-site-actions">
           <button type="button" class="sd-site-back" (click)="showDesk()">Back to StartDesk</button>
           <a class="sd-site-visit" [href]="site.url" target="_blank" rel="noopener">Visit {{ site.host }}</a>
