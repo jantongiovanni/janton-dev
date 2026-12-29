@@ -252,7 +252,7 @@ export const SUPPORTER_PERKS = [
 export const FAQS = [
   {
     q: 'Does it slow down my browser?',
-    a: 'It loads when you open a new tab, straight from your browser’s own storage. The only other part is the right-click menu, which sleeps until you use it.',
+    a: 'No. StartDesk is plain JavaScript with no frameworks, and it loads from your computer, not a server. It’s built to open instantly on any machine, old laptops included.',
   },
   {
     q: 'Where is my data stored?',
