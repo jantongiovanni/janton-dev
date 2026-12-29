@@ -141,9 +141,11 @@ $ring:
     }
   }
 
-  // The first item, until one has been picked: the same ring the demo puts
-  // around the Cards an item points at.
+  // The one to pick next, until one has been: the same ring the demo puts
+  // around what an item points at.
   .sd-try.is-cued {
+    position: relative;
+    z-index: 1;
     background: #4463ff24;
     box-shadow: $ring;
 
@@ -152,7 +154,11 @@ $ring:
     }
   }
 
+  // Sits on the ring's corner, clear of the title and its key.
   .sd-try-cue {
+    position: absolute;
+    top: -14px;
+    right: 8px;
     padding: 2px 7px;
     border-radius: 999px;
     font-size: 11px;
@@ -251,6 +257,16 @@ $ring:
     }
   }
 
+  @media (min-width: 768px) and (max-width: 839.98px) and (pointer: fine) {
+    .sd-try {
+      padding: 0 5px;
+    }
+
+    .sd-try-title {
+      font-size: 11px;
+    }
+  }
+
   // Beside the demo, level with its middle and as tall as each other.
   @media (min-width: 1500px) and (pointer: fine) {
     sd-tries {
@@ -277,6 +293,16 @@ $ring:
       gap: 3px 10px;
       padding: 10px;
       border-radius: 10px;
+    }
+
+    // Long titles take a second line where the lists are at their narrowest.
+    .sd-try-title {
+      white-space: normal;
+      text-wrap: balance;
+
+      &:not(:has(+ .sd-try-key)) {
+        grid-column: 2 / -1;
+      }
     }
 
     .sd-try-how {

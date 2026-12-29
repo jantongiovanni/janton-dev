@@ -11,7 +11,7 @@
             type="button"
             class="sd-try"
             [class.is-done]="done.has(item.id)"
-            [class.is-cued]="cued && i === 0 && $first"
+            [class.is-cued]="cued === item.id"
             [attr.title]="item.how"
             (click)="start(item.id)"
           >
@@ -21,10 +21,11 @@
             <span class="sd-try-title">{{ item.title }}@if (done.has(item.id)) {<span class="sd-sr"> (done)</span>}</span>
             @if (keyOf(item); as key) {
               <kbd class="sd-try-key">{{ key }}</kbd>
-            } @else if (cued && i === 0 && $first) {
-              <span class="sd-try-cue" aria-hidden="true">Click to try</span>
             }
             <span class="sd-try-how">{{ item.how }}</span>
+            @if (cued === item.id) {
+              <span class="sd-try-cue" aria-hidden="true">Click to try</span>
+            }
           </button>
         </li>
       }

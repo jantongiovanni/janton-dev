@@ -46,9 +46,9 @@
     <!-- Before and after -->
     <div class="sd-cell sd-wide sd-compare">
       <div class="sd-cell-head">
-        <h3>Same browser. Same links.</h3>
-        <p>One of them remembers where you put them.</p>
-        <p class="sd-mono-line">New tab · Ctrl + T</p>
+        <h3>Your new tab, before and after</h3>
+        <p>A few sites and some ads, or everything you use, where you put it.</p>
+        <p class="sd-mono-line">New tab · {{ apple ? '⌘' : 'Ctrl' }} + T</p>
       </div>
       <div class="sd-compare-grid">
         <div class="sd-compare-card ring-line">
@@ -123,7 +123,7 @@
               }
             }
           </div>
-          <div class="sd-marquee"><i></i></div>
+          <div class="sd-marquee"></div>
           <svg class="sd-cursor" viewBox="0 0 16 20"><path d="M1 1l13 8.5-6 1.2L5 17.5z" /></svg>
           <span class="sd-desk-zone">Work, left side</span>
         </div>

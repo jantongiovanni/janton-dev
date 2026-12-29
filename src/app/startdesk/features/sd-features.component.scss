@@ -552,6 +552,7 @@ $loop: 9s;
   .sd-desk-group {
     position: absolute;
     inset: 0;
+    transform: translateX(var(--sd-group-x));
   }
 
   .sd-desk-target {
@@ -566,44 +567,19 @@ $loop: 9s;
     opacity: 0;
   }
 
-  // The drag box. Its corner has to stay on the pointer, so nothing in it
-  // resizes: this clips a box of the full size that slides in with the
-  // pointer's own moves and easing, and the edges it's dragged from slide too.
+  // The drag box, from where the drag began to the pointer. Both read the
+  // pointer's place from .sd-desk, whose one animation moves it, so the box,
+  // its edges and the pointer can't come apart.
   .sd-marquee {
     position: absolute;
     left: 236px;
     top: 86px;
-    width: 226px;
-    height: 70px;
-    overflow: hidden;
+    width: max(0px, var(--sd-pointer-x));
+    height: max(0px, var(--sd-pointer-y));
+    border: 1px solid #8ea0ffb3;
     border-radius: 3px;
+    background: #4463ff1f;
     opacity: 0;
-
-    i,
-    &::before,
-    &::after {
-      position: absolute;
-      inset: 0;
-      border: 0 solid #8ea0ffb3;
-    }
-
-    &::before,
-    &::after {
-      content: '';
-    }
-
-    i {
-      border-width: 0 1px 1px 0;
-      background: #4463ff1f;
-    }
-
-    &::before {
-      border-top-width: 1px;
-    }
-
-    &::after {
-      border-left-width: 1px;
-    }
   }
 
   // Its tip, a little inside its box, starts on the drag box's corner.
@@ -613,6 +589,7 @@ $loop: 9s;
     top: 84px;
     width: 14px;
     height: 18px;
+    transform: translate(var(--sd-pointer-x), var(--sd-pointer-y));
     fill: #fff;
     stroke: #0a0a0c;
     stroke-width: 1.2;
@@ -636,8 +613,12 @@ $loop: 9s;
   }
 
   @media (prefers-reduced-motion: no-preference) {
+    .sd-desk {
+      animation: sd-desk-drag $loop $ease infinite;
+    }
+
     .sd-desk-group {
-      animation: sd-desk-move $loop $ease infinite;
+      animation: sd-desk-group $loop linear infinite;
     }
 
     .sd-desk-card.is-moving {
@@ -646,22 +627,10 @@ $loop: 9s;
 
     .sd-marquee {
       animation: sd-marquee $loop linear infinite;
-
-      i {
-        animation: sd-marquee-corner $loop $ease infinite;
-      }
-
-      &::before {
-        animation: sd-marquee-top $loop $ease infinite;
-      }
-
-      &::after {
-        animation: sd-marquee-left $loop $ease infinite;
-      }
     }
 
     .sd-cursor {
-      animation: sd-cursor $loop $ease infinite;
+      animation: sd-cursor $loop linear infinite;
     }
 
     .sd-desk-target {
@@ -674,8 +643,8 @@ $loop: 9s;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .sd-desk-group {
-      transform: translateX(-220px);
+    .sd-desk {
+      --sd-group-x: -220px;
     }
 
     .sd-cursor {
@@ -687,7 +656,9 @@ $loop: 9s;
     }
   }
 
-  .sd-anim:not(.is-playing) * {
+  .sd-anim:not(.is-playing) *,
+  .sd-anim:not(.is-playing) *::before,
+  .sd-anim:not(.is-playing) *::after {
     animation-play-state: paused !important;
   }
 
@@ -1676,57 +1647,92 @@ $loop: 9s;
 }
 
 // One 9 s loop: select four Cards, drag them to the left edge, drop, rest.
+// "Every shortcut in its place": where the pointer is, from where its drag
+// begins, and how far the row of four has moved.
+@property --sd-pointer-x {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --sd-pointer-y {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --sd-group-x {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@keyframes sd-desk-drag {
+  0%,
+  8% {
+    --sd-pointer-x: -30px;
+    --sd-pointer-y: -24px;
+  }
+
+  12% {
+    --sd-pointer-x: 0px;
+    --sd-pointer-y: 0px;
+  }
+
+  26%,
+  28% {
+    --sd-pointer-x: 226px;
+    --sd-pointer-y: 70px;
+  }
+
+  34% {
+    --sd-pointer-x: 120px;
+    --sd-pointer-y: 36px;
+    --sd-group-x: 0px;
+  }
+
+  56% {
+    --sd-pointer-x: -100px;
+    --sd-pointer-y: 36px;
+    --sd-group-x: -224px;
+  }
+
+  59% {
+    --sd-group-x: -218px;
+  }
+
+  62%,
+  93% {
+    --sd-group-x: -220px;
+  }
+
+  93.01%,
+  100% {
+    --sd-group-x: 0px;
+  }
+
+  62%,
+  100% {
+    --sd-pointer-x: -100px;
+    --sd-pointer-y: 36px;
+  }
+}
+
+// Gone as soon as the pointer lets go, before it moves off.
 @keyframes sd-marquee {
   0%,
-  11% {
+  11.99% {
     opacity: 0;
   }
 
   12%,
-  26% {
+  27% {
     opacity: 1;
   }
 
-  31%,
+  28%,
   100% {
     opacity: 0;
-  }
-}
-
-// These three share sd-cursor's 12% to 26%, the drag.
-@keyframes sd-marquee-corner {
-  0%,
-  12% {
-    transform: translate(-226px, -70px);
-  }
-
-  26%,
-  100% {
-    transform: none;
-  }
-}
-
-@keyframes sd-marquee-top {
-  0%,
-  12% {
-    transform: translateX(-226px);
-  }
-
-  26%,
-  100% {
-    transform: none;
-  }
-}
-
-@keyframes sd-marquee-left {
-  0%,
-  12% {
-    transform: translateY(-70px);
-  }
-
-  26%,
-  100% {
-    transform: none;
   }
 }
 
@@ -1734,32 +1740,16 @@ $loop: 9s;
   0%,
   8% {
     opacity: 0;
-    transform: translate(-30px, -24px);
   }
 
-  12% {
-    opacity: 1;
-    transform: none;
-  }
-
-  26% {
-    transform: translate(226px, 70px);
-  }
-
-  34% {
-    transform: translate(120px, 36px);
-  }
-
-  56%,
+  12%,
   62% {
     opacity: 1;
-    transform: translate(-100px, 36px);
   }
 
   70%,
   100% {
     opacity: 0;
-    transform: translate(-100px, 36px);
   }
 }
 
@@ -1783,40 +1773,19 @@ $loop: 9s;
   }
 }
 
-@keyframes sd-desk-move {
+@keyframes sd-desk-group {
   0%,
-  34% {
-    opacity: 1;
-    transform: none;
-  }
-
-  56% {
-    transform: translateX(-224px);
-  }
-
-  59% {
-    transform: translateX(-218px);
-  }
-
-  62%,
   88% {
     opacity: 1;
-    transform: translateX(-220px);
   }
 
-  93% {
-    opacity: 0;
-    transform: translateX(-220px);
-  }
-
+  92%,
   94% {
     opacity: 0;
-    transform: none;
   }
 
   100% {
     opacity: 1;
-    transform: none;
   }
 }
 
