@@ -27,14 +27,17 @@
           <div class="sd-stat-shot ring-line">
             <img [src]="shots.desk" alt="A StartDesk Desktop: shortcuts grouped into zones around a topographic wallpaper." loading="lazy" width="960" height="600" />
           </div>
-          <span class="sd-pin-chip ring-strong" style="top: -24px; left: 50%; translate: -50% 0">
-            <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Watch list, top middle
+          <span class="sd-pin-chip ring-strong" style="top: -30px; left: 50%; translate: -50% 0">
+            <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Most used shortcuts
           </span>
-          <span class="sd-pin-chip ring-strong sd-chip-left" style="top: 22%">
-            <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Dev tools, top left
+          <span class="sd-pin-chip ring-strong sd-chip-left" style="top: 34.5%">
+            <ng-container *ngTemplateOutlet="glyph; context: { name: 'code' }" />Dev tools, top left
           </span>
-          <span class="sd-pin-chip ring-strong sd-chip-right" style="top: 62%">
-            <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" />Money stuff, bottom right
+          <span class="sd-pin-chip ring-strong sd-chip-right" style="top: 57%">
+            <ng-container *ngTemplateOutlet="glyph; context: { name: 'dollar' }" />Money stuff, bottom right
+          </span>
+          <span class="sd-pin-chip ring-strong sd-chip-left" style="top: 68%">
+            <ng-container *ngTemplateOutlet="glyph; context: { name: 'startdesk' }" />StartDesk defaults
           </span>
         </div>
       </div>
@@ -120,7 +123,7 @@
               }
             }
           </div>
-          <div class="sd-marquee"></div>
+          <div class="sd-marquee"><i></i></div>
           <svg class="sd-cursor" viewBox="0 0 16 20"><path d="M1 1l13 8.5-6 1.2L5 17.5z" /></svg>
           <span class="sd-desk-zone">Work, left side</span>
         </div>

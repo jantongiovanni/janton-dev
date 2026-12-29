@@ -227,6 +227,21 @@ $loop: 9s;
     }
   }
 
+  // Small enough on a phone to sit between the rows of shortcuts.
+  @media (max-width: 639.98px) {
+    .sd-pin-chip {
+      gap: 4px;
+      height: 20px;
+      padding: 0 7px;
+      font-size: 10px;
+
+      .sd-glyph {
+        width: 10px;
+        height: 10px;
+      }
+    }
+  }
+
   .sd-chip-left {
     left: 8px;
   }
@@ -541,22 +556,51 @@ $loop: 9s;
     opacity: 0;
   }
 
+  // The drag box. Its corner has to stay on the pointer, so nothing in it
+  // resizes: this clips a box of the full size that slides in with the
+  // pointer's own moves and easing, and the edges it's dragged from slide too.
   .sd-marquee {
     position: absolute;
     left: 236px;
     top: 86px;
-    width: 0;
-    height: 0;
-    border: 1px solid #8ea0ffb3;
+    width: 226px;
+    height: 70px;
+    overflow: hidden;
     border-radius: 3px;
-    background: #4463ff1f;
     opacity: 0;
+
+    i,
+    &::before,
+    &::after {
+      position: absolute;
+      inset: 0;
+      border: 0 solid #8ea0ffb3;
+    }
+
+    &::before,
+    &::after {
+      content: '';
+    }
+
+    i {
+      border-width: 0 1px 1px 0;
+      background: #4463ff1f;
+    }
+
+    &::before {
+      border-top-width: 1px;
+    }
+
+    &::after {
+      border-left-width: 1px;
+    }
   }
 
+  // Its tip, a little inside its box, starts on the drag box's corner.
   .sd-cursor {
     position: absolute;
-    left: 236px;
-    top: 86px;
+    left: 234px;
+    top: 84px;
     width: 14px;
     height: 18px;
     fill: #fff;
@@ -592,6 +636,18 @@ $loop: 9s;
 
     .sd-marquee {
       animation: sd-marquee $loop linear infinite;
+
+      i {
+        animation: sd-marquee-corner $loop $ease infinite;
+      }
+
+      &::before {
+        animation: sd-marquee-top $loop $ease infinite;
+      }
+
+      &::after {
+        animation: sd-marquee-left $loop $ease infinite;
+      }
     }
 
     .sd-cursor {
@@ -1612,29 +1668,55 @@ $loop: 9s;
 // One 9 s loop: select four Cards, drag them to the left edge, drop, rest.
 @keyframes sd-marquee {
   0%,
-  10% {
-    width: 0;
-    height: 0;
+  11% {
     opacity: 0;
   }
 
-  12% {
-    width: 0;
-    height: 0;
-    opacity: 1;
-  }
-
+  12%,
   26% {
-    width: 226px;
-    height: 70px;
     opacity: 1;
   }
 
   31%,
   100% {
-    width: 226px;
-    height: 70px;
     opacity: 0;
+  }
+}
+
+// These three share sd-cursor's 12% to 26%, the drag.
+@keyframes sd-marquee-corner {
+  0%,
+  12% {
+    transform: translate(-226px, -70px);
+  }
+
+  26%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sd-marquee-top {
+  0%,
+  12% {
+    transform: translateX(-226px);
+  }
+
+  26%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes sd-marquee-left {
+  0%,
+  12% {
+    transform: translateY(-70px);
+  }
+
+  26%,
+  100% {
+    transform: none;
   }
 }
 
