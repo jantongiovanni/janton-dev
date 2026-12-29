@@ -123,7 +123,7 @@ export const SMALL_FEATURES = [
   {
     icon: 'backup',
     title: 'Backup and Restore',
-    text: 'Save your whole setup to a file and bring it to a new computer.',
+    text: 'Copy your Desktops, Cards and Settings, and bring them to a new computer.',
   },
   {
     icon: 'user-off',
