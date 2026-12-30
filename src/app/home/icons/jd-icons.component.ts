@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 /**
  * The homepage's shared SVG symbols, referenced with `<use href="#jd-…">`:
- * the StartDesk ribbon S and the brand marks on links. Brand paths are from
- * Simple Icons (CC0).
+ * the ribbon J (cut from the same folds as the StartDesk S; the full icon is
+ * src/favicon/favicon.svg), the StartDesk ribbon S and the brand marks on links.
+ * Brand paths are from Simple Icons (CC0).
  */
 @Component({
   selector: 'jd-icons',
@@ -18,7 +19,15 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
         <linearGradient id="jd-gc" gradientUnits="userSpaceOnUse" x1="41" y1="66" x2="159" y2="134"><stop offset="0" stop-color="#6BE5F3" /><stop offset="1" stop-color="#2F86EA" /></linearGradient>
         <linearGradient id="jd-gd" gradientUnits="userSpaceOnUse" x1="159" y1="117" x2="100" y2="185"><stop offset="0" stop-color="#1B4FBE" /><stop offset="1" stop-color="#2466D6" /></linearGradient>
         <linearGradient id="jd-ge" gradientUnits="userSpaceOnUse" x1="100" y1="151" x2="41" y2="151"><stop offset="0" stop-color="#3486EE" /><stop offset="1" stop-color="#2A6CDD" /></linearGradient>
+        <linearGradient id="jd-gj" gradientUnits="userSpaceOnUse" x1="129" y1="37" x2="129" y2="151"><stop offset="0" stop-color="#5CDDF2" /><stop offset="1" stop-color="#2F86EA" /></linearGradient>
       </defs>
+      <symbol id="jd-j" viewBox="41.1 32 117.8 153">
+        <polygon points="102,149.85 100,151 41.1,117 41.1,151 100,185 102,183.85" fill="url(#jd-ge)" />
+        <polygon points="129.45,131 158.9,148 158.9,151 100,185 100,151 129.45,134" fill="url(#jd-gd)" />
+        <polygon points="129.45,32 158.9,49 158.9,151 129.45,134" fill="url(#jd-gj)" />
+        <polyline points="129.45,33 158.9,50" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.4" />
+        <polyline points="41.1,118 100,152" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.4" />
+      </symbol>
       <symbol id="jd-startdesk" viewBox="30 10 140 180">
         <polygon points="100,15 41.1,49 41.1,83 100,49" fill="url(#jd-gb)" />
         <polygon points="100,15 158.9,49 158.9,83 100,49" fill="url(#jd-ga)" />
