@@ -12,7 +12,7 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Run `npm run build` to build the project. The build artifacts will be stored in the `dist/` directory. Use it instead of `ng build` alone: it also gives each route a page of its own, which direct links need on the server.
 
 ## Running unit tests
 
