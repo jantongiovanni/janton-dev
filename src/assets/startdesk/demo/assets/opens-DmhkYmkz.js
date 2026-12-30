@@ -1,0 +1,1 @@
+function o(e){return e===1?"once":`${new Intl.NumberFormat().format(e)} times`}function m({count:e,firstAt:t}){const n=new Intl.DateTimeFormat(void 0,{dateStyle:"medium"}).format(t);return`Opened ${o(e)} since ${n}`}export{m as o,o as t};

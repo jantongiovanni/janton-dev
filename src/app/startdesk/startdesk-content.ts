@@ -61,12 +61,12 @@ export const DEMO_URL = 'assets/startdesk/demo/index.html';
  * StartDesk new tab shows its backdrop color before its Cards fade in.
  */
 export const DEMO_DESKTOPS = [
-  { id: 'everyday', name: 'Everyday', tone: '#0b0813' },
-  { id: 'developer', name: 'Developer', tone: '#06120b' },
-  { id: 'aesthetic', name: 'Aesthetic', tone: '#14070e' },
-  { id: 'student', name: 'Student', tone: '#040d12' },
-  { id: 'work', name: 'Work', tone: '#13181f' },
-  { id: 'weekend', name: 'Weekend', tone: '#140a05' },
+  { id: 'everyday', name: 'Everyday', tone: '#060409' },
+  { id: 'developer', name: 'Developer', tone: '#020402' },
+  { id: 'aesthetic', name: 'Aesthetic', tone: '#0a0407' },
+  { id: 'student', name: 'Student', tone: '#02070a' },
+  { id: 'work', name: 'Work', tone: '#07090d' },
+  { id: 'weekend', name: 'Weekend', tone: '#0a0502' },
 ] as const;
 
 export type DemoDesktopId = (typeof DEMO_DESKTOPS)[number]['id'];
@@ -120,12 +120,12 @@ export const TRY_LISTS: [TryList, TryList] = [
       {
         id: 'change-wallpaper',
         title: 'Change a wallpaper',
-        how: 'Every Desktop can have its own.',
+        how: 'Pick another in Settings. Every Desktop can have its own.',
       },
       {
         id: 'undo-delete',
         title: 'Undo a delete',
-        how: 'Bin a shortcut, then bring it back.',
+        how: 'Delete one with the Delete key, a right-click or the Recycle Bin. Then undo, or restore it from the bin.',
         key: { label: 'Ctrl Z', apple: '⌘Z' },
       },
     ],
@@ -145,8 +145,8 @@ export const TRY_LISTS: [TryList, TryList] = [
       },
       {
         id: 'keep-tab',
-        title: 'Keep an open tab',
-        how: 'Drag one from Open Tabs to the desktop.',
+        title: 'Keep a recently closed tab',
+        how: 'Drag one from Recent to the desktop.',
       },
       {
         id: 'switch-desktop',
@@ -240,13 +240,6 @@ export const FREE_INCLUDES = [
   { title: 'Folders and tab groups', text: 'Folders that open as real, colored browser tab groups.' },
   { title: 'Wallpapers and Slideshows', text: 'One for each Desktop: a picture, a link or a rotating set.' },
   { title: '300,000+ icons', text: 'Open-source icons for every shortcut, or upload your own.' },
-];
-
-/** What the Supporter Pack adds. */
-export const SUPPORTER_PERKS = [
-  { title: 'Your own topo wallpapers', text: 'Roll maps in any colors you like, and keep your favorites in 4K.' },
-  { title: 'Icon colors', text: 'Recolor StartDesk’s own icons, your Folders and the icon on its tab.' },
-  { title: 'No more asking', text: 'The window that asks for support is gone for good.' },
 ];
 
 export const FAQS = [

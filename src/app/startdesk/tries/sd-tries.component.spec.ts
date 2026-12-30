@@ -54,8 +54,32 @@ describe('SdTriesComponent', () => {
     expect(cued()).not.toContain(true);
   });
 
-  it('stops ringing it once the visitor has done something by themselves', () => {
-    fixture.componentRef.setInput('done', new Set<TryId>(['search']));
+  it('rings the next one each time something has been done, until it is picked', () => {
+    const cued = () => host.querySelector('.is-cued .sd-try-title')?.textContent;
+    const finish = (...ids: TryId[]) => {
+      fixture.componentRef.setInput('done', new Set<TryId>(ids));
+      fixture.detectChanges();
+    };
+    rows()[0].click();
+    fixture.detectChanges();
+    expect(cued()).toBeUndefined();
+
+    finish('move-card');
+    expect(cued()).toBe('Move a few at once');
+    rows()[1].click();
+    fixture.detectChanges();
+    expect(cued()).toBeUndefined();
+
+    // From the end of one list to the start of the other, over what's done already.
+    finish('move-card', 'undo-delete');
+    expect(cued()).toBe('Open a tab group');
+    // And from the very end back to the first one that was skipped.
+    finish('move-card', 'undo-delete', 'search');
+    expect(cued()).toBe('Move a few at once');
+  });
+
+  it('rings nothing once everything has been done', () => {
+    fixture.componentRef.setInput('done', new Set(TRY_LISTS.flatMap(({ items }) => items.map(({ id }) => id))));
     fixture.detectChanges();
     expect(host.querySelector('.is-cued')).toBeNull();
   });
