@@ -96,13 +96,19 @@
         </p>
       </div>
 
-      <section class="sd-stage-demo" id="try" #demo aria-label="Live demo">
+      <section class="sd-stage-demo" id="try" #demo [class.is-finished]="finished" aria-label="Live demo">
         <div class="reveal sd-demo-window" #demoWindow style="animation-delay: 200ms">
           <div class="fit fit-1920 app-shadow sd-demo-fit">
             <sd-browser class="fit-in sd-browser" [desktop]="desktop" [live]="demoLive" (tried)="onTried($event)" />
           </div>
         </div>
         <sd-tries [done]="tried" (pick)="startTry($event)" />
+        @if (finished) {
+          <button type="button" class="sd-onward" (click)="showMore()">
+            <span>See what else it does</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+          </button>
+        }
       </section>
     </div>
 

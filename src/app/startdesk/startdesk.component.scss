@@ -580,6 +580,58 @@ body:has(.sd) {
     pointer-events: none;
   }
 
+  // Once everything on the lists is done. On the demo's bottom edge, unless
+  // there's room under it (below).
+  .sd-onward {
+    position: absolute;
+    top: calc(100% + var(--sd-onward-y, -22px));
+    left: 50%;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    height: 44px;
+    padding: 0 7px 0 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--sd-fg);
+    background: #18181b;
+    box-shadow:
+      0 0 0 1px #ffffff2e,
+      0 0 32px 2px #4463ff80;
+    translate: -50% 0;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background: #232328;
+    }
+
+    svg {
+      width: 30px;
+      height: 30px;
+      padding: 7px;
+      border-radius: 50%;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      background: var(--sd-accent);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    // Follows the confetti, rather than competing with it.
+    .sd-onward {
+      animation: sd-onward-in 0.6s 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+      path {
+        animation: sd-onward-arrow 1.5s 1.7s ease-in-out infinite;
+      }
+    }
+  }
+
   .sd-demo-window {
     width: 100%;
     max-width: var(--sd-demo-w);
@@ -597,12 +649,20 @@ body:has(.sd) {
   @media (min-width: 768px) and (pointer: fine) {
     & {
       --sd-tries-h: 98px;
+      // Over the middle of the two rows, which step back for it.
+      --sd-onward-y: 34px;
+    }
+
+    .is-finished .sd-try-list {
+      opacity: 0.25;
+      transition: opacity 0.4s 1.1s;
     }
   }
 
   @media (min-width: 1500px) and (pointer: fine) {
     & {
       --sd-tries-h: 0px;
+      --sd-onward-y: -22px;
       --sd-rail-w: clamp(212px, 12.6vw, 312px);
       --sd-rail-gap: clamp(18px, 1.7vw, 44px);
       --sd-demo-side: calc(var(--sd-rail-w) + var(--sd-rail-gap) + 24px);
@@ -705,6 +765,17 @@ body:has(.sd) {
   @media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 768px) {
     & {
       --sd-demo-w: min(1680px, 100vw - 2 * var(--sd-demo-side), (100lvh - 96px - var(--sd-tries-h)) * 16 / 9);
+    }
+  }
+
+  // Under the demo at rest, as far as the window's height leaves room.
+  @media (prefers-reduced-motion: no-preference) and (min-height: 640px) and (min-width: 1500px) and (pointer: fine) {
+    & {
+      --sd-onward-y: min(22px, 100lvh - var(--sd-demo-rest) - var(--sd-demo-h) - 64px);
+    }
+
+    .is-finished .sd-try-list {
+      opacity: 1;
     }
   }
 
@@ -936,5 +1007,23 @@ body:has(.sd) {
   50% {
     opacity: 0.45;
     transform: scale(0.8);
+  }
+}
+
+@keyframes sd-onward-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes sd-onward-arrow {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+
+  50% {
+    transform: translateY(3px);
   }
 }

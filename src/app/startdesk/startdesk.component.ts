@@ -27,6 +27,7 @@ import {
   installTarget,
 } from './startdesk-content';
 import { TopoGlDirective } from './topo-gl.directive';
+import { throwConfetti } from './tries/confetti';
 import { SdTriesComponent } from './tries/sd-tries.component';
 
 /**
@@ -70,8 +71,11 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   demoLive = false;
   /** What the visitor has tried in the demo so far. */
   tried: ReadonlySet<TryId> = new Set();
+  /** Everything on the lists has just been done: point down the page, until the visitor moves on. */
+  finished = false;
   menuOpen = false;
 
+  private clearConfetti = () => {};
   private frame = 0;
   private demoTimer = 0;
   private wide?: MediaQueryList;
@@ -113,6 +117,7 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
     this.wide?.removeEventListener('change', this.onWideChange);
     cancelAnimationFrame(this.frame);
     clearTimeout(this.demoTimer);
+    this.clearConfetti();
     this.title.setTitle('janton.dev');
   }
 
@@ -121,11 +126,22 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   onTried(id: TryId): void {
+    if (this.triedAll) return;
     this.tried = new Set([...this.tried, id]);
+    if (!this.triedAll) return;
+    this.finished = true;
+    this.zone.runOutsideAngular(() => (this.clearConfetti = throwConfetti(this.doc)));
+  }
+
+  /** On to what comes after the demo. */
+  showMore(): void {
+    this.finished = false;
+    this.scrollTo('features');
   }
 
   /** An item on the lists was picked: bring the demo to rest if it isn't, and start the item in it. */
   startTry(id: TryId): void {
+    this.finished = false;
     const box = this.demoWindowRef?.nativeElement.getBoundingClientRect();
     if (box && (box.top < 0 || box.bottom > window.innerHeight)) this.scrollTo('try');
     this.browser?.startTry(id);
