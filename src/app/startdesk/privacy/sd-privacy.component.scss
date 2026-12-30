@@ -41,6 +41,11 @@
     color: var(--sd-muted);
   }
 
+  p + p,
+  p + ul {
+    margin-top: 14px;
+  }
+
   .sd-privacy-date {
     margin-top: 12px;
     font-size: 13px;

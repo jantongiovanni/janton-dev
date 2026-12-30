@@ -6,13 +6,16 @@
 
 export type Browser = 'chrome' | 'edge' | 'firefox';
 
-// TODO(launch): real store listing URLs. Until then every install button
-// scrolls to the closing call to action.
-export const STORE_LINKS: Record<Browser, string> = {
-  chrome: '#install',
-  edge: '#install',
-  firefox: '#install',
+// TODO(launch): each store's listing URL, once the listing is approved. While a
+// store has none, its buttons show the demo and the page says it is coming soon.
+export const STORE_LINKS: Record<Browser, string | null> = {
+  chrome: null,
+  edge: null,
+  firefox: null,
 };
+
+/** Where to write about StartDesk or a Supporter Pack. Creem asks for one on the page. */
+export const SUPPORT_EMAIL = 'joeantongiovanni@gmail.com';
 
 export const BROWSER_NAMES: Record<Browser, string> = {
   chrome: 'Chrome',
@@ -30,20 +33,26 @@ export function detectBrowser(userAgent: string): Browser {
 export type InstallTarget = {
   browser: Browser;
   name: string;
-  href: string;
-  /** The other two browsers, for "Also for ..." lines. */
+  /** The visitor's store, or null while StartDesk isn't in it. */
+  href: string | null;
+  /** The other browsers whose store has StartDesk, for "Also for ..." lines. */
   others: { browser: Browser; name: string; href: string }[];
+  /** The browsers whose store doesn't have it yet, as in "Edge and Firefox"; null when all do. */
+  soon: string | null;
 };
 
-export function installTarget(browser: Browser): InstallTarget {
+export function installTarget(browser: Browser, links = STORE_LINKS): InstallTarget {
   const all: Browser[] = ['chrome', 'edge', 'firefox'];
+  const soon = all.filter((b) => !links[b]).map((b) => BROWSER_NAMES[b]);
   return {
     browser,
     name: BROWSER_NAMES[browser],
-    href: STORE_LINKS[browser],
-    others: all
-      .filter((b) => b !== browser)
-      .map((b) => ({ browser: b, name: BROWSER_NAMES[b], href: STORE_LINKS[b] })),
+    href: links[browser],
+    others: all.flatMap((b) => {
+      const href = links[b];
+      return b !== browser && href ? [{ browser: b, name: BROWSER_NAMES[b], href }] : [];
+    }),
+    soon: soon.length ? new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(soon) : null,
   };
 }
 
@@ -259,5 +268,9 @@ export const FAQS = [
   {
     q: 'Can I go back to the normal new tab?',
     a: 'Remove or turn off the extension and your browser’s own new tab comes back.',
+  },
+  {
+    q: 'What’s in the Supporter Pack?',
+    a: 'For $6, once, you can use, save and download the topographic wallpapers you generate, change the color of the icons, and turn off the supporter window. Creem handles the payment and emails you a key. It’s not a subscription.',
   },
 ];

@@ -42,11 +42,7 @@
         <a href="#pricing" (click)="scrollTo('pricing', $event)">Pricing</a>
       </div>
       <div class="sd-header-end">
-        <a class="key key-blue key-sm" [href]="install.href">
-          <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>
-          <span class="sd-wide-only">Add to {{ install.name }}</span>
-          <span class="sd-narrow-only">Install</span>
-        </a>
+        <a sdInstall class="key key-blue key-sm" [install]="install" [short]="true"></a>
         <button type="button" class="sd-menu-button" [attr.aria-expanded]="menuOpen" aria-label="Menu" (click)="menuOpen = !menuOpen">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
@@ -83,16 +79,10 @@
           knowing where they are.
         </p>
         <div class="reveal sd-hero-ctas" style="animation-delay: 210ms">
-          <a class="key key-blue" [href]="install.href">
-            <span class="dot"></span>
-            <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>
-            Add to {{ install.name }}
-          </a>
+          <a sdInstall class="key key-blue" [install]="install"><span class="dot"></span></a>
         </div>
         <p class="reveal sd-hero-note" style="animation-delay: 280ms">
-          Free. No account. Also for
-          <a [href]="install.others[0].href">{{ install.others[0].name }}</a> and
-          <a [href]="install.others[1].href">{{ install.others[1].name }}</a>.
+          Free. No account. <sd-install-note [install]="install" />
         </p>
       </div>
 
@@ -117,10 +107,9 @@
         <p><span class="label">Live demo</span> The demo runs on a computer. Open this page on one to try every Desktop.</p>
       } @else if (triedAll) {
         <p><span class="label">All done</span> That’s everything on the lists. The one you install keeps what you change.</p>
-        <a class="key key-blue key-sm" [href]="install.href">
-          <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>
-          Add to {{ install.name }}
-        </a>
+        @if (install.href) {
+          <a sdInstall class="key key-blue key-sm" [install]="install"></a>
+        }
       } @else {
         <p><span class="label">Try it</span> This is the real StartDesk, so go wherever you like. Pick anything on the lists to jump to it. Nothing you change is saved.</p>
       }
@@ -165,6 +154,11 @@
         <p>Made by</p>
         <a routerLink="/">janton.dev</a>
         <a href="https://github.com/jantongiovanni" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="sd-footer-col">
+        <p>Help and legal</p>
+        <a [href]="'mailto:' + supportEmail">{{ supportEmail }}</a>
+        <a routerLink="/startdesk/terms">Terms of Service</a>
         <a routerLink="/startdesk/privacy">Privacy policy</a>
       </div>
     </div>

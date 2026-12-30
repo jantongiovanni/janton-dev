@@ -21,11 +21,13 @@ import {
   DEMO_DESKTOPS,
   DemoDesktopId,
   InstallTarget,
+  SUPPORT_EMAIL,
   TRY_LISTS,
   TryId,
   detectBrowser,
   installTarget,
 } from './startdesk-content';
+import { SdInstallComponent, SdInstallNoteComponent } from './install/sd-install.component';
 import { TopoGlDirective } from './topo-gl.directive';
 import { throwConfetti } from './tries/confetti';
 import { SdTriesComponent } from './tries/sd-tries.component';
@@ -48,6 +50,8 @@ import { SdTriesComponent } from './tries/sd-tries.component';
     SdBrowserComponent,
     SdTriesComponent,
     SdFeaturesComponent,
+    SdInstallComponent,
+    SdInstallNoteComponent,
     SdClosingComponent,
   ],
   templateUrl: './startdesk.component.html',
@@ -62,6 +66,7 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   @ViewChild(SdBrowserComponent) private browser?: SdBrowserComponent;
 
   readonly desktops = DEMO_DESKTOPS;
+  readonly supportEmail = SUPPORT_EMAIL;
   readonly year = new Date().getFullYear();
   install: InstallTarget = installTarget('chrome');
 
