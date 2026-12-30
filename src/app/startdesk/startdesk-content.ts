@@ -210,9 +210,10 @@ export const SHOTS = {
   ],
 };
 
-/** Matches the Welcome message's checklist in the app (winstart #119). */
+/** Matches the Welcome message's checklist in the app (winstart's src/onboarding/steps.ts). */
 export const ONBOARDING_STEPS = [
   'Add your first shortcut',
+  'Bring in your bookmarks',
   'Move a shortcut',
   'Make a Folder',
   'Change your background',

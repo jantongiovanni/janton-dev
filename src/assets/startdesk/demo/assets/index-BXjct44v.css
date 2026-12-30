@@ -1,0 +1,1 @@
+@media(prefers-reduced-motion:no-preference){.guideRing.demoSpotlight{animation:demo-spotlight 3.2s ease-in-out both}}.guideTip.guideTip{max-width:380px;font-size:16px}@keyframes demo-spotlight{0%{opacity:0;transform:scale(1.14)}12%,36%,64%{opacity:1;transform:none}24%,50%{transform:scale(1.06)}90%{opacity:1}to{opacity:0;transform:none}}

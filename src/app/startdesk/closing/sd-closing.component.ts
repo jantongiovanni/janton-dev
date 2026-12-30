@@ -30,7 +30,7 @@ export class SdClosingComponent implements AfterViewInit, OnDestroy {
 
   readonly steps = ONBOARDING_STEPS;
   /** How many Welcome steps the mock shows as done. */
-  readonly done = 4;
+  readonly done = 5;
   readonly includes = FREE_INCLUDES;
   readonly faqs = FAQS;
   /** Each odometer wheel's strip, 0 to 9 and round to 0 again. */
