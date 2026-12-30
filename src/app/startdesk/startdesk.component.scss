@@ -589,6 +589,7 @@ body:has(.sd) {
     display: inline-flex;
     align-items: center;
     gap: 12px;
+    width: max-content;
     height: 44px;
     padding: 0 7px 0 18px;
     border-radius: 999px;
@@ -605,6 +606,11 @@ body:has(.sd) {
 
     &:hover {
       background: #232328;
+    }
+
+    .sd-onward-hint {
+      margin-left: 4px;
+      color: var(--sd-accent-text);
     }
 
     svg {

@@ -105,7 +105,7 @@
         <sd-tries [done]="tried" (pick)="startTry($event)" />
         @if (finished) {
           <button type="button" class="sd-onward" (click)="showMore()">
-            <span>See what else it does</span>
+            <span>Thanks for trying out StartDesk! <span class="sd-onward-hint">Scroll to see more</span></span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" /></svg>
           </button>
         }
