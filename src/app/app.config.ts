@@ -1,6 +1,7 @@
 import { ViewportScroller } from '@angular/common';
 import { APP_INITIALIZER, ApplicationConfig, inject } from '@angular/core';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideClientHydration } from '@angular/platform-browser';
+import { provideRouter, withEnabledBlockingInitialNavigation, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
 
@@ -17,9 +18,15 @@ function scrollMarginOffset(): [number, number] {
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    // Takes over the HTML the build wrote instead of drawing the page again.
+    provideClientHydration(),
     // New pages open at the top (or at their #section), and Back returns to
     // where you were.
-    provideRouter(routes, withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' })),
+    provideRouter(
+      routes,
+      withInMemoryScrolling({ scrollPositionRestoration: 'enabled', anchorScrolling: 'enabled' }),
+      withEnabledBlockingInitialNavigation(),
+    ),
     {
       provide: APP_INITIALIZER,
       multi: true,

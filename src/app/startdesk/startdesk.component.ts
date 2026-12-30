@@ -1,4 +1,4 @@
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, isPlatformServer } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectorRef,
@@ -8,6 +8,7 @@ import {
   NgZone,
   OnDestroy,
   OnInit,
+  PLATFORM_ID,
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
@@ -91,6 +92,7 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
     private title: Title,
     private meta: Meta,
     @Inject(DOCUMENT) private doc: Document,
+    @Inject(PLATFORM_ID) private platform: object,
   ) {}
 
   ngOnInit(): void {
@@ -105,6 +107,8 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
+    // Nothing to measure while the build renders the page's HTML.
+    if (isPlatformServer(this.platform)) return;
     this.zone.runOutsideAngular(() => {
       window.addEventListener('scroll', this.onScroll, { passive: true });
       window.addEventListener('resize', this.onScroll, { passive: true });
