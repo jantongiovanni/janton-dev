@@ -104,10 +104,12 @@
           </div>
           <table class="jd-sr">
             <caption>Merged pull requests in 2026, by half</caption>
-            <tr><th scope="col">Period</th><th scope="col">Web, design system and tests</th><th scope="col">API and Lambdas</th><th scope="col">Total</th></tr>
-            @for (row of split; track row.period) {
-              <tr><th scope="row">{{ row.period }}, {{ row.role }}</th><td>{{ row.front }}</td><td>{{ row.back }}</td><td>{{ row.total }}</td></tr>
-            }
+            <tbody>
+              <tr><th scope="col">Period</th><th scope="col">Web, design system and tests</th><th scope="col">API and Lambdas</th><th scope="col">Total</th></tr>
+              @for (row of split; track row.period) {
+                <tr><th scope="row">{{ row.period }}, {{ row.role }}</th><td>{{ row.front }}</td><td>{{ row.back }}</td><td>{{ row.total }}</td></tr>
+              }
+            </tbody>
           </table>
         </figure>
       </div>

@@ -20,6 +20,8 @@
             "outputPath": "dist/janton-dev",
             "index": "src/index.html",
             "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "prerender": true,
             "polyfills": [
               "zone.js"
             ],

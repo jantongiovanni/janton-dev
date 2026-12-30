@@ -1,4 +1,5 @@
-import { AfterViewInit, Directive, ElementRef, Input, NgZone, OnDestroy } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
+import { AfterViewInit, Directive, ElementRef, Inject, Input, NgZone, OnDestroy, PLATFORM_ID } from '@angular/core';
 
 /**
  * Topographic background effects for the StartDesk page, drawn with WebGL.
@@ -30,9 +31,12 @@ export class TopoGlDirective implements AfterViewInit, OnDestroy {
   constructor(
     private el: ElementRef<HTMLCanvasElement>,
     private zone: NgZone,
+    @Inject(PLATFORM_ID) private platform: object,
   ) {}
 
   ngAfterViewInit(): void {
+    // The build renders the page's HTML without a canvas to draw on.
+    if (isPlatformServer(this.platform)) return;
     this.zone.runOutsideAngular(() => {
       this.stop = startTopo(this.el.nativeElement, this.variant, this.sdTopoEdge);
     });

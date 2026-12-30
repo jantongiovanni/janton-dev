@@ -1,15 +1,18 @@
+import { isPlatformServer } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
   EventEmitter,
+  Inject,
   NgZone,
   OnDestroy,
   Output,
+  PLATFORM_ID,
+  signal,
   ViewChild,
   ViewEncapsulation,
-  signal,
 } from '@angular/core';
 import { JdMapGlDirective } from './jd-map-gl.directive';
 import { SEA, terrain } from './map-terrain';
@@ -80,9 +83,14 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
 
   private sizes?: ResizeObserver;
 
-  constructor(private zone: NgZone) {}
+  constructor(
+    private zone: NgZone,
+    @Inject(PLATFORM_ID) private platform: object,
+  ) {}
 
   ngAfterViewInit(): void {
+    // Nothing to measure while the build renders the page's HTML.
+    if (isPlatformServer(this.platform)) return;
     const map = this.mapRef?.nativeElement;
     if (!map) return;
     this.zone.runOutsideAngular(() => {
