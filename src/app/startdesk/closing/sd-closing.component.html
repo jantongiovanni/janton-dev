@@ -38,7 +38,7 @@
 <section class="sd-pricing" id="pricing" aria-labelledby="sd-pricing-title">
   <div class="sd-section-head">
     <h2 id="sd-pricing-title">Pricing</h2>
-    <p>StartDesk is free. If it earns a spot in your day, the Supporter Pack adds a few cosmetic-only extras.</p>
+    <p>StartDesk is free. If it earns a spot in your day, the Supporter Pack adds a few cosmetic-only extras for $6, once.</p>
   </div>
   <div class="sd-pricing-body">
     <div class="sd-ticket sd-once">
@@ -64,11 +64,7 @@
           <span class="sd-price-per" aria-hidden="true">forever</span>
         </div>
         <p class="sd-ticket-note">No account. No card. Nothing to cancel.</p>
-        <a class="key key-blue sd-ticket-cta" [href]="install.href">
-          <span class="dot"></span>
-          <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>
-          Add to {{ install.name }}
-        </a>
+        <a sdInstall class="key key-blue sd-ticket-cta" [install]="install"><span class="dot"></span></a>
       </div>
       <div class="sd-ticket-list">
         <ol>
@@ -95,8 +91,9 @@
     <div class="sd-also ring-line">
       <div class="sd-also-label">
         <span>Also for</span>
-        <img [src]="'assets/startdesk/browsers/' + install.others[0].browser + '.svg'" alt="" width="20" height="20" />
-        <img [src]="'assets/startdesk/browsers/' + install.others[1].browser + '.svg'" alt="" width="20" height="20" />
+        @for (browser of otherBrowsers; track browser) {
+          <img [src]="'assets/startdesk/browsers/' + browser + '.svg'" alt="" width="20" height="20" />
+        }
       </div>
       <ul>
         <li>Same desktop, same features</li>
@@ -106,6 +103,8 @@
       <div class="sd-also-keys">
         @for (other of install.others; track other.browser) {
           <a class="key key-dark" [href]="other.href">Add to {{ other.name }}</a>
+        } @empty {
+          <span class="sd-also-soon">Coming soon</span>
         }
       </div>
     </div>
@@ -135,17 +134,16 @@
       <svg aria-hidden="true"><use href="#sd-mark" /></svg>
     </div>
     <h2 id="sd-final-title">What’s going on your desktop?</h2>
-    <p>Install StartDesk, open a new tab, and put your first shortcut down.</p>
+    @if (install.href) {
+      <p>Install StartDesk, open a new tab, and put your first shortcut down.</p>
+    } @else {
+      <p>Open the demo and put your first shortcut down.</p>
+    }
     <div class="sd-final-ctas">
-      <a class="sd-btn-primary" [href]="install.href">
-        <svg aria-hidden="true"><use [attr.href]="'#sd-' + install.browser" /></svg>
-        Add to {{ install.name }}
-      </a>
+      <a sdInstall class="sd-btn-primary" [install]="install"></a>
     </div>
     <p class="sd-final-note">
-      Free. Also for
-      <a [href]="install.others[0].href">{{ install.others[0].name }}</a> and
-      <a [href]="install.others[1].href">{{ install.others[1].name }}</a>.
+      Free. <sd-install-note [install]="install" />
     </p>
   </div>
 </section>
