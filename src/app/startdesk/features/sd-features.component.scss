@@ -208,6 +208,7 @@ $loop: 9s;
 
   .sd-pin-chip {
     position: absolute;
+    top: var(--top);
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -233,9 +234,12 @@ $loop: 9s;
     }
   }
 
-  // Small enough on a phone to sit between the rows of shortcuts.
+  // Small enough on a phone to sit between the rows of shortcuts. The lower two
+  // end 3px above the icons they name, whose rows start at 67.4% and 77.7% of
+  // the picture.
   @media (max-width: 639.98px) {
     .sd-pin-chip {
+      top: var(--top-phone, var(--top));
       gap: 4px;
       height: 20px;
       padding: 0 8px 0 6px;
@@ -243,6 +247,13 @@ $loop: 9s;
 
       > span {
         transform: translateY(-0.75px);
+
+        // Android places the line higher than other phones do. Trimmed to its
+        // capitals, the text centers the same way everywhere.
+        @supports (text-box: trim-both cap alphabetic) {
+          text-box: trim-both cap alphabetic;
+          transform: none;
+        }
       }
 
       svg {
