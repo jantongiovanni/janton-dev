@@ -1,6 +1,6 @@
 <section class="jd-hero" aria-labelledby="jd-hero-title">
   <div class="jd-map" #map>
-    <canvas jdMapGl [jdMapUnit]="unit()"></canvas>
+    <canvas jdMapGl [jdMapUnit]="unit()" [jdMapHills]="hills()"></canvas>
     <div class="jd-map-shade"></div>
 
     <div class="jd-hero-copy" #copy>
@@ -30,14 +30,15 @@
     @for (pin of pins(); track pin.target) {
       <a
         class="jd-pin"
-        [class.is-big]="pin.big"
+        [class.is-big]="pin.size === 'big'"
+        [class.is-mid]="pin.size === 'mid'"
         [href]="'#' + pin.target"
         [style.left.px]="pin.x"
         [style.top.px]="pin.y"
         (click)="go(pin.target, $event)"
       >
         <span class="jd-pin-mark" aria-hidden="true"></span>
-        <span class="jd-pin-name">{{ pin.name }}</span>
+        <span class="jd-pin-chip"><span class="jd-pin-name">{{ pin.name }}</span></span>
       </a>
     }
 

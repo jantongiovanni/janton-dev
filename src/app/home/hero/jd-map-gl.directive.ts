@@ -1,6 +1,6 @@
 import { isPlatformServer } from '@angular/common';
 import { AfterViewInit, Directive, ElementRef, Inject, Input, NgZone, OnDestroy, PLATFORM_ID } from '@angular/core';
-import { TERRAIN_GLSL } from './map-terrain';
+import { Hill, MAX_HILLS, TERRAIN_GLSL } from './map-terrain';
 
 /**
  * The hero's trail map, drawn with WebGL in the StartDesk page's blues:
@@ -8,7 +8,7 @@ import { TERRAIN_GLSL } from './map-terrain';
  * the west with faint soundings. Lines near the pointer light up like a
  * headlamp.
  *
- * The map is still, so it draws only when something changes (size, pointer),
+ * The map is still, so it draws only when something changes (size, pointer, hills),
  * renders at most 1.5x device pixels, and stays hidden (the panel's flat color
  * shows) if WebGL is unavailable.
  */
@@ -20,8 +20,14 @@ import { TERRAIN_GLSL } from './map-terrain';
 export class JdMapGlDirective implements AfterViewInit, OnDestroy {
   /** CSS pixels per world unit. */
   @Input() jdMapUnit = 560;
+  /** The hills under the pins. */
+  @Input() set jdMapHills(hills: Hill[]) {
+    this.hills = hills;
+    this.map?.redraw();
+  }
 
   private map?: MapRenderer;
+  private hills: Hill[] = [];
 
   constructor(
     private el: ElementRef<HTMLCanvasElement>,
@@ -33,7 +39,11 @@ export class JdMapGlDirective implements AfterViewInit, OnDestroy {
     // The build renders the page's HTML without a canvas to draw on.
     if (isPlatformServer(this.platform)) return;
     this.zone.runOutsideAngular(() => {
-      this.map = startMap(this.el.nativeElement, () => this.jdMapUnit);
+      this.map = startMap(
+        this.el.nativeElement,
+        () => this.jdMapUnit,
+        () => this.hills,
+      );
     });
   }
 
@@ -142,10 +152,10 @@ void main() {
   gl_FragColor = vec4(col, 1.);
 }`;
 
-type MapRenderer = { pointer(x: number | null, y: number): void; stop(): void };
+type MapRenderer = { pointer(x: number | null, y: number): void; redraw(): void; stop(): void };
 
-function startMap(canvas: HTMLCanvasElement, unit: () => number): MapRenderer {
-  const none: MapRenderer = { pointer: () => {}, stop: () => {} };
+function startMap(canvas: HTMLCanvasElement, unit: () => number, hills: () => Hill[]): MapRenderer {
+  const none: MapRenderer = { pointer: () => {}, redraw: () => {}, stop: () => {} };
   const gl = canvas.getContext('webgl', {
     alpha: false,
     antialias: false,
@@ -179,6 +189,8 @@ function startMap(canvas: HTMLCanvasElement, unit: () => number): MapRenderer {
   const scale = uniform('u');
   const pointerAt = uniform('ptr');
   const lampAt = uniform('lamp');
+  const hillsAt = uniform('hills');
+  const hillData = new Float32Array(4 * MAX_HILLS);
 
   let ratio = 1;
   let px = -1e4;
@@ -198,6 +210,11 @@ function startMap(canvas: HTMLCanvasElement, unit: () => number): MapRenderer {
     gl.uniform1f(scale, unit() * ratio);
     gl.uniform2f(pointerAt, px * ratio, canvas.height - py * ratio);
     gl.uniform1f(lampAt, lamp);
+    hillData.fill(0);
+    hills()
+      .slice(0, MAX_HILLS)
+      .forEach((hill, i) => hillData.set([hill.x, hill.y, hill.top, hill.size], 4 * i));
+    gl.uniform4fv(hillsAt, hillData);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     canvas.style.opacity = '1';
     if (lamp !== lampTarget) request();
@@ -236,6 +253,7 @@ function startMap(canvas: HTMLCanvasElement, unit: () => number): MapRenderer {
       }
       request();
     },
+    redraw: request,
     stop() {
       cancelAnimationFrame(frame);
       sizes.disconnect();
