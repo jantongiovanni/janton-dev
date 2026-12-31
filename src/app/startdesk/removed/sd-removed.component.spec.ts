@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { RemovedAnswerSender, SendResult, describeSender, postAnswer, versionFrom } from './removed-answer';
+import { SendResult } from '../feedback-service';
+import { RemovedAnswerSender, describeSender, versionFrom } from './removed-answer';
 import { SdRemovedComponent } from './sd-removed.component';
 
 describe('SdRemovedComponent', () => {
@@ -84,19 +85,5 @@ describe('removed answers', () => {
     const edge = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0';
     expect(describeSender('1.0.0', edge)).toBe('StartDesk 1.0.0, Edge 143 on Windows');
     expect(describeSender(null, '')).toBe('StartDesk, Unknown browser');
-  });
-
-  it('posts what the feedback service takes, and believes only its own yes', async () => {
-    const answer = (body: string, status = 200) =>
-      jasmine.createSpy('fetch').and.resolveTo(new Response(body, { status }));
-    const ok = answer('{"sent":true}');
-    expect(await postAnswer('Hi', 'StartDesk 1.0.0', ok)).toBe('sent');
-    const [url, init] = ok.calls.mostRecent().args;
-    expect(url).toBe('/api/feedback');
-    expect(init.keepalive).toBeTrue();
-    expect(JSON.parse(init.body)).toEqual({ kind: 'feedback', message: 'Hi', about: 'StartDesk 1.0.0' });
-    expect(await postAnswer('Hi', '', answer('{"sent":false}', 429))).toBe('busy');
-    expect(await postAnswer('Hi', '', answer('{"sent":false}', 502))).toBe('failed');
-    expect(await postAnswer('Hi', '', answer('<!doctype html>'))).toBe('failed');
   });
 });

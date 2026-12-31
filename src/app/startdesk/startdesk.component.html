@@ -79,7 +79,11 @@
           knowing where they are.
         </p>
         <div class="reveal sd-hero-ctas" style="animation-delay: 210ms">
-          <a sdInstall class="key key-blue" [install]="install"><span class="dot"></span></a>
+          @if (install.notify === 'form') {
+            <sd-notify />
+          } @else {
+            <a sdInstall class="key key-blue" [install]="install"><span class="dot"></span></a>
+          }
         </div>
         <p class="reveal sd-hero-note" style="animation-delay: 280ms">
           Free. No account. <sd-install-note [install]="install" />
@@ -114,6 +118,8 @@
         <p><span class="label">All done</span> That’s everything on the lists. The one you install keeps what you change.</p>
         @if (install.href) {
           <a sdInstall class="key key-blue key-sm" [install]="install"></a>
+        } @else if (install.notify === 'form') {
+          <sd-notify />
         }
       } @else {
         <p><span class="label">Try it</span> This is the real StartDesk, so go wherever you like. Pick anything on the lists to jump to it. Nothing you change is saved.</p>
