@@ -23,9 +23,8 @@ body:has(.sd) {
   --sd-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
   --sd-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   // Hero geometry: the demo window's size, where it starts and how far it
-  // overlaps the hero panel. Phone values first.
-  --sd-demo-w: 100%;
-  --sd-demo-h: calc((100vw - 32px) * 0.5625);
+  // overlaps the hero panel. Phone values first; the size of what stands in for
+  // the live demo there is further down, with the tour.
   --sd-demo-top: 0px;
   --sd-demo-overlap: calc(var(--sd-demo-h) / 2);
   --sd-gutter: 8px;
@@ -642,7 +641,6 @@ body:has(.sd) {
     width: 100%;
     max-width: var(--sd-demo-w);
     margin: 0 auto;
-    padding: 0 16px;
     transform-origin: top;
   }
 
@@ -703,10 +701,6 @@ body:has(.sd) {
 
     .sd-stage-demo {
       padding: 0 24px;
-    }
-
-    .sd-demo-window {
-      padding: 0;
     }
 
     .sd-demo-fit {
@@ -782,6 +776,20 @@ body:has(.sd) {
 
     .is-finished .sd-try-list {
       opacity: 1;
+    }
+  }
+
+  // Without the live demo, its recorded tour (4:5) stands in the demo window's
+  // place, no taller than the screen has room for. The opposite of the
+  // component's media query for the live demo.
+  @media not all and (min-width: 768px) and (pointer: fine) {
+    & {
+      --sd-demo-w: min(100vw - 32px, 480px, max(240px, (100lvh - 120px) * 0.8));
+      --sd-demo-h: calc(var(--sd-demo-w) * 1.25);
+    }
+
+    .sd-demo-fit {
+      display: none;
     }
   }
 
