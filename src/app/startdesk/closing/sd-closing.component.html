@@ -103,8 +103,9 @@
       <div class="sd-also-keys">
         @for (other of install.others; track other.browser) {
           <a class="key key-dark" [href]="other.href">Add to {{ other.name }}</a>
-        } @empty {
-          <span class="sd-also-soon">Coming soon</span>
+        }
+        @if (install.soon) {
+          <span class="sd-also-soon">{{ install.soon }} pending approval</span>
         }
       </div>
     </div>
