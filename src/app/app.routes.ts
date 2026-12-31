@@ -17,5 +17,10 @@ export const routes: Routes = [
     loadComponent: () =>
       import('./startdesk/terms/sd-terms.component').then((m) => m.SdTermsComponent),
   },
+  {
+    path: 'startdesk/removed',
+    loadComponent: () =>
+      import('./startdesk/removed/sd-removed.component').then((m) => m.SdRemovedComponent),
+  },
   { path: '**', redirectTo: '' },
 ];
