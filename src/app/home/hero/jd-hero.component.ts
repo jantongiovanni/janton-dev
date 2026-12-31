@@ -16,34 +16,42 @@ import {
 } from '@angular/core';
 import { JdMapGlDirective } from './jd-map-gl.directive';
 import { SEA, terrain } from './map-terrain';
+import { PinMotion, startPinMotion } from './pin-motion';
 
-type Pin = { name: string; target: string; big: boolean; x: number; y: number };
+/** StartDesk is the biggest pin, then Work and About, then the other projects. */
+type Size = 'big' | 'mid' | 'small';
+type Pin = { name: string; target: string; size: Size; x: number; y: number };
 type Box = { l: number; r: number; t: number; b: number };
 /** A pin to place. `reach` is how far, in CSS pixels, it may move from its spot to sit on a summit. */
-type Spot = { name: string; target: string; big?: boolean; reach: number };
+type Spot = { name: string; target: string; size: Size; reach: number };
 
-/** StartDesk's pin, the big one, in the middle of the other projects. */
-const STARTDESK: Spot = { name: 'StartDesk', target: 'projects', big: true, reach: 24 };
+/** StartDesk's pin, in the middle of the others. */
+const STARTDESK: Spot = { name: 'StartDesk', target: 'projects', size: 'big', reach: 24 };
 
-/** The other projects around StartDesk: where each label's middle sits from StartDesk's, in CSS pixels. */
+/**
+ * The pins around StartDesk, the other projects first and then Work and About
+ * below them: where each label's middle sits from StartDesk's, in CSS pixels.
+ */
 const AROUND: (Spot & { dx: number; dy: number })[] = [
-  { name: 'TopoMap', target: 'topomap', reach: 18, dx: -170, dy: -95 },
-  { name: 'janton.dev', target: 'jantondev', reach: 18, dx: 170, dy: -90 },
-  { name: 'New Tab Redirect', target: 'redirect', reach: 18, dx: 0, dy: 105 },
+  { name: 'TopoMap', target: 'topomap', size: 'small', reach: 18, dx: -146, dy: -94 },
+  { name: 'janton.dev', target: 'jantondev', size: 'small', reach: 18, dx: 148, dy: -84 },
+  { name: 'New Tab Redirect', target: 'redirect', size: 'small', reach: 18, dx: -6, dy: 90 },
+  { name: 'Work', target: 'work', size: 'mid', reach: 24, dx: 164, dy: 172 },
+  { name: 'About', target: 'about', size: 'mid', reach: 24, dx: -98, dy: 198 },
 ];
 
-/** Work out on the right and About lower down, as fractions of the open map. */
-const SECTIONS: (Spot & { fx: number; fy: number })[] = [
-  { name: 'Work', target: 'work', reach: 40, fx: 1, fy: 0.6 },
-  { name: 'About', target: 'about', reach: 64, fx: 0.3, fy: 0.84 },
-];
+/** Each size's type, and the width and height of what's around the letters, from jd-hero.component.scss. */
+const SIZES: Record<Size, { font: number; mark: number; w: number; h: number }> = {
+  big: { font: 16, mark: 20, w: 60, h: 38 },
+  mid: { font: 14, mark: 16, w: 50, h: 32 },
+  small: { font: 12, mark: 14, w: 43, h: 28 },
+};
 
-/** A pin's box around its summit, from the styles in jd-hero.component.scss (JetBrains Mono is 0.6em wide, plus 0.06em tracking). */
+/** A pin's box around its summit (JetBrains Mono is 0.6em wide, plus 0.06em tracking). */
 function pinBox(spot: Spot, x: number, y: number): Box {
-  const l = x - (spot.big ? 9 : 6);
-  const w = spot.big ? spot.name.length * 14 * 0.66 + 52 : spot.name.length * 11 * 0.66 + 36;
-  const h = spot.big ? 32 : 23;
-  return { l, r: l + w, t: y - h / 2, b: y + h / 2 };
+  const { font, mark, w, h } = SIZES[spot.size];
+  const l = x - mark / 2;
+  return { l, r: l + spot.name.length * font * 0.66 + w, t: y - h / 2, b: y + h / 2 };
 }
 
 /** How far right of its summit a pin's middle sits. */
@@ -82,6 +90,7 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
   readonly pins = signal<Pin[]>([]);
 
   private sizes?: ResizeObserver;
+  private motion?: PinMotion;
 
   constructor(
     private zone: NgZone,
@@ -94,6 +103,7 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
     const map = this.mapRef?.nativeElement;
     if (!map) return;
     this.zone.runOutsideAngular(() => {
+      this.motion = startPinMotion(map);
       this.sizes = new ResizeObserver(() => this.zone.run(() => this.layout()));
       this.sizes.observe(map);
       // The copy's width depends on Inter, so place the pins again once it loads.
@@ -108,6 +118,7 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
     map?.removeEventListener('pointermove', this.onPointer);
     map?.removeEventListener('pointerleave', this.onLeave);
     this.sizes?.disconnect();
+    this.motion?.stop();
   }
 
   go(target: string, event: Event): void {
@@ -117,9 +128,8 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
 
   /**
    * Places the pins for the map's current size, in the open map right of the
-   * copy: StartDesk with the other projects around it, Work out on the right
-   * and About lower down. Each pin takes the free summit nearest its spot
-   * (StartDesk the highest).
+   * copy: StartDesk with the others close around it. Each pin takes the free
+   * summit nearest its spot (StartDesk the highest).
    */
   private layout(): void {
     const map = this.mapRef?.nativeElement;
@@ -128,6 +138,7 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
     const H = map.clientHeight;
     const unit = W < 768 ? 420 : 560;
     this.unit.set(unit);
+    this.motion?.changed();
 
     // The copy's lines are shrink-wrapped, so its widest line marks where open map starts.
     const copy = this.copyRef?.nativeElement;
@@ -136,10 +147,7 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
     const right = W - 28;
     const top = 112;
     const bottom = H - 96;
-    // Room for the summits themselves; their labels may run on toward `right`.
-    const w = W - 140 - left;
-    const h = bottom - top;
-    if (W < 1024 || w < 300) {
+    if (W < 1024 || right - left < 412) {
       this.pins.set([]);
       return;
     }
@@ -153,54 +161,60 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
     // The free summit nearest the spot (the highest, for StartDesk), else the spot itself or just above or below it.
     const place = (spot: Spot, sx: number, sy: number) => {
       const peaks = summits(sx, sy, spot.reach, W, H, unit);
-      peaks.sort(spot.big ? (a, b) => b.h - a.h : (a, b) => a.d - b.d);
+      peaks.sort(spot === STARTDESK ? (a, b) => b.h - a.h : (a, b) => a.d - b.d);
       const at =
         peaks.find((p) => fits(spot, p.x, p.y)) ??
         [0, 16, -16, 32, -32].map((dy) => ({ x: sx, y: sy + dy })).find((p) => fits(spot, p.x, p.y));
       if (!at) return undefined;
       taken.push(pinBox(spot, at.x, at.y));
-      pins.push({ name: spot.name, target: spot.target, big: !!spot.big, x: Math.round(at.x), y: Math.round(at.y) });
+      pins.push({ name: spot.name, target: spot.target, size: spot.size, x: Math.round(at.x), y: Math.round(at.y) });
       return at;
     };
 
-    // The projects: StartDesk's middle a little right of the open map's middle and the others around it,
-    // spread wider on big screens, and squeezed in (and slid over) to fit on small ones.
-    const s = Math.min(1.5, Math.max(1, Math.min(w / 480, h / 690)));
-    const cy = top + h * 0.25;
-    let cx = left + w * 0.5;
-    const span = (k: number) => {
+    // The group sits in the middle of the open map, a little wider on big screens and squeezed in on small ones.
+    const s = Math.min(1.3, Math.max(1, Math.min((right - left) / 600, (bottom - top) / 690)));
+    const group = (k: number) => {
       const boxes = [
-        pinBox(STARTDESK, cx - middle(STARTDESK), cy),
-        ...AROUND.map((p) => pinBox(p, cx + p.dx * k - middle(p), cy + p.dy * s)),
+        pinBox(STARTDESK, -middle(STARTDESK), 0),
+        ...AROUND.map((p) => pinBox(p, p.dx * k - middle(p), p.dy * s)),
       ];
-      return { l: Math.min(...boxes.map((b) => b.l)), r: Math.max(...boxes.map((b) => b.r)) };
+      return {
+        l: Math.min(...boxes.map((b) => b.l)),
+        r: Math.max(...boxes.map((b) => b.r)),
+        t: Math.min(...boxes.map((b) => b.t)),
+        b: Math.max(...boxes.map((b) => b.b)),
+      };
     };
     const pad = AROUND[0].reach;
     let k = s;
-    while (k > 0.6 && span(k).r - span(k).l > right - left - 2 * pad) k -= 0.05;
-    const { l, r } = span(k);
-    cx += Math.max(0, left + pad - l) + Math.min(0, right - pad - r);
+    while (k > 0.6 && group(k).r - group(k).l > right - left - 2 * pad) k -= 0.05;
+    const { l, r, t, b } = group(k);
+    const cx = (left + right - l - r) / 2;
+    const cy = (top + bottom - t - b) / 2;
 
     const startdesk = place(STARTDESK, cx - middle(STARTDESK), cy);
     if (startdesk) {
       const mx = startdesk.x + middle(STARTDESK);
       for (const p of AROUND) place(p, mx + p.dx * k - middle(p), startdesk.y + p.dy * s);
     }
-    for (const p of SECTIONS) {
-      // Far enough left for the label to stay on the map.
-      place(p, Math.min(left + w * p.fx, right - pinBox(p, 0, 0).r), top + h * p.fy);
-    }
     this.pins.set(pins);
   }
 
-  /** The map's headlamp follows a mouse or pen, not a finger. */
+  /** The map's headlamp and its chips follow a mouse or pen, not a finger. */
   private onPointer = (event: PointerEvent) => {
     if (event.pointerType === 'touch') return;
     const rect = this.mapRef?.nativeElement.getBoundingClientRect();
-    if (rect) this.gl?.pointer(event.clientX - rect.left, event.clientY - rect.top);
+    if (!rect) return;
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    this.gl?.pointer(x, y);
+    this.motion?.pointer(x, y);
   };
 
-  private onLeave = () => this.gl?.pointer(null);
+  private onLeave = () => {
+    this.gl?.pointer(null);
+    this.motion?.pointer(null);
+  };
 }
 
 /**
