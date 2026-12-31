@@ -4,6 +4,7 @@ import { provideClientHydration } from '@angular/platform-browser';
 import { provideRouter, withEnabledBlockingInitialNavigation, withInMemoryScrolling } from '@angular/router';
 
 import { routes } from './app.routes';
+import { PageCounter } from './page-counter';
 
 /**
  * Where a link to #section should land: the section's own CSS
@@ -33,6 +34,15 @@ export const appConfig: ApplicationConfig = {
       useFactory: () => {
         const scroller = inject(ViewportScroller);
         return () => scroller.setOffset(scrollMarginOffset);
+      },
+    },
+    // Listening before the first page opens, so that one counts too.
+    {
+      provide: APP_INITIALIZER,
+      multi: true,
+      useFactory: () => {
+        const counter = inject(PageCounter);
+        return () => counter.start();
       },
     },
   ],
