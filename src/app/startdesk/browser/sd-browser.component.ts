@@ -16,7 +16,7 @@ import {
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DEMO_DESKTOPS, DEMO_URL, DemoDesktopId, SHOTS, TRY_LISTS, TryId } from '../startdesk-content';
 
-/** A still of a Desktop: all there is on phones, and on a computer a stand-in until the live demo first paints. */
+/** A still of a Desktop: a stand-in until the live demo first paints, and what phones show of each Desktop. */
 type Still = { key: number; id: DemoDesktopId; shown: boolean };
 
 /** Chrome's tab group colors in dark mode, by the names the demo sends. */
@@ -74,8 +74,8 @@ const TRY_IDS: ReadonlySet<unknown> = new Set(TRY_LISTS.flatMap(({ items }) => i
  * StartDesk. On a computer the view is the live app, with all of the demo's
  * Desktops in it. It opens like a fresh new tab: the view shows the Desktop's
  * tone at once, and the Desktop fades in once it has painted. A link the demo
- * opens becomes a pretend tab here instead of a real one. Phones only get a
- * still of one Desktop at a time, which fades in the same way.
+ * opens becomes a pretend tab here instead of a real one. Without the live
+ * demo it's a still of one Desktop at a time, which fades in the same way.
  */
 @Component({
   selector: 'sd-browser',
