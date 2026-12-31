@@ -27,16 +27,16 @@
           <div class="sd-stat-shot ring-line">
             <img [src]="shots.desk" alt="A StartDesk Desktop: shortcuts grouped into zones around a topographic wallpaper." loading="lazy" width="960" height="600" />
           </div>
-          <span class="sd-pin-chip ring-strong" style="top: -30px; left: 50%; translate: -50% 0">
+          <span class="sd-pin-chip ring-strong" style="--top: -30px; --top-phone: -22px; left: 50%; translate: -50% 0">
             <ng-container *ngTemplateOutlet="glyph; context: { name: 'pin' }" /><span>Most used shortcuts</span>
           </span>
-          <span class="sd-pin-chip ring-strong sd-chip-left" style="top: round(32.5%, 1px)">
+          <span class="sd-pin-chip ring-strong sd-chip-left" style="--top: round(32.5%, 1px)">
             <ng-container *ngTemplateOutlet="glyph; context: { name: 'code' }" /><span>Dev tools, top left</span>
           </span>
-          <span class="sd-pin-chip ring-strong sd-chip-right" style="top: round(57%, 1px)">
+          <span class="sd-pin-chip ring-strong sd-chip-right" style="--top: round(57%, 1px); --top-phone: round(down, 67.4% - 23px, 1px)">
             <ng-container *ngTemplateOutlet="glyph; context: { name: 'dollar' }" /><span>Money stuff, bottom right</span>
           </span>
-          <span class="sd-pin-chip ring-strong sd-chip-left" style="top: round(68%, 1px)">
+          <span class="sd-pin-chip ring-strong sd-chip-left" style="--top: round(68%, 1px); --top-phone: round(down, 77.7% - 23px, 1px)">
             <svg aria-hidden="true"><use href="#sd-mark-flat" /></svg><span>StartDesk defaults</span>
           </span>
         </div>
