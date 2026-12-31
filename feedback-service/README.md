@@ -1,6 +1,6 @@
 # StartDesk feedback service
 
-Receives messages from the Feedback page in StartDesk's Settings and emails them through [Resend](https://resend.com). One file, no dependencies, nothing stored. It is its own Coolify application, beside the site.
+Receives messages from the Feedback page in StartDesk's Settings, and answers from the page people see after removing StartDesk (`src/app/startdesk/removed/`), and emails them through [Resend](https://resend.com). One file, no dependencies, nothing stored. It is its own Coolify application, beside the site.
 
 ## Set up
 

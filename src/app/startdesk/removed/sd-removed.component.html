@@ -1,0 +1,58 @@
+<div class="sd sd-removed">
+  <header>
+    <a class="sd-brand" routerLink="/startdesk">
+      <img class="sd-mark" src="assets/startdesk/logo.svg" alt="" />
+      <span>StartDesk</span>
+    </a>
+  </header>
+
+  <main>
+    <h1 id="sd-removed-question">Why did you remove StartDesk?</h1>
+    <p>One click sends your answer, and it helps me decide what to fix next.</p>
+
+    <div class="sd-removed-answers" role="group" aria-labelledby="sd-removed-question">
+      @for (answer of answers; track answer) {
+        <button
+          type="button"
+          [attr.aria-pressed]="picked() === answer"
+          [attr.aria-disabled]="answered() || sending() ? true : null"
+          (click)="pick(answer)"
+        >
+          {{ answer }}
+        </button>
+      }
+    </div>
+
+    <p class="sd-removed-status" role="status" [class.sd-removed-error]="error()">{{ status() }}</p>
+
+    @if (!added() && (answered() || picked() === other)) {
+      <form (submit)="addWords($event, words.value)">
+        <label for="sd-removed-words">
+          @if (answered()) {
+            Anything to add? <span>(optional)</span>
+          } @else {
+            What was it?
+          }
+        </label>
+        <textarea #words id="sd-removed-words" rows="4" maxlength="4500"></textarea>
+        <button type="submit" class="key key-blue" [attr.aria-disabled]="sending() ? true : null">Send</button>
+      </form>
+    }
+
+    <p class="sd-removed-note">
+      Nothing is sent until you answer. Answers reach me by email, along with your StartDesk version and browser{{
+        about() ? ' (' + about() + ')' : ''
+      }}. The <a routerLink="/startdesk/privacy">privacy policy</a> has the details.
+    </p>
+
+    <p class="sd-removed-back">
+      Changed your mind?
+      @if (install().href; as store) {
+        <a [href]="store">Add StartDesk to {{ install().name }} again</a>.
+      } @else {
+        <a routerLink="/startdesk">Get StartDesk again</a>.
+      }
+      Your Desktops were deleted along with it, so have your Backup ready if you made one.
+    </p>
+  </main>
+</div>
