@@ -12,8 +12,8 @@ import {
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { PageHead } from '../page-head';
 import { SdBrowserComponent } from './browser/sd-browser.component';
 import { SdClosingComponent } from './closing/sd-closing.component';
 import { SdFeaturesComponent } from './features/sd-features.component';
@@ -28,6 +28,7 @@ import {
   detectBrowser,
   installTarget,
 } from './startdesk-content';
+import { START_PAGE } from './startdesk-page';
 import { SdInstallComponent, SdInstallNoteComponent } from './install/sd-install.component';
 import { SdTourComponent } from './tour/sd-tour.component';
 import { TopoGlDirective } from './topo-gl.directive';
@@ -93,19 +94,13 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(
     private zone: NgZone,
     private cdr: ChangeDetectorRef,
-    private title: Title,
-    private meta: Meta,
+    private head: PageHead,
     @Inject(DOCUMENT) private doc: Document,
     @Inject(PLATFORM_ID) private platform: object,
   ) {}
 
   ngOnInit(): void {
-    this.title.setTitle('StartDesk · Your new tab, your desktop');
-    this.meta.updateTag({
-      name: 'description',
-      content:
-        'StartDesk replaces your browser’s new tab with a desktop you arrange yourself. Free for Chrome, Edge and Firefox.',
-    });
+    this.head.set(START_PAGE);
     this.install = installTarget(detectBrowser(navigator.userAgent));
     loadFonts(this.doc);
   }
@@ -131,7 +126,6 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
     cancelAnimationFrame(this.frame);
     clearTimeout(this.demoTimer);
     this.clearConfetti();
-    this.title.setTitle('janton.dev');
   }
 
   get triedAll(): boolean {

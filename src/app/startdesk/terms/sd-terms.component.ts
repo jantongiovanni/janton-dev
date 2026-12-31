@@ -1,8 +1,9 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Component, Inject, OnInit, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { PageHead } from '../../page-head';
 import { loadFonts } from '../fonts';
+import { SHARE } from '../startdesk-page';
 
 /**
  * StartDesk's Terms of Service (janton.dev/startdesk/terms), for the extension
@@ -18,25 +19,21 @@ import { loadFonts } from '../fonts';
   styleUrls: ['../startdesk.component.scss', '../privacy/sd-privacy.component.scss'],
   encapsulation: ViewEncapsulation.None,
 })
-export class SdTermsComponent implements OnInit, OnDestroy {
+export class SdTermsComponent implements OnInit {
   constructor(
-    private title: Title,
-    private meta: Meta,
+    private head: PageHead,
     @Inject(DOCUMENT) private doc: Document,
   ) {}
 
   ngOnInit(): void {
-    this.title.setTitle('StartDesk · Terms of Service');
-    this.meta.updateTag({
-      name: 'description',
-      content: 'The terms for using StartDesk and buying the Supporter Pack.',
+    this.head.set({
+      path: '/startdesk/terms/',
+      title: 'StartDesk · Terms of Service',
+      description: 'The terms for using StartDesk and buying the Supporter Pack.',
+      share: SHARE,
     });
     loadFonts(this.doc);
     // Coming from the landing page's footer, the page would open scrolled down.
     window.scrollTo(0, 0);
-  }
-
-  ngOnDestroy(): void {
-    this.title.setTitle('janton.dev');
   }
 }
