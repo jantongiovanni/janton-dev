@@ -11,7 +11,7 @@ describe('installTarget', () => {
       href: null,
       others: [],
       soon: 'Chrome, Edge and Firefox',
-      notify: 'link',
+      notify: 'button',
     });
   });
 
@@ -29,7 +29,7 @@ describe('installTarget', () => {
   it('offers the email about Firefox until StartDesk is there', () => {
     const waiting = { chrome, edge: null, firefox: null };
     expect(installTarget('firefox', waiting).notify).toBe('form');
-    expect(installTarget('chrome', waiting).notify).toBe('link');
+    expect(installTarget('chrome', waiting).notify).toBe('button');
     const ready = { ...waiting, firefox: 'https://example.com/firefox' };
     expect(installTarget('firefox', ready).notify).toBeNull();
     expect(installTarget('chrome', ready).notify).toBeNull();

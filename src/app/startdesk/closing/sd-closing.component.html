@@ -104,10 +104,17 @@
         @for (other of install.others; track other.browser) {
           <a class="key key-dark" [href]="other.href">Add to {{ other.name }}</a>
         }
-        @if (install.soon) {
+        @if (install.notify === 'button') {
+          <button type="button" class="key key-dark" [attr.aria-expanded]="askedForFirefox" (click)="askedForFirefox = !askedForFirefox">
+            Add to Firefox
+          </button>
+        } @else if (install.soon) {
           <span class="sd-also-soon">{{ install.soon }} pending approval</span>
         }
       </div>
+      @if (askedForFirefox && install.notify === 'button') {
+        <sd-notify [asked]="true" />
+      }
     </div>
     <p class="sd-pricing-foot">Your desktop is stored in your browser, not on a server. Site icons are looked up through Google’s favicon service.</p>
   </div>
@@ -144,13 +151,13 @@
     }
     <div class="sd-final-ctas">
       @if (install.notify === 'form') {
-        <sd-notify [open]="true" />
+        <sd-notify />
       } @else {
         <a sdInstall class="sd-btn-primary" [install]="install"></a>
       }
     </div>
-    <div class="sd-final-note">
+    <p class="sd-final-note">
       Free. <sd-install-note [install]="install" />
-    </div>
+    </p>
   </div>
 </section>

@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, ViewEncapsulation, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, ViewEncapsulation, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SendResult } from '../feedback-service';
 import { FirefoxSignup, isEmail } from './firefox-signup';
@@ -24,9 +24,12 @@ let count = 0;
       <p class="sd-notify-joined" [attr.role]="sent() ? 'status' : null">
         Thanks! I’ll email you when it’s ready for Firefox.
       </p>
-    } @else if (open || asked()) {
+    } @else {
       <!-- Its own checks, so that every browser words them the same. -->
-      <form class="sd-notify-form" novalidate (submit)="join($event, email.value)">
+      <form novalidate (submit)="join($event, email.value)">
+        @if (asked) {
+          <p class="sd-notify-title">StartDesk isn’t ready for Firefox yet.</p>
+        }
         <div class="sd-notify-row">
           <input
             #email
@@ -39,15 +42,8 @@ let count = 0;
             [attr.aria-describedby]="noteId"
             (input)="error.set('')"
           />
-          <!-- Blue is for the main button, which is the install button where this one opens from a link. -->
-          <button
-            type="submit"
-            class="key"
-            [class.key-blue]="open"
-            [class.key-dark]="!open"
-            [attr.aria-disabled]="sending() ? true : null"
-          >
-            Email me<span class="sd-wide-only">when it’s ready</span>
+          <button type="submit" class="key key-blue" [attr.aria-disabled]="sending() ? true : null">
+            Email me<span class="sd-wide-only">{{ asked ? 'when it is' : 'when it’s ready' }}</span>
           </button>
         </div>
         <p [id]="noteId" class="sd-notify-note" role="status" [class.sd-notify-error]="error()">
@@ -59,17 +55,14 @@ let count = 0;
           }
         </p>
       </form>
-    } @else {
-      <button type="button" class="sd-notify-ask" (click)="ask()">Email me when it’s ready</button>
     }
   `,
   encapsulation: ViewEncapsulation.None,
 })
-export class SdNotifyComponent {
-  /** Show the form from the start, rather than a link that opens it. */
-  @Input() open = false;
+export class SdNotifyComponent implements OnInit {
+  /** It answers someone who pressed "Add to Firefox", so it says why it's there and takes the cursor. */
+  @Input() asked = false;
 
-  readonly asked = signal(false);
   readonly sending = signal(false);
   readonly sent = signal(false);
   readonly error = signal('');
@@ -79,9 +72,8 @@ export class SdNotifyComponent {
 
   constructor(readonly signup: FirefoxSignup) {}
 
-  ask(): void {
-    this.asked.set(true);
-    setTimeout(() => this.field()?.nativeElement.focus());
+  ngOnInit(): void {
+    if (this.asked) setTimeout(() => this.field()?.nativeElement.focus());
   }
 
   async join(event: Event, text: string): Promise<void> {

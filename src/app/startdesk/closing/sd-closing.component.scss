@@ -511,6 +511,18 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     gap: 8px 16px;
   }
 
+  .sd-also sd-notify {
+    grid-column: 1 / -1;
+    padding: 20px 0 4px;
+    border-top: 1px solid #ffffff12;
+    text-align: center;
+
+    // This card is narrower than the page.
+    input {
+      width: min(240px, 100vw - 188px);
+    }
+  }
+
   .sd-also-soon {
     font-size: 13px;
     color: var(--sd-faint);
@@ -656,12 +668,10 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
   }
 
-  .sd-final-note {
-    max-width: 440px;
-    margin: 16px auto 0;
+  .sd-final-inner > .sd-final-note {
+    margin-top: 16px;
     font-size: 12px;
     color: var(--sd-faint);
-    text-wrap: balance;
 
     a {
       text-underline-offset: 4px;

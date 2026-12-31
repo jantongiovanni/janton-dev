@@ -80,14 +80,14 @@
         </p>
         <div class="reveal sd-hero-ctas" style="animation-delay: 210ms">
           @if (install.notify === 'form') {
-            <sd-notify [open]="true" />
+            <sd-notify />
           } @else {
             <a sdInstall class="key key-blue" [install]="install"><span class="dot"></span></a>
           }
         </div>
-        <div class="reveal sd-hero-note" style="animation-delay: 280ms">
+        <p class="reveal sd-hero-note" style="animation-delay: 280ms">
           Free. No account. <sd-install-note [install]="install" />
-        </div>
+        </p>
       </div>
 
       <section class="sd-stage-demo" id="try" #demo [class.is-finished]="finished" aria-label="Live demo">
@@ -119,7 +119,7 @@
         @if (install.href) {
           <a sdInstall class="key key-blue key-sm" [install]="install"></a>
         } @else if (install.notify === 'form') {
-          <sd-notify [open]="true" />
+          <sd-notify />
         }
       } @else {
         <p><span class="label">Try it</span> This is the real StartDesk, so go wherever you like. Pick anything on the lists to jump to it. Nothing you change is saved.</p>

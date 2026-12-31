@@ -615,21 +615,15 @@ body:has(.sd) {
     }
   }
 
+  .sd-notify-title {
+    margin-bottom: 14px;
+  }
+
+  .sd-notify-title,
   .sd-notify-joined {
     font-size: 14px;
     font-weight: 500;
     color: var(--sd-fg);
-  }
-
-  .sd-notify-ask {
-    color: var(--sd-accent-text);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  // Opened from the line under an install button.
-  sd-install-note :is(.sd-notify-form, .sd-notify-joined) {
-    margin-top: 14px;
   }
 
   .sd-stage-demo {

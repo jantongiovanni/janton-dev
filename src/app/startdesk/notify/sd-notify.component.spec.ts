@@ -26,28 +26,25 @@ describe('SdNotifyComponent', () => {
     fixture.detectChanges();
   });
 
-  it('is a link until someone wants the form', () => {
-    expect(page.querySelector('form')).toBeNull();
-    page.querySelector('button')!.click();
-    fixture.detectChanges();
-    expect(page.querySelector('form')).not.toBeNull();
+  it('says why it is there when it answers Add to Firefox', () => {
+    expect(page.textContent).not.toContain('isn’t ready');
+    const asked = TestBed.createComponent(SdNotifyComponent);
+    asked.componentRef.setInput('asked', true);
+    asked.detectChanges();
+    expect(asked.nativeElement.textContent).toContain('isn’t ready for Firefox yet');
   });
 
   it('saves an address, and every other form on the page knows', async () => {
-    fixture.componentRef.setInput('open', true);
-    fixture.detectChanges();
     await submit(' ann@example.com ');
     expect(send.calls.allArgs()).toEqual([['ann@example.com']]);
     expect(note()).toContain('Thanks!');
     const other = TestBed.createComponent(SdNotifyComponent);
     other.detectChanges();
     expect(other.nativeElement.textContent).toContain('Thanks!');
-    expect(other.nativeElement.querySelector('form, button')).toBeNull();
+    expect(other.nativeElement.querySelector('form')).toBeNull();
   });
 
   it('says what is wrong, and lets it be tried again', async () => {
-    fixture.componentRef.setInput('open', true);
-    fixture.detectChanges();
     await submit('');
     expect(note()).toContain('first');
     await submit('ann@example');

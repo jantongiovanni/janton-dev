@@ -29,6 +29,9 @@ export class SdClosingComponent implements AfterViewInit, OnDestroy {
     return (['chrome', 'edge', 'firefox'] as const).filter((b) => b !== this.install.browser);
   }
 
+  /** "Add to Firefox" was pressed in another browser, and there's no store page to go to yet. */
+  askedForFirefox = false;
+
   readonly steps = ONBOARDING_STEPS;
   /** How many Welcome steps the mock shows as done. */
   readonly done = 5;

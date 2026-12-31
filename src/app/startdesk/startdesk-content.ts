@@ -43,9 +43,10 @@ export type InstallTarget = {
   soon: string | null;
   /**
    * How the page offers an email once StartDesk is ready for Firefox: a form in the install button's
-   * place for visitors in Firefox, a link that opens it for the rest, and null when it is ready.
+   * place for visitors in Firefox, an "Add to Firefox" button that opens it for the rest, and null
+   * when it is ready.
    */
-  notify: 'form' | 'link' | null;
+  notify: 'form' | 'button' | null;
 };
 
 export function installTarget(browser: Browser, links = STORE_LINKS): InstallTarget {
@@ -60,7 +61,7 @@ export function installTarget(browser: Browser, links = STORE_LINKS): InstallTar
       return b !== browser && href ? [{ browser: b, name: BROWSER_NAMES[b], href }] : [];
     }),
     soon: soon.length ? new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(soon) : null,
-    notify: links.firefox ? null : browser === 'firefox' ? 'form' : 'link',
+    notify: links.firefox ? null : browser === 'firefox' ? 'form' : 'button',
   };
 }
 
