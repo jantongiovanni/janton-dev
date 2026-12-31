@@ -28,7 +28,7 @@ let count = 0;
       <!-- Its own checks, so that every browser words them the same. -->
       <form novalidate (submit)="join($event, email.value)">
         @if (asked) {
-          <p class="sd-notify-title">StartDesk isn’t ready for Firefox yet.</p>
+          <p class="sd-notify-title">Firefox is pending approval, available soon.</p>
         }
         <div class="sd-notify-row">
           <input
@@ -43,7 +43,7 @@ let count = 0;
             (input)="error.set('')"
           />
           <button type="submit" class="key key-blue" [attr.aria-disabled]="sending() ? true : null">
-            Email me<span class="sd-wide-only">{{ asked ? 'when it is' : 'when it’s ready' }}</span>
+            Email me<span class="sd-wide-only">when it’s ready</span>
           </button>
         </div>
         <p [id]="noteId" class="sd-notify-note" role="status" [class.sd-notify-error]="error()">

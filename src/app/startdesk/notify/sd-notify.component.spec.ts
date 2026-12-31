@@ -27,11 +27,11 @@ describe('SdNotifyComponent', () => {
   });
 
   it('says why it is there when it answers Add to Firefox', () => {
-    expect(page.textContent).not.toContain('isn’t ready');
+    expect(page.textContent).not.toContain('pending approval');
     const asked = TestBed.createComponent(SdNotifyComponent);
     asked.componentRef.setInput('asked', true);
     asked.detectChanges();
-    expect(asked.nativeElement.textContent).toContain('isn’t ready for Firefox yet');
+    expect(asked.nativeElement.textContent).toContain('pending approval');
   });
 
   it('saves an address, and every other form on the page knows', async () => {
