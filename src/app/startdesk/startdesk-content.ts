@@ -228,7 +228,6 @@ export const ONBOARDING_STEPS = [
   'Move a shortcut',
   'Make a Folder',
   'Change your background',
-  'Make a second Desktop',
   'Search for anything',
 ];
 
