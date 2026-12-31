@@ -15,7 +15,7 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { JdMapGlDirective } from './jd-map-gl.directive';
-import { SEA, terrain } from './map-terrain';
+import { Hill, LINES_PER_UNIT, SEA, terrain } from './map-terrain';
 import { PinMotion, startPinMotion } from './pin-motion';
 
 /** StartDesk is the biggest pin, then Work and About, then the other projects. */
@@ -26,25 +26,29 @@ type Box = { l: number; r: number; t: number; b: number };
 type Spot = { name: string; target: string; size: Size; reach: number };
 
 /** StartDesk's pin, in the middle of the others. */
-const STARTDESK: Spot = { name: 'StartDesk', target: 'projects', size: 'big', reach: 24 };
+const STARTDESK: Spot = { name: 'StartDesk', target: 'projects', size: 'big', reach: 30 };
 
 /**
  * The pins around StartDesk, the other projects first and then Work and About
  * below them: where each label's middle sits from StartDesk's, in CSS pixels.
  */
 const AROUND: (Spot & { dx: number; dy: number })[] = [
-  { name: 'TopoMap', target: 'topomap', size: 'small', reach: 18, dx: -146, dy: -94 },
-  { name: 'janton.dev', target: 'jantondev', size: 'small', reach: 18, dx: 148, dy: -84 },
-  { name: 'New Tab Redirect', target: 'redirect', size: 'small', reach: 18, dx: -6, dy: 90 },
-  { name: 'Work', target: 'work', size: 'mid', reach: 24, dx: 164, dy: 172 },
-  { name: 'About', target: 'about', size: 'mid', reach: 24, dx: -98, dy: 198 },
+  { name: 'TopoMap', target: 'topomap', size: 'small', reach: 30, dx: -176, dy: -118 },
+  { name: 'janton.dev', target: 'jantondev', size: 'small', reach: 30, dx: 176, dy: -106 },
+  { name: 'New Tab Redirect', target: 'redirect', size: 'small', reach: 30, dx: -8, dy: 112 },
+  { name: 'Work', target: 'work', size: 'mid', reach: 30, dx: 196, dy: 200 },
+  { name: 'About', target: 'about', size: 'mid', reach: 30, dx: -124, dy: 236 },
 ];
 
-/** Each size's type, and the width and height of what's around the letters, from jd-hero.component.scss. */
-const SIZES: Record<Size, { font: number; mark: number; w: number; h: number }> = {
-  big: { font: 16, mark: 20, w: 60, h: 38 },
-  mid: { font: 14, mark: 16, w: 50, h: 32 },
-  small: { font: 12, mark: 14, w: 43, h: 28 },
+/**
+ * Each size's type, its height and the width of what's around the letters, from
+ * jd-hero.component.scss, and its hill: how many contour lines it rises above
+ * the ground, and how far it spreads in CSS pixels.
+ */
+const SIZES: Record<Size, { font: number; mark: number; w: number; h: number; lines: number; spread: number }> = {
+  big: { font: 15, mark: 18, w: 53, h: 36, lines: 4, spread: 64 },
+  mid: { font: 13, mark: 14, w: 44, h: 30, lines: 3, spread: 54 },
+  small: { font: 11.5, mark: 12, w: 39, h: 26, lines: 3, spread: 50 },
 };
 
 /** A pin's box around its summit (JetBrains Mono is 0.6em wide, plus 0.06em tracking). */
@@ -88,6 +92,7 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
   /** CSS pixels per world unit. */
   readonly unit = signal(560);
   readonly pins = signal<Pin[]>([]);
+  readonly hills = signal<Hill[]>([]);
 
   private sizes?: ResizeObserver;
   private motion?: PinMotion;
@@ -128,8 +133,8 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
 
   /**
    * Places the pins for the map's current size, in the open map right of the
-   * copy: StartDesk with the others close around it. Each pin takes the free
-   * summit nearest its spot (StartDesk the highest).
+   * copy: StartDesk with the others around it. Each pin takes the highest
+   * free summit near its spot, and a hill is raised under it so it stands out.
    */
   private layout(): void {
     const map = this.mapRef?.nativeElement;
@@ -149,6 +154,7 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
     const bottom = H - 96;
     if (W < 1024 || right - left < 412) {
       this.pins.set([]);
+      this.hills.set([]);
       return;
     }
 
@@ -158,10 +164,10 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
       const box = pinBox(spot, x, y);
       return x >= left && box.r <= right && y >= top && y <= bottom && taken.every((t) => clear(t, box));
     };
-    // The free summit nearest the spot (the highest, for StartDesk), else the spot itself or just above or below it.
+    // The highest free summit near the spot, else the spot itself or just above or below it.
     const place = (spot: Spot, sx: number, sy: number) => {
       const peaks = summits(sx, sy, spot.reach, W, H, unit);
-      peaks.sort(spot === STARTDESK ? (a, b) => b.h - a.h : (a, b) => a.d - b.d);
+      peaks.sort((a, b) => b.h - a.h);
       const at =
         peaks.find((p) => fits(spot, p.x, p.y)) ??
         [0, 16, -16, 32, -32].map((dy) => ({ x: sx, y: sy + dy })).find((p) => fits(spot, p.x, p.y));
@@ -198,6 +204,16 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
       for (const p of AROUND) place(p, mx + p.dx * k - middle(p), startdesk.y + p.dy * s);
     }
     this.pins.set(pins);
+    this.hills.set(
+      pins.map((pin) => {
+        const x = (pin.x - W / 2) / unit;
+        const y = (H / 2 - pin.y) / unit;
+        const { lines, spread } = SIZES[pin.size];
+        // Topping out just under a contour line leaves room for the triangle inside the first ring.
+        const top = Math.floor((terrain(x, y) - SEA) * LINES_PER_UNIT + lines) + 0.9;
+        return { x, y, top: SEA + top / LINES_PER_UNIT, size: spread / unit };
+      }),
+    );
   }
 
   /** The map's headlamp and its chips follow a mouse or pen, not a finger. */
@@ -219,8 +235,7 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
 
 /**
  * The summits within `reach` CSS pixels of a spot on the map, found on a 6px
- * grid: points on land higher than all eight neighbours. `d` is the distance
- * from the spot, `h` the height.
+ * grid: points on land higher than all eight neighbours. `h` is the height.
  */
 function summits(sx: number, sy: number, reach: number, W: number, H: number, unit: number) {
   const step = 6;
@@ -234,7 +249,7 @@ function summits(sx: number, sy: number, reach: number, W: number, H: number, un
       heights[j * size + i] = terrain((x - W / 2) / unit, (H / 2 - y) / unit);
     }
   }
-  const found: { x: number; y: number; h: number; d: number }[] = [];
+  const found: { x: number; y: number; h: number }[] = [];
   for (let j = 1; j < size - 1; j++) {
     for (let i = 1; i < size - 1; i++) {
       const h = heights[j * size + i];
@@ -249,7 +264,7 @@ function summits(sx: number, sy: number, reach: number, W: number, H: number, un
           }
         }
       }
-      if (top) found.push({ x: sx + (i - n) * step, y: sy + (j - n) * step, h, d });
+      if (top) found.push({ x: sx + (i - n) * step, y: sy + (j - n) * step, h });
     }
   }
   return found;
