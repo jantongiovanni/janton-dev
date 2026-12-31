@@ -75,6 +75,7 @@
       [class.is-shown]="still.shown"
       [src]="frames[still.id]"
       [alt]="altFor(still.id)"
+      loading="lazy"
       fetchpriority="high"
       (load)="stillLoaded(still)"
       (error)="stillLoaded(still)"

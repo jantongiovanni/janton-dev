@@ -88,9 +88,14 @@
 
       <section class="sd-stage-demo" id="try" #demo [class.is-finished]="finished" aria-label="Live demo">
         <div class="reveal sd-demo-window" #demoWindow style="animation-delay: 200ms">
-          <div class="fit fit-1920 app-shadow sd-demo-fit">
-            <sd-browser class="fit-in sd-browser" [desktop]="desktop" [live]="demoLive" (tried)="onTried($event)" />
-          </div>
+          @if (demoLive || !settled) {
+            <div class="fit fit-1920 app-shadow sd-demo-fit">
+              <sd-browser class="fit-in sd-browser" [desktop]="desktop" [live]="demoLive" (tried)="onTried($event)" />
+            </div>
+          }
+          @if (!demoLive) {
+            <sd-tour class="app-shadow" [desktop]="desktop" />
+          }
         </div>
         <sd-tries [done]="tried" (pick)="startTry($event)" />
         @if (finished) {

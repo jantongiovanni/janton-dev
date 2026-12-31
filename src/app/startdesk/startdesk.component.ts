@@ -29,6 +29,7 @@ import {
   installTarget,
 } from './startdesk-content';
 import { SdInstallComponent, SdInstallNoteComponent } from './install/sd-install.component';
+import { SdTourComponent } from './tour/sd-tour.component';
 import { TopoGlDirective } from './topo-gl.directive';
 import { throwConfetti } from './tries/confetti';
 import { SdTriesComponent } from './tries/sd-tries.component';
@@ -49,6 +50,7 @@ import { SdTriesComponent } from './tries/sd-tries.component';
     RouterLink,
     TopoGlDirective,
     SdBrowserComponent,
+    SdTourComponent,
     SdTriesComponent,
     SdFeaturesComponent,
     SdInstallComponent,
@@ -73,8 +75,10 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
 
   /** Which Desktop the demo window's still shows; the live demo switches its own. */
   desktop: DemoDesktopId = 'everyday';
-  /** The live demo only loads where it is big enough to use. */
+  /** The live demo only loads where it is big enough to use. Elsewhere a recorded tour of it plays. */
   demoLive = false;
+  /** Whether that's been decided. Until then the page has both, and its styles show the right one. */
+  settled = false;
   /** What the visitor has tried in the demo so far. */
   tried: ReadonlySet<TryId> = new Set();
   /** Everything on the lists has just been done: point down the page, until the visitor moves on. */
@@ -170,7 +174,8 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private onWideChange = () => {
     const live = !!this.wide?.matches;
-    if (live === this.demoLive) return;
+    if (this.settled && live === this.demoLive) return;
+    this.settled = true;
     this.demoLive = live;
     this.cdr.detectChanges();
   };

@@ -63,6 +63,16 @@ export function installTarget(browser: Browser, links = STORE_LINKS): InstallTar
 export const DEMO_URL = 'assets/startdesk/demo/index.html';
 
 /**
+ * The recorded tour of the demo that phones play: 864x1080, someone doing
+ * everything on TRY_LISTS with each one's title and keys drawn in. Record it
+ * again when the demo or the lists change.
+ */
+export const DEMO_TOUR = {
+  video: 'assets/startdesk/tour/demo-tour.mp4',
+  poster: 'assets/startdesk/tour/demo-tour.webp',
+};
+
+/**
  * The demo's Desktops, in the order its number keys switch to them. Each id
  * matches one in winstart's src/demo/presets.ts, which `?desktop=` opens on.
  * `tone` is the median color of the Desktop's still (its Wallpaper at its
