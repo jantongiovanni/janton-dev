@@ -42,70 +42,181 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   // ---------- Summits ----------
 
+  // A triangle on its summit and a chip with its name. pin-motion.ts sets how
+  // close the mouse is (--near, 0 to 1), where it is from the chip (--tx, --ty)
+  // and the spot of the border it lights (--gx, --gy).
   .jd-pin {
+    --near: 0;
+    --tx: 0;
+    --ty: 0;
+    --gx: 50%;
+    --gy: 50%;
+    --mark: 12px;
+    --chip-radius: 8px;
+    --chip-ring: #ffffff33;
+
     display: none;
     position: absolute;
     z-index: 4;
     align-items: center;
-    gap: 8px;
-    translate: -6px -50%;
+    gap: 9px;
+    translate: calc(var(--mark) / -2) -50%;
+    border-radius: 10px;
     font-family: var(--jd-mono);
-    font-size: 11px;
-    line-height: 1;
+    font-size: 11.5px;
+    line-height: 12px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--jd-fg);
+    white-space: nowrap;
+    color: #fff;
+  }
+
+  // Work and About.
+  .jd-pin.is-mid {
+    --mark: 14px;
+    --chip-radius: 9px;
+    --chip-ring: #ffffff4d;
+
+    gap: 10px;
+    font-size: 13px;
+    line-height: 14px;
+  }
+
+  // StartDesk, the middle of the group.
+  .jd-pin.is-big {
+    --mark: 18px;
+    --chip-radius: 10px;
+    --chip-ring: #6f87ffb3;
+
+    gap: 11px;
+    font-size: 15px;
+    line-height: 16px;
   }
 
   // A summit: the map's triangle, in the accent.
   .jd-pin-mark {
-    width: 12px;
-    height: 11px;
+    width: var(--mark);
+    height: calc(var(--mark) * 0.9);
     flex: none;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-    background: var(--jd-accent);
-    filter: drop-shadow(0 0 6px var(--jd-accent));
+    filter: drop-shadow(0 0 3px #0c0c0e) drop-shadow(0 0 7px var(--jd-accent));
     transition: scale 0.25s $ease;
+
+    &::before {
+      content: '';
+      display: block;
+      height: 100%;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      background: linear-gradient(#8ea0ff, var(--jd-accent) 70%);
+    }
+  }
+
+  .jd-pin-chip {
+    position: relative;
+    isolation: isolate;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    // The chip's shadow. It dims the contour lines around it, and falls away
+    // from the mouse as the chip rises.
+    &::before {
+      inset: -5px;
+      border-radius: calc(var(--chip-radius) + 5px);
+      background: #08080a;
+      filter: blur(7px);
+    }
+
+    // The light spilling past the lit edge.
+    &::after {
+      inset: -5px;
+      border-radius: calc(var(--chip-radius) + 5px);
+      background: radial-gradient(
+        56px circle at calc(var(--gx) + 5px) calc(var(--gy) + 5px),
+        #4463ff,
+        #4463ff00
+      );
+      filter: blur(7px);
+      opacity: calc(var(--near) * 0.65);
+    }
   }
 
   .jd-pin-name {
-    padding: 6px 8px;
-    border-radius: 7px;
-    background: #0c0c0ed9;
-    box-shadow: 0 0 0 1px #ffffff17;
+    display: block;
+    position: relative;
+    padding: 7px 9px;
+    border-radius: var(--chip-radius);
+    background: var(--jd-panel);
+    box-shadow:
+      inset 0 1px #ffffff14,
+      0 0 0 1px var(--chip-ring);
     transition:
-      background-color 0.15s,
-      box-shadow 0.15s;
+      box-shadow 0.15s,
+      scale 0.15s $ease;
+
+    // The border, lit from the mouse's side.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      padding: 1.5px;
+      border-radius: calc(var(--chip-radius) + 1px);
+      background: radial-gradient(
+        72px circle at calc(var(--gx) + 1px) calc(var(--gy) + 1px),
+        #e3e8ff,
+        #8ea0ff 35%,
+        #4463ff00
+      );
+      -webkit-mask:
+        linear-gradient(#000 0 0) content-box,
+        linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask:
+        linear-gradient(#000 0 0) content-box exclude,
+        linear-gradient(#000 0 0);
+      opacity: var(--near);
+      pointer-events: none;
+    }
   }
 
-  // StartDesk's pin: the biggest summit in the group of projects.
-  .jd-pin.is-big {
-    gap: 10px;
-    translate: -9px -50%;
-    font-size: 14px;
+  .jd-pin.is-mid .jd-pin-name {
+    padding: 8px 10px;
+  }
 
-    .jd-pin-mark {
-      width: 18px;
-      height: 16px;
-      filter: drop-shadow(0 0 10px var(--jd-accent));
-    }
-
-    .jd-pin-name {
-      padding: 9px 12px;
-      border-radius: 10px;
-      box-shadow: 0 0 0 1px #4463ff66;
-    }
+  .jd-pin.is-big .jd-pin-name {
+    padding: 10px 12px;
   }
 
   .jd-pin:hover,
   .jd-pin:focus-visible {
+    --chip-ring: #8ea0ff8c;
+
     .jd-pin-mark {
-      scale: 1.25;
+      scale: 1.12;
+    }
+  }
+
+  .jd-pin:active .jd-pin-name {
+    scale: 0.97;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .jd-pin-chip::before {
+      transform: translate(calc(var(--tx) * -5px), calc(var(--near) * 5px + var(--ty) * -4px));
     }
 
+    .jd-pin-chip::after {
+      transform: translateY(calc(var(--near) * -3px));
+    }
+
+    // Up off the map, and turned to face the mouse.
     .jd-pin-name {
-      background: #18181bf2;
-      box-shadow: 0 0 0 1px var(--jd-accent);
+      transform: perspective(420px) translate3d(0, calc(var(--near) * -3px), calc(var(--near) * 17px))
+        rotateX(calc(var(--ty) * -16deg)) rotateY(calc(var(--tx) * 13deg));
     }
   }
 

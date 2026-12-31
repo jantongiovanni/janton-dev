@@ -12,16 +12,36 @@ export const SEA = -0.06;
 /** Contour lines per unit of raw height. */
 export const LINES_PER_UNIT = 26;
 
-/** GLSL for the same terrain; expects `fbm` from the shader prelude. */
+/**
+ * A hill raised under a pin, so its triangle stands on a summit with contour
+ * rings around it: its middle in world units, the height of its top (raw), and
+ * how far it spreads. It blends into the terrain around it.
+ */
+export type Hill = { x: number; y: number; top: number; size: number };
+/** The most hills the shader draws. */
+export const MAX_HILLS = 6;
+
+/** GLSL for the same terrain, with the hills raised on it; expects `fbm` from the shader prelude. */
 export const TERRAIN_GLSL = `
 const float SEA = ${SEA.toFixed(4)};
 const float LINES = ${LINES_PER_UNIT.toFixed(1)};
+uniform vec4 hills[${MAX_HILLS}];
 float terrain(vec2 p) {
   vec2 w = vec2(fbm(p * .9 + vec2(1.7, 9.2)), fbm(p * .9 + vec2(8.3, 2.8)));
-  return fbm(p * 1.5 + w * 1.2 + vec2(3.1, 0.)) + p.x * .28 + .05;
+  float h = fbm(p * 1.5 + w * 1.2 + vec2(3.1, 0.)) + p.x * .28 + .05;
+  for (int i = 0; i < ${MAX_HILLS}; i++) {
+    vec4 hill = hills[i];
+    if (hill.w > 0.) {
+      // The terrain's own warp keeps the rings from being perfect circles.
+      vec2 d = (p - hill.xy) / hill.w * (1. + 1.4 * w);
+      float q = dot(d, d);
+      h = mix(h, hill.z - .07 * q, exp(-q));
+    }
+  }
+  return h;
 }`;
 
-/** Raw terrain height at a world point (sea level is `SEA`). */
+/** Raw terrain height at a world point, without the hills (sea level is `SEA`). */
 export function terrain(x: number, y: number): number {
   const w0 = fbm(x * 0.9 + 1.7, y * 0.9 + 9.2);
   const w1 = fbm(x * 0.9 + 8.3, y * 0.9 + 2.8);
