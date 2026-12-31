@@ -10,13 +10,14 @@ import {
 } from '@angular/core';
 import { Browser, FAQS, FREE_INCLUDES, InstallTarget, ONBOARDING_STEPS, installTarget } from '../startdesk-content';
 import { SdInstallComponent, SdInstallNoteComponent } from '../install/sd-install.component';
+import { SdNotifyComponent } from '../notify/sd-notify.component';
 import { TopoGlDirective } from '../topo-gl.directive';
 
 /** The page's closing run: onboarding, pricing, questions and the final call to action. */
 @Component({
   selector: 'sd-closing',
   standalone: true,
-  imports: [SdInstallComponent, SdInstallNoteComponent, TopoGlDirective],
+  imports: [SdInstallComponent, SdInstallNoteComponent, SdNotifyComponent, TopoGlDirective],
   templateUrl: './sd-closing.component.html',
   styleUrl: './sd-closing.component.scss',
   encapsulation: ViewEncapsulation.None,

@@ -1,4 +1,5 @@
 import { Injectable, isDevMode } from '@angular/core';
+import { SendResult, postToService } from '../feedback-service';
 
 /** Why someone removed StartDesk, in the order the page offers them. */
 export const REASONS = [
@@ -11,9 +12,6 @@ export const REASONS = [
 
 /** Says nothing by itself, so it is sent only with some words. */
 export const OTHER = 'Something else';
-
-/** `busy` is the service turning messages down for now, and `failed` is everything else. */
-export type SendResult = 'sent' | 'busy' | 'failed';
 
 /**
  * StartDesk's version, from the page's address: /startdesk/removed#v=1.0.0.
@@ -61,28 +59,7 @@ export class RemovedAnswerSender {
       console.info('Answer (dev, not sent)', { message, about });
       return 'sent';
     }
-    return postAnswer(message, about);
+    return postToService({ kind: 'feedback', message, about });
   }
 }
 
-export async function postAnswer(
-  message: string,
-  about: string,
-  request: typeof fetch = (...args) => fetch(...args),
-): Promise<SendResult> {
-  try {
-    // Not janton.dev's full address, so a preview of the site elsewhere can't send anything.
-    const response = await request('/api/feedback', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ kind: 'feedback', message, about }),
-      // Most people close the tab right after answering, and the answer should still go out.
-      keepalive: true,
-    });
-    if (response.status === 429) return 'busy';
-    const answer = await response.json();
-    return response.ok && answer?.sent === true ? 'sent' : 'failed';
-  } catch {
-    return 'failed';
-  }
-}

@@ -1,5 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, HostListener, Inject, Input, ViewEncapsulation } from '@angular/core';
+import { SdNotifyComponent } from '../notify/sd-notify.component';
 import { InstallTarget, installTarget } from '../startdesk-content';
 
 /**
@@ -46,6 +47,7 @@ export class SdInstallComponent {
 @Component({
   selector: 'sd-install-note',
   standalone: true,
+  imports: [SdNotifyComponent],
   template: `
     @if (install.others.length) {
       {{ install.href ? 'Also for' : 'Out now for' }}
@@ -55,6 +57,9 @@ export class SdInstallComponent {
     }
     @if (install.soon) {
       {{ install.soon }} pending approval, available soon.
+    }
+    @if (install.notify === 'link') {
+      <sd-notify />
     }
   `,
 })

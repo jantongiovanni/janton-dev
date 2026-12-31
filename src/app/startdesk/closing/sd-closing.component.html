@@ -137,14 +137,20 @@
     <h2 id="sd-final-title">What’s going on your desktop?</h2>
     @if (install.href) {
       <p>Install StartDesk, open a new tab, and put your first shortcut down.</p>
+    } @else if (install.notify === 'form') {
+      <p>Leave your email, and I’ll tell you when you can put your first shortcut down.</p>
     } @else {
       <p>Open the demo and put your first shortcut down.</p>
     }
     <div class="sd-final-ctas">
-      <a sdInstall class="sd-btn-primary" [install]="install"></a>
+      @if (install.notify === 'form') {
+        <sd-notify [open]="true" />
+      } @else {
+        <a sdInstall class="sd-btn-primary" [install]="install"></a>
+      }
     </div>
-    <p class="sd-final-note">
+    <div class="sd-final-note">
       Free. <sd-install-note [install]="install" />
-    </p>
+    </div>
   </div>
 </section>

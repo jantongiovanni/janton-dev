@@ -554,6 +554,84 @@ body:has(.sd) {
     }
   }
 
+  // ---------- Email about Firefox ----------
+
+  .sd-notify-row {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+
+    input {
+      // On a phone, what the button and the page's margins leave.
+      width: min(240px, 100vw - 164px);
+      height: 40px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 7px;
+      font-size: 14px;
+      color: var(--sd-fg);
+      background: #18181be6;
+      box-shadow: inset 0 0 0 1px #ffffff2e;
+
+      &::placeholder {
+        color: var(--sd-muted);
+        opacity: 1;
+      }
+
+      &:focus-visible {
+        outline: 2px solid #4463ff99;
+        outline-offset: 2px;
+      }
+
+      &[aria-invalid] {
+        box-shadow: inset 0 0 0 1px #ff9b9b;
+      }
+    }
+
+    .key {
+      flex: none;
+    }
+  }
+
+  // Safari on phones zooms in on a field with smaller text.
+  @media (pointer: coarse) {
+    .sd-notify-row input {
+      font-size: 16px;
+    }
+  }
+
+  .sd-notify-note {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--sd-muted);
+
+    a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    &.sd-notify-error {
+      color: #ff9b9b;
+    }
+  }
+
+  .sd-notify-joined {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--sd-fg);
+  }
+
+  .sd-notify-ask {
+    color: var(--sd-accent-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  // Opened from the line under an install button.
+  sd-install-note :is(.sd-notify-form, .sd-notify-joined) {
+    margin-top: 14px;
+  }
+
   .sd-stage-demo {
     position: relative;
     z-index: 10;
