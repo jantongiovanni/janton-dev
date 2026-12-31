@@ -1,0 +1,27 @@
+# GoatCounter, the visit counter behind https://stats.janton.dev. See README.md.
+services:
+  goatcounter:
+    image: arp242/goatcounter:2.7.0
+    # The first start makes the site and its login. Without that, GoatCounter
+    # would offer its setup page to whoever opened the address first.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ ! -s goatcounter-data/db.sqlite3 ]; then
+          goatcounter db create site -createdb -vhost=stats.janton.dev -user.email="$$ADMIN_EMAIL" -user.password="$$ADMIN_PASSWORD" || { rm -f goatcounter-data/db.sqlite3*; exit 1; }
+        fi
+        exec goatcounter serve -automigrate
+    environment:
+      - SERVICE_URL_GOATCOUNTER_8080
+      - ADMIN_EMAIL=${ADMIN_EMAIL}
+      - ADMIN_PASSWORD=${SERVICE_PASSWORD_GOATCOUNTER}
+    volumes:
+      - goatcounter-data:/home/goatcounter/goatcounter-data
+    # Counting must never take memory or processor time the site needs.
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/status >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
