@@ -1,19 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="21.4667 29.9667 157.0667 157.0667" width="32" height="32">
   <title>janton.dev</title>
   <defs>
-    <linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F1F24"/><stop offset="1" stop-color="#111115"/></linearGradient>
-    <linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.3"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.12"/></linearGradient>
     <linearGradient id="s" gradientUnits="userSpaceOnUse" x1="129" y1="37" x2="129" y2="151"><stop offset="0" stop-color="#5CDDF2"/><stop offset="1" stop-color="#2F86EA"/></linearGradient>
     <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="159" y1="117" x2="100" y2="185"><stop offset="0" stop-color="#1B4FBE"/><stop offset="1" stop-color="#2466D6"/></linearGradient>
     <linearGradient id="l" gradientUnits="userSpaceOnUse" x1="100" y1="151" x2="41" y2="151"><stop offset="0" stop-color="#3486EE"/><stop offset="1" stop-color="#2A6CDD"/></linearGradient>
   </defs>
-  <rect width="32" height="32" rx="7" fill="url(#b)"/>
-  <rect x="0.5" y="0.5" width="31" height="31" rx="6.5" fill="none" stroke="url(#e)" stroke-width="1"/>
-  <g transform="translate(6 3.0119) scale(0.169779) translate(-41.1 -32)">
-    <polygon points="102,149.85 100,151 41.1,117 41.1,151 100,185 102,183.85" fill="url(#l)"/>
-    <polygon points="129.45,131 158.9,148 158.9,151 100,185 100,151 129.45,134" fill="url(#r)"/>
-    <polygon points="129.45,32 158.9,49 158.9,151 129.45,134" fill="url(#s)"/>
-    <polyline points="129.45,33 158.9,50" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.4"/>
-    <polyline points="41.1,118 100,152" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.4"/>
-  </g>
+  <polygon points="102,149.85 100,151 41.1,117 41.1,151 100,185 102,183.85" fill="url(#l)"/>
+  <polygon points="129.45,131 158.9,148 158.9,151 100,185 100,151 129.45,134" fill="url(#r)"/>
+  <polygon points="129.45,32 158.9,49 158.9,151 129.45,134" fill="url(#s)"/>
+  <polyline points="129.45,33 158.9,50" fill="none" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.4"/>
+  <polyline points="41.1,118 100,152" fill="none" stroke="#FFFFFF" stroke-opacity="0.25" stroke-width="1.4"/>
 </svg>
