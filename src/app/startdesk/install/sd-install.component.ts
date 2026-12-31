@@ -48,7 +48,7 @@ export class SdInstallComponent {
   standalone: true,
   template: `
     @if (install.others.length) {
-      Also for
+      {{ install.href ? 'Also for' : 'Out now for' }}
       @for (other of install.others; track other.browser) {
         {{ $first ? '' : 'and' }} <a [href]="other.href">{{ other.name }}</a>{{ $last ? '.' : '' }}
       }

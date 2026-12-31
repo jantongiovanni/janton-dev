@@ -10,7 +10,7 @@ export type Browser = 'chrome' | 'edge' | 'firefox';
 // store has none, its buttons show the demo and the page says it is coming soon.
 export const STORE_LINKS: Record<Browser, string | null> = {
   chrome: null,
-  edge: null,
+  edge: 'https://microsoftedge.microsoft.com/addons/detail/alfgfdigopgfcobedjgjjodlgcmgfjhm',
   firefox: null,
 };
 
