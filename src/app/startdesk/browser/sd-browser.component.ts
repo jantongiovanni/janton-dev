@@ -16,7 +16,7 @@ import {
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { DEMO_DESKTOPS, DEMO_URL, DemoDesktopId, SHOTS, TRY_LISTS, TryId } from '../startdesk-content';
 
-/** A still of a Desktop: a stand-in until the live demo first paints, and all the tour shows of the other Desktops. */
+/** A still of a Desktop: a stand-in until the live demo first paints, and what phones show of each Desktop. */
 type Still = { key: number; id: DemoDesktopId; shown: boolean };
 
 /** Chrome's tab group colors in dark mode, by the names the demo sends. */

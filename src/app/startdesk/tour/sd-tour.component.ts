@@ -25,8 +25,7 @@ const STAY_SHARE = 0.2;
  * recording of someone doing everything on the lists of things to try. It
  * plays while it's on screen, and a tap pauses it. It waits for a tap to start
  * where the visitor asked for less motion or less data, or the browser won't
- * let it play by itself. The first Desktop is the tour's; the others show a
- * still.
+ * let it play by itself. A still of any one Desktop can take its place.
  */
 @Component({
   selector: 'sd-tour',
@@ -37,7 +36,8 @@ const STAY_SHARE = 0.2;
   encapsulation: ViewEncapsulation.None,
 })
 export class SdTourComponent implements AfterViewInit, OnChanges, OnDestroy {
-  @Input({ required: true }) desktop!: DemoDesktopId;
+  /** The Desktop to show a still of, or null for the tour. */
+  @Input({ required: true }) still!: DemoDesktopId | null;
 
   @ViewChild('film') private filmRef!: ElementRef<HTMLVideoElement>;
 
@@ -70,20 +70,16 @@ export class SdTourComponent implements AfterViewInit, OnChanges, OnDestroy {
     });
   }
 
-  ngOnChanges({ desktop }: SimpleChanges): void {
-    if (desktop && !desktop.firstChange) this.update();
+  ngOnChanges({ still }: SimpleChanges): void {
+    if (!still.firstChange) this.update();
   }
 
   ngOnDestroy(): void {
     this.watcher?.disconnect();
   }
 
-  get onTour(): boolean {
-    return this.desktop === DEMO_DESKTOPS[0].id;
-  }
-
-  get name(): string {
-    return DEMO_DESKTOPS.find(({ id }) => id === this.desktop)!.name;
+  get name(): string | undefined {
+    return DEMO_DESKTOPS.find(({ id }) => id === this.still)?.name;
   }
 
   toggle(): void {
@@ -103,7 +99,7 @@ export class SdTourComponent implements AfterViewInit, OnChanges, OnDestroy {
   }
 
   private update(): void {
-    if (this.wanted && this.seen && this.onTour) {
+    if (this.wanted && this.seen && !this.still) {
       // Refused in a phone's low power mode, say. The play button is there for that.
       this.film.play().catch(() => {});
     } else {

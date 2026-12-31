@@ -73,8 +73,8 @@ export class StartdeskComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly year = new Date().getFullYear();
   install: InstallTarget = installTarget('chrome');
 
-  /** Which Desktop the demo window's still shows; the live demo switches its own. */
-  desktop: DemoDesktopId = 'everyday';
+  /** The Desktop phones show a still of, or null for the recorded tour; the live demo switches its own. */
+  still: DemoDesktopId | null = null;
   /** The live demo only loads where it is big enough to use. Elsewhere a recorded tour of it plays. */
   demoLive = false;
   /** Whether that's been decided. Until then the page has both, and its styles show the right one. */

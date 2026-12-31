@@ -7,8 +7,8 @@ describe('SdTourComponent', () => {
   let paused: boolean;
 
   const button = () => fixture.nativeElement.querySelector('.sd-tour-toggle') as HTMLButtonElement;
-  const show = (desktop: string) => {
-    fixture.componentRef.setInput('desktop', desktop);
+  const show = (still: string | null) => {
+    fixture.componentRef.setInput('still', still);
     fixture.detectChanges();
   };
 
@@ -17,7 +17,7 @@ describe('SdTourComponent', () => {
     // Only the tests say what's on screen.
     spyOn(IntersectionObserver.prototype, 'observe');
     fixture = TestBed.createComponent(SdTourComponent);
-    fixture.componentRef.setInput('desktop', 'everyday');
+    fixture.componentRef.setInput('still', null);
     film = fixture.nativeElement.querySelector('video');
     paused = true;
     spyOnProperty(film, 'paused').and.callFake(() => paused);
@@ -59,13 +59,18 @@ describe('SdTourComponent', () => {
     expect(paused).toBeFalse();
   });
 
-  it('steps aside for a still of another Desktop, then carries on', () => {
+  it('steps aside for a still of any Desktop, then carries on', () => {
     create();
     fixture.componentInstance.onSeen(1);
-    show('developer');
-    expect(paused).toBeTrue();
-    expect(fixture.nativeElement.querySelector('.sd-tour-caption').textContent).toContain('Developer');
-    show('everyday');
+    for (const [id, name] of [
+      ['everyday', 'Everyday'],
+      ['developer', 'Developer'],
+    ]) {
+      show(id);
+      expect(paused).toBeTrue();
+      expect(fixture.nativeElement.querySelector('.sd-tour-caption').textContent).toContain(name);
+    }
+    show(null);
     expect(paused).toBeFalse();
     expect(fixture.nativeElement.querySelector('.sd-tour-desk')).toBeNull();
   });

@@ -90,11 +90,11 @@
         <div class="reveal sd-demo-window" #demoWindow style="animation-delay: 200ms">
           @if (demoLive || !settled) {
             <div class="fit fit-1920 app-shadow sd-demo-fit">
-              <sd-browser class="fit-in sd-browser" [desktop]="desktop" [live]="demoLive" (tried)="onTried($event)" />
+              <sd-browser class="fit-in sd-browser" [desktop]="still ?? desktops[0].id" [live]="demoLive" (tried)="onTried($event)" />
             </div>
           }
           @if (!demoLive) {
-            <sd-tour class="app-shadow" [desktop]="desktop" />
+            <sd-tour class="app-shadow" [still]="still" />
           }
         </div>
         <sd-tries [done]="tried" (pick)="startTry($event)" />
@@ -109,7 +109,7 @@
 
     <div class="sd-demo-after">
       @if (!demoLive) {
-        <p><span class="label">Live demo</span> The demo runs on a computer. Open this page on one to try every Desktop.</p>
+        <p><span class="label">Try the live demo</span> Open this page on a widescreen device, like a desktop or laptop, to try it for yourself.</p>
       } @else if (triedAll) {
         <p><span class="label">All done</span> That’s everything on the lists. The one you install keeps what you change.</p>
         @if (install.href) {
@@ -119,8 +119,9 @@
         <p><span class="label">Try it</span> This is the real StartDesk, so go wherever you like. Pick anything on the lists to jump to it. Nothing you change is saved.</p>
       }
       <div class="sd-demo-chips">
+        <button type="button" class="sd-chip" [class.is-active]="!still" (click)="still = null">Demo video</button>
         @for (d of desktops; track d.id) {
-          <button type="button" class="sd-chip" [class.is-active]="d.id === desktop" (click)="desktop = d.id">{{ d.name }}</button>
+          <button type="button" class="sd-chip" [class.is-active]="d.id === still" (click)="still = d.id">{{ d.name }}</button>
         }
       </div>
     </div>

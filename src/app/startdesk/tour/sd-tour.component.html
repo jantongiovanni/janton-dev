@@ -1,4 +1,4 @@
-<div class="sd-tour-film" [class.is-away]="!onTour">
+<div class="sd-tour-film" [class.is-away]="still">
   <img class="sd-tour-poster" [src]="tour.poster" alt="" loading="lazy" fetchpriority="high" />
   <video
     #film
@@ -22,10 +22,10 @@
     </svg>
   </button>
 </div>
-@if (!onTour) {
+@if (still) {
   <div class="sd-tour-desk">
     <div class="fit fit-1920 sd-tour-window">
-      <sd-browser class="fit-in sd-browser" [desktop]="desktop" />
+      <sd-browser class="fit-in sd-browser" [desktop]="still" />
     </div>
     <p class="sd-tour-caption"><b>{{ name }}</b> One of the demo’s six Desktops.</p>
   </div>
