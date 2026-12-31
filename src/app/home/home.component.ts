@@ -10,11 +10,11 @@ import {
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { JdAboutComponent } from './about/jd-about.component';
 import { JdHeroComponent } from './hero/jd-hero.component';
-import { DESCRIPTION, FEATURED } from './home-content';
+import { PageHead } from '../page-head';
+import { FEATURED, HOME_PAGE } from './home-content';
 import { JdIconsComponent } from './icons/jd-icons.component';
 import { JdProjectsComponent } from './projects/jd-projects.component';
 import { JdWorkComponent } from './work/jd-work.component';
@@ -48,14 +48,12 @@ export class HomeComponent implements OnInit, AfterViewInit, OnDestroy {
 
   constructor(
     private zone: NgZone,
-    private title: Title,
-    private meta: Meta,
+    private head: PageHead,
     @Inject(DOCUMENT) private doc: Document,
   ) {}
 
   ngOnInit(): void {
-    this.title.setTitle('janton.dev');
-    this.meta.updateTag({ name: 'description', content: DESCRIPTION });
+    this.head.set(HOME_PAGE);
   }
 
   ngAfterViewInit(): void {

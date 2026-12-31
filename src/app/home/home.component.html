@@ -77,7 +77,7 @@
               <span class="jd-avatar">J</span>
             </div>
             <div class="jd-browser-view">
-              <img [src]="featured.still" alt="" width="1920" height="975" loading="lazy" />
+              <img [src]="featured.still" [alt]="featured.stillAlt" width="1920" height="975" loading="lazy" />
             </div>
           </div>
           <span class="jd-window-cta">
@@ -102,7 +102,7 @@
         <span class="jd-mark" aria-hidden="true"><svg><use href="#jd-j" /></svg></span>
         <span>janton.dev</span>
       </a>
-      <p>Built by Joe A with Angular and a few WebGL shaders. Self-hosted with Coolify.</p>
+      <p>Built by Joe Antongiovanni with Angular and a few WebGL shaders. Self-hosted with Coolify.</p>
       <nav class="jd-footer-links" aria-label="More">
         <a routerLink="/startdesk">StartDesk</a>
         <a href="https://github.com/jantongiovanni/janton-dev" target="_blank" rel="noopener">Source</a>
@@ -110,7 +110,7 @@
       </nav>
     </div>
     <div class="jd-footer-bottom">
-      <span>© {{ year }} Joe A</span>
+      <span>© {{ year }} Joe Antongiovanni</span>
     </div>
   </footer>
 </div>

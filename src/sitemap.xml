@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Every page that belongs in search results. page-head.spec.ts checks it against the routes. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://janton.dev/</loc></url>
+  <url><loc>https://janton.dev/startdesk/</loc></url>
+  <url><loc>https://janton.dev/startdesk/privacy/</loc></url>
+  <url><loc>https://janton.dev/startdesk/terms/</loc></url>
+</urlset>

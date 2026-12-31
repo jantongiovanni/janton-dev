@@ -14,6 +14,10 @@ Run `ng generate component component-name` to generate a new component. You can 
 
 Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. The build also renders every page to its own HTML file, so direct links load from a plain file server and search engines, stores and other checks can read the text without JavaScript.
 
+## Search results and shared links
+
+`src/app/page-head.ts` writes what each page tells search engines, AI tools and apps that preview links: title, description, address, picture and facts. Each page passes its own as it opens. A new page also needs a line in `src/sitemap.xml`, and the tests say so if it's missing. The addresses end in a slash because the server redirects there from the ones without.
+
 ## Running unit tests
 
 Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
