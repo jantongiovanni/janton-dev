@@ -31,13 +31,14 @@ const STARTDESK: Spot = { name: 'StartDesk', target: 'projects', size: 'big', re
 /**
  * The pins around StartDesk, the other projects first and then Work and About
  * below them: where each label's middle sits from StartDesk's, in CSS pixels.
+ * `right` and `down` move a pin further out without shifting the group.
  */
-const AROUND: (Spot & { dx: number; dy: number })[] = [
+const AROUND: (Spot & { dx: number; dy: number; right?: number; down?: number })[] = [
   { name: 'TopoMap', target: 'topomap', size: 'small', reach: 30, dx: -176, dy: -118 },
   { name: 'janton.dev', target: 'jantondev', size: 'small', reach: 30, dx: 176, dy: -106 },
   { name: 'New Tab Redirect', target: 'redirect', size: 'small', reach: 30, dx: -8, dy: 112 },
-  { name: 'Work', target: 'work', size: 'mid', reach: 30, dx: 196, dy: 200 },
-  { name: 'About', target: 'about', size: 'mid', reach: 30, dx: -124, dy: 236 },
+  { name: 'Work', target: 'work', size: 'mid', reach: 30, dx: 196, dy: 200, right: 66 },
+  { name: 'About', target: 'about', size: 'mid', reach: 30, dx: -124, dy: 236, down: 68 },
 ];
 
 /**
@@ -201,7 +202,12 @@ export class JdHeroComponent implements AfterViewInit, OnDestroy {
     const startdesk = place(STARTDESK, cx - middle(STARTDESK), cy);
     if (startdesk) {
       const mx = startdesk.x + middle(STARTDESK);
-      for (const p of AROUND) place(p, mx + p.dx * k - middle(p), startdesk.y + p.dy * s);
+      for (const p of AROUND) {
+        // Never so far that the label runs off the map.
+        const x = Math.min(mx + (p.dx + (p.right ?? 0)) * k - middle(p), right - pinBox(p, 0, 0).r);
+        const y = Math.min(startdesk.y + (p.dy + (p.down ?? 0)) * s, bottom);
+        place(p, x, y);
+      }
     }
     this.pins.set(pins);
     this.hills.set(
