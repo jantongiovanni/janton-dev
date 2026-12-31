@@ -26,6 +26,8 @@
   --startdesk-desktop-wallpaper-position: center;
   --startdesk-desktop-wallpaper-blur: 0px;
   --startdesk-desktop-wallpaper-brightness: 1;
+  --startdesk-desktop-wallpaper-opacity: 1;
+  --startdesk-desktop-wallpaper-fade: 0ms;
   --startdesk-desktop-outgoing-image: none;
   --startdesk-desktop-outgoing-behind-image: transparent;
   --startdesk-desktop-outgoing-opacity: 0;
@@ -134,6 +136,11 @@ body::-webkit-scrollbar {
   background-position: var(--startdesk-desktop-wallpaper-position);
   filter: blur(var(--startdesk-desktop-wallpaper-blur))
     brightness(var(--startdesk-desktop-wallpaper-brightness));
+}
+
+#desktop::before {
+  opacity: var(--startdesk-desktop-wallpaper-opacity);
+  transition: opacity var(--startdesk-desktop-wallpaper-fade) ease;
 }
 
 #desktop::after {
