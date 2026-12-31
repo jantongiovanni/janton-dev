@@ -7,9 +7,10 @@
 export type Browser = 'chrome' | 'edge' | 'firefox';
 
 // TODO(launch): each store's listing URL, once the listing is approved. While a
-// store has none, its buttons show the demo and the page says it is coming soon.
+// store has none, its buttons show the demo and the page says it is pending approval.
 export const STORE_LINKS: Record<Browser, string | null> = {
-  chrome: null,
+  chrome:
+    'https://chromewebstore.google.com/detail/startdesk-desktop-new-tab/khjekmghacakfgmcnpfdoclmodimdhoh',
   edge: 'https://microsoftedge.microsoft.com/addons/detail/alfgfdigopgfcobedjgjjodlgcmgfjhm',
   firefox: null,
 };

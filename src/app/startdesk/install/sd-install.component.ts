@@ -54,7 +54,7 @@ export class SdInstallComponent {
       }
     }
     @if (install.soon) {
-      Coming soon to {{ install.soon }}.
+      {{ install.soon }} pending approval, available soon.
     }
   `,
 })
