@@ -893,13 +893,9 @@ body:has(.sd) {
     }
   }
 
-  .sd-works-soon {
-    color: var(--sd-faint);
-
-    span {
-      font-size: 16px;
-      line-height: 1;
-    }
+  .sd-works-more span {
+    font-size: 16px;
+    line-height: 1;
   }
 
   @media (min-width: 768px) {
