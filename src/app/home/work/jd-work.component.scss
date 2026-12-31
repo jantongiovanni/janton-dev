@@ -10,10 +10,20 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
     scroll-margin-top: 40px;
   }
 
-  // The headline's arrows, quieter than the words.
+  // The headline's arrows, quieter than the words. Drawn, because a phone may
+  // take the → character from its own font, where it sits lower. The box
+  // reaches from the baseline to twice the middle of the words.
   .jd-step {
-    font-weight: 400;
+    white-space: nowrap;
     color: var(--jd-faint);
+
+    svg {
+      display: inline-block;
+      width: 0.76em;
+      height: 0.68em;
+      margin-inline: 0.09em;
+      vertical-align: baseline;
+    }
   }
 
   .jd-inline-link {
