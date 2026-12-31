@@ -141,7 +141,7 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
         #4463ff00
       );
       filter: blur(7px);
-      opacity: calc(var(--near) * 0.8);
+      opacity: calc(var(--near) * 0.65);
     }
   }
 
@@ -193,10 +193,10 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   .jd-pin:hover,
   .jd-pin:focus-visible {
-    --chip-ring: #8ea0ffb3;
+    --chip-ring: #8ea0ff8c;
 
     .jd-pin-mark {
-      scale: 1.2;
+      scale: 1.12;
     }
   }
 
@@ -206,17 +206,17 @@ $ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 
   @media (prefers-reduced-motion: no-preference) {
     .jd-pin-chip::before {
-      transform: translate(calc(var(--tx) * -7px), calc(var(--near) * 7px + var(--ty) * -6px));
+      transform: translate(calc(var(--tx) * -5px), calc(var(--near) * 5px + var(--ty) * -4px));
     }
 
     .jd-pin-chip::after {
-      transform: translateY(calc(var(--near) * -5px));
+      transform: translateY(calc(var(--near) * -3px));
     }
 
     // Up off the map, and turned to face the mouse.
     .jd-pin-name {
-      transform: perspective(420px) translate3d(0, calc(var(--near) * -5px), calc(var(--near) * 26px))
-        rotateX(calc(var(--ty) * -24deg)) rotateY(calc(var(--tx) * 20deg));
+      transform: perspective(420px) translate3d(0, calc(var(--near) * -3px), calc(var(--near) * 17px))
+        rotateX(calc(var(--ty) * -16deg)) rotateY(calc(var(--tx) * 13deg));
     }
   }
 
