@@ -1,3 +1,5 @@
+import { JOE, Page, WEBSITE, siteUrl } from '../page-head';
+
 /**
  * Everything on the janton.dev homepage that reads as copy or data: the
  * projects, the BizzyCar story (from Joe's 2026 self-assessment), the about
@@ -6,9 +8,6 @@
  * Kept off the page on purpose: review ratings, teammates' and customers'
  * names, internal repo names and business projections.
  */
-
-export const DESCRIPTION =
-  'Hey, I’m Joe, a fullstack engineer near Seattle. My projects, like StartDesk and TopoMap, my work at BizzyCar, and a bit about me.';
 
 export type LinkIcon = 'arrow' | 'github' | 'codepen' | 'chrome' | 'linkedin' | 'bluesky';
 
@@ -35,6 +34,7 @@ export const FEATURED = {
   tags: ['Browser extension', 'TypeScript', 'Chrome', 'Edge', 'Firefox'],
   /** One of the StartDesk page's demo stills, 1920x975. */
   still: 'assets/startdesk/shots/frame-everyday.webp',
+  stillAlt: 'A StartDesk new tab: shortcuts arranged around a topographic wallpaper.',
 };
 
 export const PROJECTS: Project[] = [
@@ -144,3 +144,29 @@ export const SOCIALS: { name: string; href: string; icon: LinkIcon }[] = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/joe-antongiovanni/', icon: 'linkedin' },
   { name: 'GitHub', href: 'https://github.com/jantongiovanni', icon: 'github' },
 ];
+
+export const HOME_PAGE: Page = {
+  path: '/',
+  title: 'Joe Antongiovanni · Fullstack engineer near Seattle',
+  description:
+    'Hey, I’m Joe, a fullstack engineer near Seattle. My projects, like StartDesk and TopoMap, my work at BizzyCar, and a bit about me.',
+  share: {
+    image: '/assets/share/janton-dev.jpg',
+    alt: 'Hey, I’m Joe. Nice to meet ya! Fullstack engineer near Seattle, over a topographic map.',
+  },
+  facts: [
+    WEBSITE,
+    {
+      '@type': 'ProfilePage',
+      '@id': siteUrl('/'),
+      url: siteUrl('/'),
+      isPartOf: { '@id': WEBSITE['@id'] },
+      mainEntity: {
+        ...JOE,
+        jobTitle: ROLES[0].title,
+        worksFor: { '@type': 'Organization', name: 'BizzyCar', url: BIZZYCAR_URL },
+        sameAs: SOCIALS.map(({ href }) => href),
+      },
+    },
+  ],
+};

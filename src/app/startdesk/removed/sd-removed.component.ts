@@ -3,7 +3,6 @@ import {
   Component,
   ElementRef,
   Inject,
-  OnDestroy,
   OnInit,
   ViewEncapsulation,
   afterNextRender,
@@ -11,10 +10,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { PageHead } from '../../page-head';
 import { loadFonts } from '../fonts';
 import { InstallTarget, detectBrowser, installTarget } from '../startdesk-content';
+import { SHARE } from '../startdesk-page';
 import { OTHER, REASONS, RemovedAnswerSender, SendResult, describeSender, versionFrom } from './removed-answer';
 
 const FAILED_TEXT: Record<Exclude<SendResult, 'sent'>, string> = {
@@ -37,7 +37,7 @@ const FAILED_TEXT: Record<Exclude<SendResult, 'sent'>, string> = {
   styleUrls: ['../startdesk.component.scss', './sd-removed.component.scss'],
   encapsulation: ViewEncapsulation.None,
 })
-export class SdRemovedComponent implements OnInit, OnDestroy {
+export class SdRemovedComponent implements OnInit {
   readonly answers = [...REASONS, OTHER];
   readonly other = OTHER;
 
@@ -58,8 +58,7 @@ export class SdRemovedComponent implements OnInit, OnDestroy {
   private readonly words = viewChild<ElementRef<HTMLTextAreaElement>>('words');
 
   constructor(
-    private title: Title,
-    private meta: Meta,
+    private head: PageHead,
     private sender: RemovedAnswerSender,
     @Inject(DOCUMENT) private doc: Document,
   ) {
@@ -71,15 +70,14 @@ export class SdRemovedComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.title.setTitle('StartDesk · Why did you remove it?');
-    this.meta.updateTag({ name: 'description', content: 'One question for people who removed StartDesk.' });
-    this.meta.updateTag({ name: 'robots', content: 'noindex' });
+    this.head.set({
+      path: '/startdesk/removed/',
+      title: 'StartDesk · Why did you remove it?',
+      description: 'One question for people who removed StartDesk.',
+      share: SHARE,
+      unlisted: true,
+    });
     loadFonts(this.doc);
-  }
-
-  ngOnDestroy(): void {
-    this.title.setTitle('janton.dev');
-    this.meta.removeTag('name="robots"');
   }
 
   async pick(answer: string): Promise<void> {

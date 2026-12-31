@@ -1,8 +1,9 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, Inject, OnDestroy, OnInit, ViewEncapsulation } from '@angular/core';
-import { Meta, Title } from '@angular/platform-browser';
+import { Component, Inject, OnInit, ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { PageHead } from '../../page-head';
 import { loadFonts } from '../fonts';
+import { SHARE } from '../startdesk-page';
 
 /**
  * StartDesk's privacy policy (janton.dev/startdesk/privacy). The Chrome Web
@@ -17,25 +18,21 @@ import { loadFonts } from '../fonts';
   styleUrls: ['../startdesk.component.scss', './sd-privacy.component.scss'],
   encapsulation: ViewEncapsulation.None,
 })
-export class SdPrivacyComponent implements OnInit, OnDestroy {
+export class SdPrivacyComponent implements OnInit {
   constructor(
-    private title: Title,
-    private meta: Meta,
+    private head: PageHead,
     @Inject(DOCUMENT) private doc: Document,
   ) {}
 
   ngOnInit(): void {
-    this.title.setTitle('StartDesk · Privacy policy');
-    this.meta.updateTag({
-      name: 'description',
-      content: 'What StartDesk keeps in your browser, and the little that leaves it.',
+    this.head.set({
+      path: '/startdesk/privacy/',
+      title: 'StartDesk · Privacy policy',
+      description: 'What StartDesk keeps in your browser, and the little that leaves it.',
+      share: SHARE,
     });
     loadFonts(this.doc);
     // Coming from the landing page's footer, the page would open scrolled down.
     window.scrollTo(0, 0);
-  }
-
-  ngOnDestroy(): void {
-    this.title.setTitle('janton.dev');
   }
 }
