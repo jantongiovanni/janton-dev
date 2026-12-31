@@ -2,6 +2,9 @@
  * Receives messages from StartDesk's Feedback page and emails them through
  * Resend. It has no dependencies and stores nothing: a message that can't be
  * emailed is refused, and StartDesk keeps it for the sender to try again.
+ *
+ * It also takes the addresses people leave on janton.dev/startdesk to hear when
+ * StartDesk is ready for Firefox, and saves them to a list in Resend.
  */
 import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
@@ -9,6 +12,7 @@ import { pathToFileURL } from 'node:url';
 const MAX_BODY_BYTES = 32 * 1024;
 const MAX_MESSAGE_LENGTH = 5000;
 const HOUR_MS = 60 * 60 * 1000;
+const RESEND = 'https://api.resend.com';
 
 const SUBJECTS = { feedback: 'StartDesk feedback', bug: 'StartDesk bug report' };
 
@@ -20,15 +24,26 @@ const CORS_HEADERS = {
   'Access-Control-Max-Age': '86400',
 };
 
-/** The message to email, or null when the body isn't one the Feedback page would send. */
-export function parseFeedback(body) {
-  let data;
+function parseObject(body) {
   try {
-    data = JSON.parse(body);
+    const data = JSON.parse(body);
+    return typeof data === 'object' ? data : null;
   } catch {
     return null;
   }
-  if (typeof data !== 'object' || data === null) return null;
+}
+
+/** The address to tell about Firefox, or null when the body isn't what the site's form sends. */
+export function parseSignup(body) {
+  const { kind, email } = parseObject(body) ?? {};
+  if (kind !== 'firefox' || typeof email !== 'string' || email.length > 254) return null;
+  return /^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(email) ? email : null;
+}
+
+/** The message to email, or null when the body isn't one the Feedback page would send. */
+export function parseFeedback(body) {
+  const data = parseObject(body);
+  if (!data) return null;
   const { kind, message, email = '', about = '' } = data;
   if (!Object.hasOwn(SUBJECTS, kind)) return null;
   if (typeof message !== 'string' || !message.trim() || message.length > MAX_MESSAGE_LENGTH) return null;
@@ -47,6 +62,16 @@ export function feedbackEmail({ kind, message, email, about }, { from, to }) {
     subject: SUBJECTS[kind],
     text: `${message}\n\n---\n${details.join('\n')}\n`,
     ...(email ? { reply_to: email } : {}),
+  };
+}
+
+/** What arrives when an address couldn't go on the list, so that it isn't lost. */
+export function signupEmail(email, { from, to }) {
+  return {
+    from,
+    to,
+    subject: 'StartDesk for Firefox sign-up',
+    text: `${email} wants an email when StartDesk is ready for Firefox.\n\n---\nThis address is not on the list in Resend. Add it there by hand.\n`,
   };
 }
 
@@ -80,26 +105,42 @@ export function createLimiter({ perSender, perDay, now = Date.now }) {
   return Object.assign(allow, { remembered: () => [...senders.keys()] });
 }
 
+/** Asks Resend for something; its answer, or null when it refused. `what` goes in the log, never an address or a message. */
+async function askResend(apiKey, request, path, what, body) {
+  const response = await request(`${RESEND}${path}`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${apiKey}`,
+      'Content-Type': 'application/json',
+      // Resend turns away requests without one.
+      'User-Agent': 'startdesk-feedback/1.0',
+    },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(15_000),
+  });
+  const answer = await response.json().catch(() => null);
+  if (response.ok) return answer ?? {};
+  // Resend's reason, such as an unverified domain.
+  console.error(`Resend refused ${what}: ${response.status} ${answer?.message ?? ''}`);
+  return null;
+}
+
 /** Hands an email to Resend; true once Resend has taken it. */
 export function createResendSender(apiKey, request = fetch) {
+  return async (email) => (await askResend(apiKey, request, '/emails', 'an email', email)) !== null;
+}
+
+/**
+ * Puts an address on a list (a "segment") in Resend; true once it is there.
+ * Resend doesn't say how it answers when it already has the address, so only
+ * the second step decides, and it works for new and known addresses alike.
+ */
+export function createResendList(apiKey, segmentId, request = fetch) {
   return async (email) => {
-    const response = await request('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        'Content-Type': 'application/json',
-        // Resend turns away requests without one.
-        'User-Agent': 'startdesk-feedback/1.0',
-      },
-      body: JSON.stringify(email),
-      signal: AbortSignal.timeout(15_000),
-    });
-    if (!response.ok) {
-      // Resend's reason, such as an unverified domain; never the message itself.
-      const reason = await response.json().catch(() => null);
-      console.error(`Resend refused an email: ${response.status} ${reason?.message ?? ''}`);
-    }
-    return response.ok;
+    const contact = await askResend(apiKey, request, '/contacts', 'a contact', { email, unsubscribed: false });
+    const who = encodeURIComponent(contact?.id ?? email);
+    const path = `/contacts/${who}/segments/${encodeURIComponent(segmentId)}`;
+    return (await askResend(apiKey, request, path, 'a contact for the list', {})) !== null;
   };
 }
 
@@ -121,8 +162,21 @@ async function readBody(request) {
   return Buffer.concat(chunks).toString('utf8');
 }
 
-/** Answers on any path, so it works whether or not the proxy strips /api/feedback. */
-export function createFeedbackServer({ from, to, send, allow }) {
+/**
+ * Answers on any path, so it works whether or not the proxy strips /api/feedback.
+ * `list` puts an address on the Firefox list. When it can't, or there is none,
+ * the address is emailed like feedback.
+ */
+export function createFeedbackServer({ from, to, send, allow, list, allowSignup }) {
+  const onList = async (address) => {
+    try {
+      return list ? await list(address) : false;
+    } catch (error) {
+      console.error('Saving a sign-up failed:', error instanceof Error ? error.message : error);
+      return false;
+    }
+  };
+
   return createServer(async (request, response) => {
     const answer = (status, body) => {
       response.writeHead(status, { ...CORS_HEADERS, 'Content-Type': 'application/json' });
@@ -147,16 +201,28 @@ export function createFeedbackServer({ from, to, send, allow }) {
         answer(413, { sent: false });
         return;
       }
-      const feedback = parseFeedback(body);
-      if (!feedback) {
+      const signup = parseSignup(body);
+      const feedback = signup ? null : parseFeedback(body);
+      if (!signup && !feedback) {
         answer(400, { sent: false });
         return;
       }
-      if (!allow(senderOf(request))) {
+      const sender = senderOf(request);
+      if (signup) {
+        if (!allowSignup(sender)) {
+          answer(429, { sent: false });
+          return;
+        }
+        if (await onList(signup)) {
+          answer(200, { sent: true });
+          return;
+        }
+      }
+      if (!allow(sender)) {
         answer(429, { sent: false });
         return;
       }
-      const sent = await send(feedbackEmail(feedback, { from, to }));
+      const sent = await send(signup ? signupEmail(signup, { from, to }) : feedbackEmail(feedback, { from, to }));
       answer(sent ? 200 : 502, { sent });
     } catch (error) {
       console.error('Feedback failed:', error instanceof Error ? error.message : error);
@@ -166,7 +232,7 @@ export function createFeedbackServer({ from, to, send, allow }) {
 }
 
 function main() {
-  const { RESEND_API_KEY, FEEDBACK_TO, FEEDBACK_FROM, PORT } = process.env;
+  const { RESEND_API_KEY, FEEDBACK_TO, FEEDBACK_FROM, FIREFOX_SEGMENT_ID, PORT } = process.env;
   if (!RESEND_API_KEY || !FEEDBACK_TO) {
     console.error('Set RESEND_API_KEY and FEEDBACK_TO.');
     process.exit(1);
@@ -178,6 +244,9 @@ function main() {
     send: createResendSender(RESEND_API_KEY),
     // Resend's free plan sends 100 a day.
     allow: createLimiter({ perSender: 10, perDay: 90 }),
+    list: FIREFOX_SEGMENT_ID ? createResendList(RESEND_API_KEY, FIREFOX_SEGMENT_ID) : null,
+    // Resend's free plan holds 1,000 contacts.
+    allowSignup: createLimiter({ perSender: 10, perDay: 500 }),
   });
   const port = Number(PORT) || 3000;
   server.listen(port, () => console.log(`Feedback service listening on ${port}`));

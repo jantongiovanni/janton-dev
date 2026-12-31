@@ -30,6 +30,7 @@ import {
 } from './startdesk-content';
 import { START_PAGE } from './startdesk-page';
 import { SdInstallComponent, SdInstallNoteComponent } from './install/sd-install.component';
+import { SdNotifyComponent } from './notify/sd-notify.component';
 import { SdTourComponent } from './tour/sd-tour.component';
 import { TopoGlDirective } from './topo-gl.directive';
 import { throwConfetti } from './tries/confetti';
@@ -56,6 +57,7 @@ import { SdTriesComponent } from './tries/sd-tries.component';
     SdFeaturesComponent,
     SdInstallComponent,
     SdInstallNoteComponent,
+    SdNotifyComponent,
     SdClosingComponent,
   ],
   templateUrl: './startdesk.component.html',

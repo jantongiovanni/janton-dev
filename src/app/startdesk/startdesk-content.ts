@@ -8,6 +8,7 @@ export type Browser = 'chrome' | 'edge' | 'firefox';
 
 // TODO(launch): each store's listing URL, once the listing is approved. While a
 // store has none, its buttons show the demo and the page says it is pending approval.
+// While Firefox has none, the page also takes email addresses, to tell when it's ready.
 export const STORE_LINKS: Record<Browser, string | null> = {
   chrome:
     'https://chromewebstore.google.com/detail/startdesk-desktop-new-tab/khjekmghacakfgmcnpfdoclmodimdhoh',
@@ -40,6 +41,12 @@ export type InstallTarget = {
   others: { browser: Browser; name: string; href: string }[];
   /** The browsers whose store doesn't have it yet, as in "Edge and Firefox"; null when all do. */
   soon: string | null;
+  /**
+   * How the page offers an email once StartDesk is ready for Firefox: a form in the install button's
+   * place for visitors in Firefox, an "Add to Firefox" button that opens it for the rest, and null
+   * when it is ready.
+   */
+  notify: 'form' | 'button' | null;
 };
 
 export function installTarget(browser: Browser, links = STORE_LINKS): InstallTarget {
@@ -54,6 +61,7 @@ export function installTarget(browser: Browser, links = STORE_LINKS): InstallTar
       return b !== browser && href ? [{ browser: b, name: BROWSER_NAMES[b], href }] : [];
     }),
     soon: soon.length ? new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(soon) : null,
+    notify: links.firefox ? null : browser === 'firefox' ? 'form' : 'button',
   };
 }
 
@@ -275,7 +283,12 @@ export const FAQS = [
     q: 'Where is my data stored?',
     a: 'In your browser, on your computer. There’s no account. Use Backup to move it.',
   },
-  { q: 'Can I use it in Firefox?', a: 'Yes, and in Edge and Chrome.' },
+  {
+    q: 'Can I use it in Firefox?',
+    a: STORE_LINKS.firefox
+      ? 'Yes, and in Edge and Chrome.'
+      : 'Soon. It’s pending approval, and you can leave your email on this page to hear when it’s ready. It’s out now for Chrome and Edge.',
+  },
   {
     q: 'Can I go back to the normal new tab?',
     a: 'Remove or turn off the extension and your browser’s own new tab comes back.',

@@ -12,10 +12,11 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PageHead } from '../../page-head';
+import { SendResult } from '../feedback-service';
 import { loadFonts } from '../fonts';
 import { InstallTarget, detectBrowser, installTarget } from '../startdesk-content';
 import { SHARE } from '../startdesk-page';
-import { OTHER, REASONS, RemovedAnswerSender, SendResult, describeSender, versionFrom } from './removed-answer';
+import { OTHER, REASONS, RemovedAnswerSender, describeSender, versionFrom } from './removed-answer';
 
 const FAILED_TEXT: Record<Exclude<SendResult, 'sent'>, string> = {
   busy: 'Too many answers are coming in right now. Please try again later.',
